@@ -83,8 +83,10 @@ const pageConfig = {
 // Default values for each page when no content exists
 const defaultPageValues = {
   home: {
-    heroTitle: "Build Your Perfect Resume with AI",
-    heroSubtitle: "Create ATS-optimized resumes in minutes with our AI-powered resume builder. Get hired faster with AI CV Builder BD.",
+    // Empty = the landing page uses its keyworded, translated H1 and subtitle (en.json / bn.json).
+    // Fill these only to replace that text, in this language; it is the page's main search signal.
+    heroTitle: "",
+    heroSubtitle: "",
     heroCTA: "Get Started Free",
     heroCTASecondary: "View Templates",
     heroBadge: "Powered by Gemini 2.5 Flash AI",

@@ -228,6 +228,9 @@ Target keywords from the owner: **AI CV builder**, **cv builder bd**, **cv maker
   "AICVBuilderBD", "CV Builder BD"); the home WebApplication has a `featureList`.
 - **Admin CMS overrides the home hero.** Admin → Page Content → Home sets `heroTitle`, `heroSubtitle` and
   `footerDescription`, which replace the keyworded defaults. Keep the keywords in them, or clear them.
+  Until 2026-11 the Menu Manager saved the stock "Build Your Perfect Resume with AI" / "Create ATS-optimized
+  resumes in minutes" into the home entry on every save, which replaced the keyworded H1 on the live site.
+  The landing page now ignores that stock text, and the Menu Manager keeps the existing home fields.
 
 | Page | Lang | Primary keyword | Secondary keywords | Intent |
 |---|---|---|---|---|
