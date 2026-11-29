@@ -26,6 +26,16 @@ const featureIcons = [Sparkles, Target, Mail, FileText, Download, Languages];
 const featureKeys = ["aiWriting", "tailor", "coverLetter", "templates", "pdf", "bilingual"] as const;
 const stepIcons = [ClipboardList, Wand2, Download];
 
+// Stock text older admin screens saved into the CMS without anyone choosing it. It replaced the
+// keyworded H1 ("Free AI CV Builder for Jobs in Bangladesh") on the live site, so it is ignored.
+const STOCK_HERO_TEXT = new Set([
+  "Build Your Perfect Resume with AI",
+  "Create ATS-optimized resumes in minutes",
+  "Create ATS-optimized resumes in minutes with our AI-powered resume builder. Get hired faster with AI CV Builder BD.",
+]);
+const cmsText = (value: unknown) =>
+  typeof value === "string" && value.trim() && !STOCK_HERO_TEXT.has(value.trim()) ? value : undefined;
+
 export default function LandingPage() {
   const { t } = useTranslation();
   const { lang, lp } = useLang();
@@ -33,8 +43,8 @@ export default function LandingPage() {
   const homeContent = getPageContent("home");
 
   // Admin CMS overrides, with translated defaults
-  const heroTitle = (homeContent?.heroTitle as string) || t("landing.heroTitle");
-  const heroSubtitle = (homeContent?.heroSubtitle as string) || t("landing.heroSubtitle");
+  const heroTitle = cmsText(homeContent?.heroTitle) || t("landing.heroTitle");
+  const heroSubtitle = cmsText(homeContent?.heroSubtitle) || t("landing.heroSubtitle");
   const heroCTA = (homeContent?.heroCTA as string) || t("landing.heroCta");
   const heroCTASecondary = (homeContent?.heroCTASecondary as string) || t("landing.heroCtaSecondary");
 

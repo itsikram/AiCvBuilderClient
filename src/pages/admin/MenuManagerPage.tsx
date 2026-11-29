@@ -304,22 +304,17 @@ export default function MenuManagerPage() {
     );
     const existingPricingContent = pricingContent?.content || {};
 
-    // Save home page content (contains nav/footer/social links)
+    // Save home page content (contains nav/footer/social links). Keep every other field of the
+    // existing home entry (hero title/subtitle, stats, ...): the landing page's H1 and subtitle come
+    // from there, so writing stock text here would replace the keyworded defaults site-wide.
+    const existingHomeContent =
+      pageContents?.find((c) => c.pageId === "home" && c.language === selectedLanguage)?.content || {};
     saveMutation.mutate({
       pageId: "home",
       language: selectedLanguage,
       content: {
-        ...existingContactContent,
+        ...existingHomeContent,
         ...homeContent,
-        // Preserve existing home page content fields
-        heroTitle:
-          typeof existingContactContent.heroTitle === "string"
-            ? existingContactContent.heroTitle
-            : "Build Your Perfect Resume with AI",
-        heroSubtitle:
-          typeof existingContactContent.heroSubtitle === "string"
-            ? existingContactContent.heroSubtitle
-            : "Create ATS-optimized resumes in minutes",
       },
     });
 
