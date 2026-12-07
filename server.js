@@ -11,10 +11,10 @@ import { fileURLToPath } from "node:url";
 const port = process.env.PORT || 3000;
 const dist = path.join(path.dirname(fileURLToPath(import.meta.url)), "dist");
 
-// GoDaddy also serves this app on its own preview/default domains (*.airoapp.ai and similar). Those
-// copies get noindex so Google never indexes them in place of https://aicvbuilderbd.online.
-// Matched by name, so an unexpected Host header can never put noindex on the real site.
-const PREVIEW_HOST = /(^|\.)(airoapp\.ai|godaddysites\.com|secureserver\.net)$/i;
+// No host-based noindex here. GoDaddy can put its own proxy in front of this app and pass its
+// preview host (*.airoapp.ai) as the Host header for https://aicvbuilderbd.online too, which would
+// have sent noindex for the real site. Preview copies are handled by the canonical link every
+// prerendered page carries, which points Google at https://aicvbuilderbd.online.
 
 const APP_ROUTE = /^\/(dashboard|admin|forgot-password|reset-password|verify-email|r)(\/.*)?$/;
 // Blog posts and job circulars published since the last build
@@ -83,8 +83,6 @@ const cacheControl = (urlPath, ext) =>
 
 const send = (req, res, file, status = 200, extraHeaders = {}) => {
   const ext = path.extname(file).toLowerCase();
-  const host = (req.headers.host || "").toLowerCase().replace(/:\d+$/, "");
-  if (PREVIEW_HOST.test(host)) extraHeaders = { "X-Robots-Tag": "noindex", ...extraHeaders };
   const gzip = COMPRESSIBLE.has(ext) && /\bgzip\b/.test(req.headers["accept-encoding"] || "");
   res.writeHead(status, {
     ...SECURITY_HEADERS,

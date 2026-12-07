@@ -10,6 +10,7 @@ const ALTERNATE_NAMES = [SITE_NAME_BN, "AI CV Builder", "AICVBuilderBD", "CV Bui
 const FEATURES: Record<Lang, string[]> = {
   en: [
     "AI CV builder",
+    "Free CV builder online",
     "Online CV maker",
     "AI ATS checker with score and missing keywords",
     "AI writing help for career objective and experience",
@@ -20,6 +21,7 @@ const FEATURES: Record<Lang, string[]> = {
   ],
   bn: [
     "এআই সিভি বিল্ডার",
+    "ফ্রি অনলাইন সিভি বিল্ডার",
     "অনলাইন সিভি মেকার",
     "স্কোর ও অনুপস্থিত কিওয়ার্ডসহ এআই ATS চেকার",
     "ক্যারিয়ার অবজেক্টিভ ও অভিজ্ঞতা লিখতে এআই সাহায্য",
@@ -67,7 +69,7 @@ export const websiteLd = (lang: Lang) => ({
   url: SITE_URL,
   inLanguage: ["en-BD", "bn-BD"],
   publisher: { "@id": ORG_ID },
-  ...(lang === "bn" ? { description: "বাংলা ও ইংরেজিতে ফ্রি এআই সিভি বিল্ডার ও অনলাইন সিভি মেকার" } : { description: "Free AI CV builder and online CV maker for Bangladesh" }),
+  ...(lang === "bn" ? { description: "বাংলা ও ইংরেজিতে ফ্রি এআই সিভি বিল্ডার ও অনলাইন সিভি মেকার" } : { description: "Free AI CV builder online and CV maker for Bangladesh" }),
 });
 
 export const webApplicationLd = (lang: Lang) => ({
@@ -78,7 +80,7 @@ export const webApplicationLd = (lang: Lang) => ({
   description:
     lang === "bn"
       ? "বাংলাদেশের চাকরিপ্রার্থীদের জন্য ফ্রি এআই সিভি বিল্ডার, অনলাইন সিভি মেকার ও এআই ATS চেকার।"
-      : "Free AI CV builder, online CV maker and AI ATS checker for job seekers in Bangladesh.",
+      : "Free AI CV builder online, CV maker and AI ATS checker for job seekers in Bangladesh.",
   url: absoluteUrl(lang === "bn" ? "/bn" : "/"),
   image: absoluteUrl("/og-image.jpg"),
   featureList: FEATURES[lang],

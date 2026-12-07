@@ -169,7 +169,16 @@ export default function LandingPage() {
         </div>
       </section>
 
-      <section className="py-14 md:py-20" aria-labelledby="bd-heading">
+      <section className="py-14 md:py-20" aria-labelledby="what-heading">
+        <div className="container mx-auto max-w-3xl px-4">
+          <h2 id="what-heading" className="text-center text-3xl font-bold">{t("landing.whatTitle")}</h2>
+          {(t("landing.whatText", { returnObjects: true }) as string[]).map((paragraph) => (
+            <p key={paragraph} className="mt-4 text-muted">{paragraph}</p>
+          ))}
+        </div>
+      </section>
+
+      <section className="bg-secondary/30 py-14 md:py-20" aria-labelledby="bd-heading">
         <div className="container mx-auto grid max-w-5xl gap-10 px-4 md:grid-cols-2">
           <div>
             <h2 id="bd-heading" className="text-3xl font-bold">{t("landing.bdTitle")}</h2>
@@ -199,7 +208,7 @@ export default function LandingPage() {
         </div>
       </section>
 
-      <section className="bg-secondary/30 py-14 md:py-20" aria-labelledby="faq-heading">
+      <section className="py-14 md:py-20" aria-labelledby="faq-heading">
         <div className="container mx-auto max-w-3xl px-4">
           <h2 id="faq-heading" className="text-center text-3xl font-bold">{t("landing.faqTitle")}</h2>
           <div className="mt-8 divide-y divide-border rounded-2xl border border-border bg-background">
@@ -216,7 +225,7 @@ export default function LandingPage() {
         </div>
       </section>
 
-      <section className="py-14 md:py-20">
+      <section className="bg-secondary/30 py-14 md:py-20">
         <div className="container mx-auto max-w-3xl px-4 text-center">
           <h2 className="text-3xl font-bold">{t("landing.finalTitle")}</h2>
           <p className="mt-3 text-muted">{t("landing.finalText")}</p>

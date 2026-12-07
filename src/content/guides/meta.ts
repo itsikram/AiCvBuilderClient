@@ -60,15 +60,15 @@ export const GUIDE_META: GuideMeta[] = [
       "fresher-cv-format"
     ],
     "en": {
-      "title": "Best Free CV Maker in Bangladesh (2026): How to Choose",
-      "description": "What makes the best free CV maker for jobs in Bangladesh: BD format, Bangla, free PDF download, ATS and mobile. A checklist, honest pros and cons and FAQs.",
-      "h1": "Best Free CV Maker for Bangladesh: How to Choose",
-      "label": "Best free CV maker"
+      "title": "Best Free CV Builder in Bangladesh (2026): How to Choose",
+      "description": "How to pick the best free CV builder or CV maker for jobs in Bangladesh: BD format, Bangla, free PDF, ATS and mobile. A checklist, pros and cons and FAQs.",
+      "h1": "Best Free CV Builder for Bangladesh: How to Choose",
+      "label": "Best free CV builder"
     },
     "bn": {
-      "title": "সেরা ফ্রি সিভি মেকার ২০২৬ – কীভাবে বেছে নেবেন",
+      "title": "সেরা ফ্রি সিভি বিল্ডার ২০২৬ – কীভাবে বেছে নেবেন",
       "description": "বাংলাদেশে চাকরির জন্য সেরা ফ্রি সিভি মেকার কীভাবে চিনবেন: বাংলাদেশি ফরমেট, বাংলা ভাষা, ফ্রি পিডিএফ, ATS ও মোবাইল। চেকলিস্ট, সুবিধা-অসুবিধা ও প্রশ্নোত্তর।",
-      "h1": "সেরা ফ্রি সিভি মেকার: কীভাবে বেছে নেবেন",
+      "h1": "সেরা ফ্রি সিভি বিল্ডার ও সিভি মেকার: কীভাবে বেছে নেবেন",
       "label": "সেরা ফ্রি সিভি মেকার"
     }
   },
