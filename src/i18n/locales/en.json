@@ -137,11 +137,11 @@
     "new": "New"
   },
   "landing": {
-    "seoTitle": "AI CV Builder BD – Free Online CV Maker for Bangladesh",
-    "seoDescription": "Free AI CV builder online for Bangladesh. Make an ATS-friendly CV in Bangla or English, check it with our AI ATS checker and download a free PDF.",
-    "badge": "Free AI CV builder · Bangla + English · AI ATS checker",
-    "heroTitle": "Free AI CV Builder for Jobs in Bangladesh",
-    "heroSubtitle": "Make a professional, ATS-friendly CV online in minutes. Bangladeshi formats with SSC/HSC and personal details, AI writing help, an AI ATS checker to score your CV, and a free PDF download.",
+    "seoTitle": "AI CV Builder BD – Best Free CV Builder Online in Bangladesh",
+    "seoDescription": "Best free AI CV builder online for Bangladesh. Build an ATS-friendly CV in minutes in English or Bangla, check it with AI and download a free PDF.",
+    "badge": "Free AI CV builder online · Bangla + English · AI ATS checker",
+    "heroTitle": "Free AI CV Builder Online for Jobs in Bangladesh",
+    "heroSubtitle": "Build a professional, ATS-friendly CV online in minutes with AI. Bangladeshi formats with SSC/HSC and personal details, AI writing help, an AI ATS checker to score your CV, and a free PDF download.",
     "heroCta": "Create my CV free",
     "heroCtaSecondary": "See CV templates",
     "heroTrust": [
@@ -149,7 +149,7 @@
       "No app or card needed",
       "Bangla & English"
     ],
-    "howTitle": "Create your CV in 3 steps",
+    "howTitle": "How to build your CV with AI in 3 steps",
     "steps": [
       {
         "title": "Fill in your details",
@@ -164,7 +164,7 @@
         "text": "Pick a template, check the live preview, and download a PDF that looks exactly like it."
       }
     ],
-    "featuresTitle": "Everything you need to apply with confidence",
+    "featuresTitle": "Everything you need in one free AI CV builder",
     "features": {
       "aiWriting": {
         "title": "AI writing help",
@@ -191,6 +191,11 @@
         "text": "Use the app in either language and translate your CV between them with AI."
       }
     },
+    "whatTitle": "What is an AI CV builder?",
+    "whatText": [
+      "A CV builder is an online tool that turns your details into a ready-to-send CV, so you don't fight with Word margins or broken layouts. An AI CV builder goes further: it helps you write the hard parts, such as a career objective, a professional summary and achievement-focused bullet points, and checks your CV against a job post before you apply.",
+      "AI CV Builder BD is a free CV builder online that works in any phone or computer browser. Fill in a simple form, let AI build your CV wording, pick a Bangladeshi, ATS or international template, and download a PDF that looks exactly like the preview. The free plan has no time limit, and you can write your CV in English or Bangla."
+    ],
     "bdTitle": "Made for Bangladeshi job seekers",
     "bdText": "Global CV builders miss what local employers expect. We built the sections Bangladeshi recruiters look for.",
     "bdPoints": [
@@ -212,12 +217,16 @@
         "a": "Fill in your details in a simple online form and the AI suggests a stronger career objective, bullet points and skills. You approve every change, pick a template and download a PDF. It works in any browser, so there is nothing to install."
       },
       {
+        "q": "Can AI build my CV for me?",
+        "a": "Yes. Give the AI CV builder your education, experience and skills, and it builds a complete first draft: a career objective, a summary and clear bullet points for each job. You review and edit every line, so the CV stays accurate and in your own voice."
+      },
+      {
         "q": "Is there an AI ATS checker?",
         "a": "Yes. The AI ATS checker scores your CV out of 100 and lists the missing keywords, strengths, weaknesses and fixes for a job post. It is part of Premium, which new accounts can try free without payment details."
       },
       {
-        "q": "What is the best free CV maker in Bangladesh?",
-        "a": "Look for one that knows the Bangladeshi format (SSC/HSC, GPA/CGPA, personal details), works in Bangla and English, lets you download a PDF free, makes ATS-readable CVs and works on your phone. AI CV Builder BD was built for exactly that, and you can start free."
+        "q": "What is the best free CV builder?",
+        "a": "The best free CV builder is one that lets you download a PDF without paying, makes ATS-readable CVs, works on your phone and knows the format your employers expect. For jobs in Bangladesh that means SSC/HSC, GPA/CGPA and personal details, in Bangla or English. AI CV Builder BD was built for exactly that, and you can start free."
       },
       {
         "q": "Is there a free trial of Premium?",
@@ -244,8 +253,8 @@
         "a": "No. The AI only rewrites what you give it and never adds jobs, degrees or numbers you didn't provide. You review and approve each suggestion."
       },
       {
-        "q": "Is there a CV maker app I need to install?",
-        "a": "No. AI CV Builder BD runs in your phone browser like an app, so there is nothing to download. To open it in one tap, add it to your home screen from the browser menu."
+        "q": "Is this CV builder online, or do I need to install an app?",
+        "a": "It is a CV builder online: AI CV Builder BD runs in your phone or computer browser, so there is nothing to download. To open it in one tap, add it to your home screen from the browser menu."
       }
     ],
     "finalTitle": "Your next job starts with a better CV",

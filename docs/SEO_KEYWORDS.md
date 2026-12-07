@@ -239,6 +239,22 @@ Target keywords from the owner: **AI CV builder**, **cv builder bd**, **cv maker
 | `/ai-ats-checker` | EN | ai ats checker | ats checker free, cv ats score, ats resume checker, cv checker online | T |
 | `/bn/ai-ats-checker` | BN | এআই ATS চেকার | সিভির ATS স্কোর, সিভি চেক, ATS স্কোর চেক | T |
 
+## Update 2026-12-07: generic "CV builder" keywords
+
+Target keywords from the owner: **CV builder**, **AI CV builder**, **free CV builder**, **best CV builder**,
+**AI CV build**, **CV builder online**, **best free CV builder**.
+
+- **Home (`/`)** owns all of them. Title "AI CV Builder BD – Best Free CV Builder Online in Bangladesh" (60
+  chars) covers AI CV builder, CV builder, free/best free CV builder and CV builder online. The H1 is
+  "Free AI CV Builder Online for Jobs in Bangladesh"; H2s use "build your CV with AI" and "free AI CV
+  builder"; a "What is an AI CV builder?" section and FAQs ("What is the best free CV builder?", "Can AI
+  build my CV for me?", "Is this CV builder online...?") carry the rest. Bangla home mirrors it.
+- **`/best-free-cv-maker`** now titles itself "Best Free CV Builder" (slug unchanged, so no redirect), as the
+  supporting page for "best CV builder" / "best free CV builder".
+- Generic English terms like "CV builder" are global and dominated by Canva, Zety, Resume.io and similar.
+  Expect to rank first for the Bangladesh-qualified versions (searches from Bangladesh, "cv builder bd"),
+  and only with backlinks and time for the bare terms.
+
 ## After launch
 
 - Check Search Console every week for queries with impressions but CTR under 2%, and rewrite those
