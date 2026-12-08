@@ -32,6 +32,8 @@ export default function JobsPage() {
       <SEO
         title={t("jobs.seoTitle")}
         description={t("jobs.seoDescription")}
+        // An empty listing is a thin page; keep it out of Google until circulars are published
+        noIndex={data?.jobs.length === 0}
         jsonLd={breadcrumbLd([
           { name: t("nav.home"), path: lp("/") },
           { name: t("jobs.h1"), path: lp("/jobs") },

@@ -213,12 +213,13 @@ for (const url of PRERENDER_ROUTES) {
   const result = await render(url, initialData);
   const outFile = url === "/" ? path.join(dist, "index.html") : path.join(dist, url.slice(1), "index.html");
   writePage(url, outFile, result, { initialData });
-  manifest.push({ path: url, lang: result.lang, lastmod: GUIDE_DATES[basePath] ?? today });
+  manifest.push({ path: url, lang: result.lang, lastmod: GUIDE_DATES[basePath] ?? today, noIndex: Boolean(result.head?.noIndex) });
   console.log(`prerendered ${url}`);
 }
 
 const routesByBase = new Map();
-for (const route of manifest) {
+// Pages that render noindex (e.g. /jobs while there are no circulars) stay out of the sitemap
+for (const route of manifest.filter((r) => !r.noIndex)) {
   const base = route.path.replace(/^\/bn(?=\/|$)/, "") || "/";
   const entry = routesByBase.get(base) ?? { lastmod: route.lastmod };
   entry[route.lang] = route.path;
