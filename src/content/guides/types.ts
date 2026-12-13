@@ -39,6 +39,10 @@ export interface GuideMeta extends Record<Lang, GuideMetaLocale> {
   /** Builder entry point the CTA should open */
   ctaHref: string;
   related: string[];
+  /** Sample CV image shown near the top of the guide (see GUIDE_SAMPLES) */
+  sample?: GuideSampleKey;
 }
+
+export type GuideSampleKey = "experienced" | "fresher" | "government" | "bank";
 
 export type GuideBody = Record<Lang, GuideBodyLocale>;

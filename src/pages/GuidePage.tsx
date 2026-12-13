@@ -5,7 +5,7 @@ import { ArrowRight, CheckCircle2, ChevronRight } from "lucide-react";
 import { SEO } from "@/components/seo/SEO";
 import { AdSlot } from "@/components/AdSlot";
 import { Button } from "@/components/ui/button";
-import { getGuide, getLoadedGuideBody, loadGuideBody } from "@/content/guides";
+import { getGuide, getLoadedGuideBody, GUIDE_SAMPLES, loadGuideBody } from "@/content/guides";
 import { useLang } from "@/lib/useLang";
 import { breadcrumbLd, faqLd, howToLd, articleLd, toolLd } from "@/lib/jsonld";
 
@@ -20,6 +20,8 @@ export default function GuidePage({ slug }: { slug: string }) {
   const copy = { ...guide[lang], ...body[lang] };
   const path = lp(`/${guide.slug}`);
   const stepSection = copy.sections.find((section) => section.steps?.length);
+  const sample = guide.sample ? GUIDE_SAMPLES[guide.sample] : undefined;
+  const sampleAlt = guide.sample ? t(`guides.samples.${guide.sample}`) : "";
 
   const jsonLd: object[] = [
     articleLd({
@@ -29,6 +31,7 @@ export default function GuidePage({ slug }: { slug: string }) {
       lang,
       datePublished: guide.updated,
       dateModified: guide.updated,
+      image: sample?.src,
     }),
     breadcrumbLd([
       { name: t("nav.home"), path: lp("/") },
@@ -82,6 +85,18 @@ export default function GuidePage({ slug }: { slug: string }) {
               </Link>
             </Button>
           </div>
+
+          {sample && (
+            <figure className="mt-8">
+              <a href={sample.src} target="_blank" rel="noopener" className="block overflow-hidden rounded-xl border border-border bg-white shadow-sm">
+                <img src={sample.src} width={sample.width} height={sample.height} alt={sampleAlt} loading="lazy" decoding="async" className="h-auto w-full" />
+              </a>
+              <figcaption className="mt-2 text-center text-sm text-muted">
+                {sampleAlt}. {t("guides.sampleCaption")}{" "}
+                <Link to={lp("/templates")} className="text-primary hover:underline">{t("guides.browseTemplates")}</Link>
+              </figcaption>
+            </figure>
+          )}
 
           {copy.sections.map((section) => (
             <section key={section.heading} className="mt-10">
