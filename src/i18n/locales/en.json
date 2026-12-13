@@ -271,7 +271,14 @@
     "hubSeoTitle": "CV Guides & Career Tips for Bangladesh",
     "hubSeoDescription": "Free guides on CV format, fresher CVs, government job CVs, biodata and cover letters for Bangladeshi job seekers, in English and Bangla.",
     "latestPosts": "Latest articles",
-    "noPosts": "New articles are coming soon."
+    "noPosts": "New articles are coming soon.",
+    "sampleCaption": "Fictional example made with our free CV builder.",
+    "samples": {
+      "experienced": "Sample CV format for an experienced job seeker in Bangladesh",
+      "fresher": "Sample fresher CV format for Bangladesh",
+      "government": "Sample government job CV and biodata format for Bangladesh",
+      "bank": "Sample bank job CV format for Bangladesh"
+    }
   },
   "footer": {
     "description": "Free AI CV builder and online CV maker for jobs in Bangladesh. Build ATS-friendly CVs in Bangla and English.",

@@ -1,4 +1,5 @@
 import { GUIDE_META } from "./meta";
+export { GUIDE_SAMPLES } from "./meta";
 import type { GuideBody, GuideMeta } from "./types";
 
 export type { GuideBody, GuideBodyLocale, GuideMeta, GuideMetaLocale, GuideSection } from "./types";

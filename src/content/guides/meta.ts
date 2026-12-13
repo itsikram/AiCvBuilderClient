@@ -1,9 +1,18 @@
-import type { GuideMeta } from "./types";
+import type { GuideMeta, GuideSampleKey } from "./types";
+
+/** Real sample CVs (public/samples), rendered from fictional data; sizes match the files. */
+export const GUIDE_SAMPLES: Record<GuideSampleKey, { src: string; width: number; height: number }> = {
+  experienced: { src: "/samples/experienced-cv-sample.webp", width: 830, height: 886 },
+  fresher: { src: "/samples/fresher-cv-sample.webp", width: 830, height: 864 },
+  government: { src: "/samples/government-cv-sample.webp", width: 830, height: 972 },
+  bank: { src: "/samples/bank-cv-sample.webp", width: 830, height: 1019 },
+};
 
 /** Lightweight guide metadata used by navigation, routes and the sitemap. Bodies load lazily. */
 export const GUIDE_META: GuideMeta[] = [
   {
     "slug": "cv-format-bangladesh",
+    "sample": "experienced",
     "updated": "2026-10-19",
     "ctaHref": "/register",
     "related": [
@@ -28,6 +37,7 @@ export const GUIDE_META: GuideMeta[] = [
   },
   {
     "slug": "cv-format-pdf-download",
+    "sample": "experienced",
     "updated": "2026-11-05",
     "ctaHref": "/register",
     "related": [
@@ -51,6 +61,7 @@ export const GUIDE_META: GuideMeta[] = [
   },
   {
     "slug": "best-free-cv-maker",
+    "sample": "fresher",
     "updated": "2026-11-08",
     "ctaHref": "/register",
     "related": [
@@ -60,7 +71,7 @@ export const GUIDE_META: GuideMeta[] = [
       "fresher-cv-format"
     ],
     "en": {
-      "title": "Best Free CV Builder in Bangladesh (2026): How to Choose",
+      "title": "Best Free CV Builder BD (2026): Free CV Maker Bangladesh",
       "description": "How to pick the best free CV builder or CV maker for jobs in Bangladesh: BD format, Bangla, free PDF, ATS and mobile. A checklist, pros and cons and FAQs.",
       "h1": "Best Free CV Builder for Bangladesh: How to Choose",
       "label": "Best free CV builder"
@@ -74,13 +85,15 @@ export const GUIDE_META: GuideMeta[] = [
   },
   {
     "slug": "fresher-cv-format",
+    "sample": "fresher",
     "updated": "2026-10-19",
     "ctaHref": "/register",
     "related": [
       "cv-format-bangladesh",
       "cv-writing-tips",
       "cover-letter-bangladesh",
-      "cv-format-pdf-download"
+      "cv-format-pdf-download",
+      "career-objective-for-cv"
     ],
     "en": {
       "title": "Fresher CV Format BD – CV for Your First Job (No Experience)",
@@ -97,6 +110,7 @@ export const GUIDE_META: GuideMeta[] = [
   },
   {
     "slug": "biodata-format",
+    "sample": "government",
     "updated": "2026-10-19",
     "ctaHref": "/register",
     "related": [
@@ -119,13 +133,15 @@ export const GUIDE_META: GuideMeta[] = [
   },
   {
     "slug": "government-job-cv",
+    "sample": "government",
     "updated": "2026-10-19",
     "ctaHref": "/register",
     "related": [
       "cv-format-bangladesh",
       "biodata-format",
       "cover-letter-bangladesh",
-      "bank-job-cv"
+      "bank-job-cv",
+      "teacher-job-cv"
     ],
     "en": {
       "title": "CV for Government Job in Bangladesh – Format & Checklist",
@@ -165,12 +181,14 @@ export const GUIDE_META: GuideMeta[] = [
   },
   {
     "slug": "bank-job-cv",
+    "sample": "bank",
     "updated": "2026-11-05",
     "ctaHref": "/register",
     "related": [
       "cv-format-bangladesh",
       "government-job-cv",
-      "cover-letter-bangladesh"
+      "cover-letter-bangladesh",
+      "job-interview-questions"
     ],
     "en": {
       "title": "CV Format for Bank Job in Bangladesh – With Sample",
@@ -187,6 +205,7 @@ export const GUIDE_META: GuideMeta[] = [
   },
   {
     "slug": "bdjobs-cv-format",
+    "sample": "experienced",
     "updated": "2026-10-19",
     "ctaHref": "/register",
     "related": [
@@ -210,13 +229,15 @@ export const GUIDE_META: GuideMeta[] = [
   },
   {
     "slug": "cv-writing-tips",
+    "sample": "experienced",
     "updated": "2026-10-19",
     "ctaHref": "/register",
     "related": [
       "cv-format-bangladesh",
       "fresher-cv-format",
       "bdjobs-cv-format",
-      "ats-friendly-cv"
+      "ats-friendly-cv",
+      "career-objective-for-cv"
     ],
     "en": {
       "title": "How to Write a CV in Bangladesh – 9 Steps That Work",
@@ -233,6 +254,7 @@ export const GUIDE_META: GuideMeta[] = [
   },
   {
     "slug": "ats-friendly-cv",
+    "sample": "experienced",
     "updated": "2026-11-05",
     "ctaHref": "/register",
     "related": [
@@ -262,7 +284,8 @@ export const GUIDE_META: GuideMeta[] = [
       "cv-writing-tips",
       "bdjobs-cv-format",
       "cv-format-bangladesh",
-      "abroad-job-cv"
+      "abroad-job-cv",
+      "ngo-job-cv"
     ],
     "en": {
       "title": "Cover Letter for Job Application in Bangladesh + Sample",
@@ -284,7 +307,8 @@ export const GUIDE_META: GuideMeta[] = [
     "related": [
       "cv-format-bangladesh",
       "ats-friendly-cv",
-      "cover-letter-bangladesh"
+      "cover-letter-bangladesh",
+      "job-interview-questions"
     ],
     "en": {
       "title": "CV for Abroad Job from Bangladesh – Gulf, Malaysia, EU",
@@ -297,6 +321,101 @@ export const GUIDE_META: GuideMeta[] = [
       "description": "বাংলাদেশ থেকে বিদেশে চাকরির সিভি কীভাবে লিখবেন: পাসপোর্টের তথ্য, মধ্যপ্রাচ্য ও মালয়েশিয়ার নিয়ম, ইউরোপের ইউরোপাস, আর প্রতারণা থেকে সাবধানতা।",
       "h1": "বিদেশে চাকরির জন্য সিভি",
       "label": "বিদেশে চাকরির সিভি"
+    }
+  },
+  {
+    "slug": "career-objective-for-cv",
+    "sample": "fresher",
+    "updated": "2026-12-13",
+    "ctaHref": "/register",
+    "related": [
+      "fresher-cv-format",
+      "cv-writing-tips",
+      "job-interview-questions",
+      "cv-format-bangladesh"
+    ],
+    "en": {
+      "title": "Career Objective for CV: 12 Examples for Freshers (BD)",
+      "description": "How to write a career objective for your CV in Bangladesh, with copy-ready examples for freshers and experienced candidates in accounts, bank and sales.",
+      "h1": "Career Objective for CV: Examples for Bangladesh",
+      "label": "Career objective"
+    },
+    "bn": {
+      "title": "সিভির ক্যারিয়ার অবজেক্টিভ – ফ্রেশারদের নমুনাসহ",
+      "description": "বাংলাদেশে সিভির ক্যারিয়ার অবজেক্টিভ লেখার নিয়ম, ফ্রেশার ও অভিজ্ঞদের জন্য অ্যাকাউন্টস, ব্যাংক, সেলস, শিক্ষকতা ও এনজিওর নমুনা।",
+      "h1": "সিভির ক্যারিয়ার অবজেক্টিভ: নমুনাসহ লেখার নিয়ম",
+      "label": "ক্যারিয়ার অবজেক্টিভ"
+    }
+  },
+  {
+    "slug": "ngo-job-cv",
+    "sample": "experienced",
+    "updated": "2026-12-13",
+    "ctaHref": "/register",
+    "related": [
+      "cv-format-bangladesh",
+      "government-job-cv",
+      "cover-letter-bangladesh",
+      "career-objective-for-cv"
+    ],
+    "en": {
+      "title": "CV for NGO Job in Bangladesh – Format & Examples",
+      "description": "Write a CV for NGO jobs in Bangladesh: field experience, districts, donors, results, trainings like PSEA, and examples that turn duties into results.",
+      "h1": "CV for NGO Jobs in Bangladesh",
+      "label": "NGO job CV"
+    },
+    "bn": {
+      "title": "এনজিও চাকরির সিভি ফরমেট – নমুনা ও টিপস",
+      "description": "বাংলাদেশে এনজিওর চাকরির জন্য সিভি: মাঠের অভিজ্ঞতা, জেলা, দাতা সংস্থা, ফলাফল, PSEA ট্রেনিং এবং দায়িত্বকে ফলাফলে বদলানোর উদাহরণ।",
+      "h1": "এনজিওর চাকরির জন্য সিভি",
+      "label": "এনজিও চাকরির সিভি"
+    }
+  },
+  {
+    "slug": "job-interview-questions",
+    "updated": "2026-12-13",
+    "ctaHref": "/register",
+    "related": [
+      "career-objective-for-cv",
+      "bank-job-cv",
+      "cv-writing-tips",
+      "government-job-cv"
+    ],
+    "en": {
+      "title": "Job Interview Questions in Bangladesh (With Answers)",
+      "description": "10 common job interview and viva questions in Bangladesh with sample answers, salary tips and an interview-day checklist for private, bank and govt jobs.",
+      "h1": "Common Job Interview Questions in Bangladesh",
+      "label": "Interview questions"
+    },
+    "bn": {
+      "title": "চাকরির ইন্টারভিউ প্রশ্ন ও উত্তর – বাংলাদেশ",
+      "description": "বাংলাদেশে চাকরির ইন্টারভিউ ও ভাইভার ১০টি সাধারণ প্রশ্ন, নমুনা উত্তর, বেতন নিয়ে কৌশল এবং বেসরকারি, ব্যাংক ও সরকারি চাকরির চেকলিস্ট।",
+      "h1": "চাকরির ইন্টারভিউয়ের সাধারণ প্রশ্ন ও উত্তর",
+      "label": "ইন্টারভিউ প্রশ্ন"
+    }
+  },
+  {
+    "slug": "teacher-job-cv",
+    "sample": "experienced",
+    "updated": "2026-12-13",
+    "ctaHref": "/register",
+    "related": [
+      "government-job-cv",
+      "cv-format-bangladesh",
+      "career-objective-for-cv",
+      "job-interview-questions"
+    ],
+    "en": {
+      "title": "Teacher CV Format for Bangladesh (School & College)",
+      "description": "Teacher CV format for Bangladesh: NTRCA and training, subjects and classes, results like pass rates, a demo class checklist and a free teacher CV builder.",
+      "h1": "Teacher CV Format for Bangladesh",
+      "label": "Teacher CV"
+    },
+    "bn": {
+      "title": "শিক্ষকের সিভি ফরমেট – স্কুল, কলেজ ও এনটিআরসিএ",
+      "description": "বাংলাদেশে শিক্ষকের সিভি ফরমেট: এনটিআরসিএ ও ট্রেনিং, বিষয় ও শ্রেণি, পাসের হারের মতো ফলাফল, ডেমো ক্লাস চেকলিস্ট এবং ফ্রি সিভি বিল্ডার।",
+      "h1": "শিক্ষকের সিভি ফরমেট",
+      "label": "শিক্ষকের সিভি"
     }
   }
 ];
