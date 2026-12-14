@@ -16,6 +16,9 @@ interface BlogFormState {
   content: string;
   coverImage: string;
   tags: string;
+  /** Search result title and description; the post title and excerpt are used when empty */
+  metaTitle: string;
+  metaDescription: string;
   language: "en" | "bn";
   isPublished: boolean;
 }
@@ -27,6 +30,8 @@ const initialBlogForm: BlogFormState = {
   content: "",
   coverImage: "",
   tags: "",
+  metaTitle: "",
+  metaDescription: "",
   language: "en",
   isPublished: true,
 };
@@ -75,6 +80,8 @@ export default function AdminDashboardPage() {
         coverImage?: string;
         language?: "en" | "bn";
         tags?: string[];
+        metaTitle?: string;
+        metaDescription?: string;
       }>;
     },
   });
@@ -119,6 +126,8 @@ export default function AdminDashboardPage() {
       content: blog.content || "",
       coverImage: blog.coverImage || "",
       tags: Array.isArray(blog.tags) ? blog.tags.join(", ") : "",
+      metaTitle: blog.metaTitle || "",
+      metaDescription: blog.metaDescription || "",
       language: blog.language || "en",
       isPublished: Boolean(blog.isPublished),
     });
@@ -161,6 +170,10 @@ export default function AdminDashboardPage() {
     if (coverImageFile) {
       formData.append("coverImage", coverImageFile);
     }
+
+    // The API ignores empty values, so a cleared field keeps its saved text
+    if (blogForm.metaTitle.trim()) formData.append("metaTitle", blogForm.metaTitle.trim());
+    if (blogForm.metaDescription.trim()) formData.append("metaDescription", blogForm.metaDescription.trim());
 
     if (payload.isPublished && !existingBlog?.publishedAt) {
       formData.append("publishedAt", new Date().toISOString());
@@ -323,6 +336,26 @@ export default function AdminDashboardPage() {
               onChange={(e) => setBlogForm((prev) => ({ ...prev, excerpt: e.target.value }))}
               placeholder="Short summary shown on the blog list"
             />
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-4">
+            <div className="space-y-2">
+              <label className="text-sm font-medium">SEO title ({blogForm.metaTitle.length}/60)</label>
+              <Input
+                value={blogForm.metaTitle}
+                onChange={(e) => setBlogForm((prev) => ({ ...prev, metaTitle: e.target.value }))}
+                placeholder="Title shown in Google; defaults to the blog title"
+              />
+            </div>
+            <div className="space-y-2">
+              <label className="text-sm font-medium">SEO description ({blogForm.metaDescription.length}/155)</label>
+              <textarea
+                className="flex min-h-[72px] w-full rounded-lg border border-border bg-background px-3 py-2 text-base sm:text-sm"
+                value={blogForm.metaDescription}
+                onChange={(e) => setBlogForm((prev) => ({ ...prev, metaDescription: e.target.value }))}
+                placeholder="120–155 characters shown under the title in Google; defaults to the excerpt"
+              />
+            </div>
           </div>
 
           <div className="space-y-2">
