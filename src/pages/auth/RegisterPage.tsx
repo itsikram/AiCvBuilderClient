@@ -6,7 +6,7 @@ import { Gift } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { TextField } from "@/components/editor/fields";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardDescription } from "@/components/ui/card";
 import { SEO } from "@/components/seo/SEO";
 import api, { getErrorMessage } from "@/lib/api";
 import { useAuthStore } from "@/store/authStore";
@@ -109,7 +109,7 @@ export default function RegisterPage() {
       <div className="min-h-[80vh] flex items-center justify-center px-4 py-12">
         <Card className="w-full max-w-md">
           <CardHeader className="text-center">
-            <CardTitle className="text-2xl">{t("auth.register")}</CardTitle>
+            <h1 className="text-2xl font-semibold leading-none tracking-tight">{t("auth.register")}</h1>
             <CardDescription>{t("auth.registerSubtitle")}</CardDescription>
           </CardHeader>
           <CardContent>
