@@ -8,7 +8,7 @@ Items marked **(you)** need your Google/Microsoft account; nothing here can be a
 - [ ] `https://aicvbuilderbd.online/` loads, and `http://`, `http://www.` and `https://www.` each 301 to it.
       Test with `curl -I http://www.aicvbuilderbd.online/`; the response must be `301` with a `Location:` header pointing at the https apex.
 - [ ] `https://aicvbuilderbd.online/robots.txt` lists the sitemap and blocks `/api/`, `/dashboard`, `/admin` and `/r/`.
-- [ ] `https://aicvbuilderbd.online/sitemap.xml` lists 48 page URLs (24 English + 24 Bangla) plus published blog posts and job circulars.
+- [ ] `https://aicvbuilderbd.online/sitemap.xml` lists about 68 page URLs (English and Bangla pages, plus login and register) plus published blog posts and job circulars.
 - [ ] A random URL such as `/this-does-not-exist` returns **HTTP 404**, not 200.
 - [ ] View the source of `/bn/cv-format-bangladesh`: it should have Bangla text inside `<div id="root">`, `<html lang="bn-BD">`,
       a canonical link, and three `hreflang` links (en-BD, bn-BD, x-default).
@@ -28,7 +28,7 @@ Items marked **(you)** need your Google/Microsoft account; nothing here can be a
 6. **URL Inspection**: inspect `https://aicvbuilderbd.online/` and `https://aicvbuilderbd.online/bn`, then click **Request indexing** for each.
    Repeat for the most important guides (cv-format-bangladesh, cv-format-pdf-download, fresher-cv-format and their `/bn` twins),
    then the 2026-11 additions: bank-job-cv, abroad-job-cv and ats-friendly-cv, and best-free-cv-maker (plus `/bn/best-free-cv-maker`), then the free tools: `/jobs`, `/photo-signature-resizer` and
-   `/marriage-biodata-maker` and their `/bn` twins.
+   `/marriage-biodata-maker` and their `/bn` twins, then the 2026-12 guides: job-application-letter, skills-for-cv, garments-job-cv and reference-in-cv (plus their `/bn` twins).
 7. **See it in the admin panel (Admin → SEO & keywords).** In Google Cloud Console, enable the *Google Search Console API*,
    create a service account (no roles) and download a JSON key. In Search Console → Settings → Users and permissions, add
    the service account's email as a **Restricted** user. Paste the whole JSON file into Admin → Settings → Google Search
