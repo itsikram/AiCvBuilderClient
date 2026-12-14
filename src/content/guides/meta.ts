@@ -20,7 +20,8 @@ export const GUIDE_META: GuideMeta[] = [
       "fresher-cv-format",
       "cv-format-pdf-download",
       "government-job-cv",
-      "biodata-format"
+      "biodata-format",
+      "garments-job-cv"
     ],
     "en": {
       "title": "CV Format for Job in Bangladesh (2026) + Free Builder",
@@ -93,7 +94,8 @@ export const GUIDE_META: GuideMeta[] = [
       "cv-writing-tips",
       "cover-letter-bangladesh",
       "cv-format-pdf-download",
-      "career-objective-for-cv"
+      "career-objective-for-cv",
+      "skills-for-cv"
     ],
     "en": {
       "title": "Fresher CV Format BD – CV for Your First Job (No Experience)",
@@ -116,7 +118,8 @@ export const GUIDE_META: GuideMeta[] = [
     "related": [
       "government-job-cv",
       "cv-format-bangladesh",
-      "fresher-cv-format"
+      "fresher-cv-format",
+      "reference-in-cv"
     ],
     "en": {
       "title": "Biodata Format for Job in Bangladesh – With Example",
@@ -141,7 +144,8 @@ export const GUIDE_META: GuideMeta[] = [
       "biodata-format",
       "cover-letter-bangladesh",
       "bank-job-cv",
-      "teacher-job-cv"
+      "teacher-job-cv",
+      "job-application-letter"
     ],
     "en": {
       "title": "CV for Government Job in Bangladesh – Format & Checklist",
@@ -237,7 +241,8 @@ export const GUIDE_META: GuideMeta[] = [
       "fresher-cv-format",
       "bdjobs-cv-format",
       "ats-friendly-cv",
-      "career-objective-for-cv"
+      "career-objective-for-cv",
+      "skills-for-cv"
     ],
     "en": {
       "title": "How to Write a CV in Bangladesh – 9 Steps That Work",
@@ -261,7 +266,8 @@ export const GUIDE_META: GuideMeta[] = [
       "ai-ats-checker",
       "cv-writing-tips",
       "bdjobs-cv-format",
-      "cv-format-pdf-download"
+      "cv-format-pdf-download",
+      "skills-for-cv"
     ],
     "en": {
       "title": "ATS Friendly CV Format – Pass Online Job Screening",
@@ -285,7 +291,8 @@ export const GUIDE_META: GuideMeta[] = [
       "bdjobs-cv-format",
       "cv-format-bangladesh",
       "abroad-job-cv",
-      "ngo-job-cv"
+      "ngo-job-cv",
+      "job-application-letter"
     ],
     "en": {
       "title": "Cover Letter for Job Application in Bangladesh + Sample",
@@ -332,7 +339,8 @@ export const GUIDE_META: GuideMeta[] = [
       "fresher-cv-format",
       "cv-writing-tips",
       "job-interview-questions",
-      "cv-format-bangladesh"
+      "cv-format-bangladesh",
+      "skills-for-cv"
     ],
     "en": {
       "title": "Career Objective for CV: 12 Examples for Freshers (BD)",
@@ -416,6 +424,101 @@ export const GUIDE_META: GuideMeta[] = [
       "description": "বাংলাদেশে শিক্ষকের সিভি ফরমেট: এনটিআরসিএ ও ট্রেনিং, বিষয় ও শ্রেণি, পাসের হারের মতো ফলাফল, ডেমো ক্লাস চেকলিস্ট এবং ফ্রি সিভি বিল্ডার।",
       "h1": "শিক্ষকের সিভি ফরমেট",
       "label": "শিক্ষকের সিভি"
+    }
+  },
+  {
+    "slug": "job-application-letter",
+    "updated": "2026-12-14",
+    "ctaHref": "/register",
+    "related": [
+      "cover-letter-bangladesh",
+      "government-job-cv",
+      "cv-format-bangladesh",
+      "reference-in-cv"
+    ],
+    "en": {
+      "title": "Job Application Letter Format in Bangladesh + Sample",
+      "description": "How to write a job application letter in Bangladesh: To, subject, body, attachments and signature, with a copy-ready sample and govt application tips.",
+      "h1": "Job Application Letter Format for Bangladesh",
+      "label": "Application letter"
+    },
+    "bn": {
+      "title": "চাকরির আবেদন পত্র লেখার নিয়ম – দরখাস্তের নমুনা",
+      "description": "চাকরির দরখাস্ত লেখার নিয়ম: বরাবর, বিষয়, মূল অংশ, সংযুক্তি ও স্বাক্ষর, কপি করার মতো নমুনা এবং সরকারি চাকরির আবেদনের টিপস।",
+      "h1": "চাকরির আবেদন পত্র (দরখাস্ত) লেখার নিয়ম",
+      "label": "চাকরির আবেদন পত্র"
+    }
+  },
+  {
+    "slug": "skills-for-cv",
+    "sample": "experienced",
+    "updated": "2026-12-14",
+    "ctaHref": "/register",
+    "related": [
+      "cv-writing-tips",
+      "ats-friendly-cv",
+      "fresher-cv-format",
+      "career-objective-for-cv"
+    ],
+    "en": {
+      "title": "Skills for CV: Examples for Bangladesh Jobs (2026)",
+      "description": "Which skills to put on your CV in Bangladesh: job, computer and soft skills, examples by job type, how many to list and where, plus mistakes to avoid.",
+      "h1": "Skills for CV: Examples for Bangladesh Jobs",
+      "label": "Skills for CV"
+    },
+    "bn": {
+      "title": "সিভিতে দক্ষতা (Skills) কী লিখবেন – উদাহরণসহ",
+      "description": "সিভিতে কোন দক্ষতা লিখবেন: পেশাগত, কম্পিউটার ও সফট স্কিল, চাকরির ধরন অনুযায়ী উদাহরণ, কয়টি ও কোথায় লিখবেন এবং যেসব ভুল এড়াবেন।",
+      "h1": "সিভিতে দক্ষতা (Skills) লেখার নিয়ম ও উদাহরণ",
+      "label": "সিভির দক্ষতা"
+    }
+  },
+  {
+    "slug": "garments-job-cv",
+    "sample": "experienced",
+    "updated": "2026-12-14",
+    "ctaHref": "/register",
+    "related": [
+      "cv-format-bangladesh",
+      "skills-for-cv",
+      "fresher-cv-format",
+      "job-interview-questions"
+    ],
+    "en": {
+      "title": "Garments Job CV Format BD – Merchandiser, IE & QC",
+      "description": "CV format for garments (RMG) jobs in Bangladesh: merchandiser, IE, quality and commercial roles, buyers, numbers recruiters want and example lines.",
+      "h1": "CV Format for Garments Jobs in Bangladesh",
+      "label": "Garments job CV"
+    },
+    "bn": {
+      "title": "গার্মেন্টস চাকরির সিভি ফরমেট – মার্চেন্ডাইজার ও কিউসি",
+      "description": "গার্মেন্টস (আরএমজি) চাকরির সিভি ফরমেট: মার্চেন্ডাইজার, আইই, কোয়ালিটি ও কমার্শিয়াল পদ, বায়ার, নিয়োগকর্তারা যে সংখ্যা চান এবং উদাহরণ।",
+      "h1": "গার্মেন্টসের চাকরির জন্য সিভি ফরমেট",
+      "label": "গার্মেন্টস সিভি"
+    }
+  },
+  {
+    "slug": "reference-in-cv",
+    "sample": "fresher",
+    "updated": "2026-12-14",
+    "ctaHref": "/register",
+    "related": [
+      "cv-format-bangladesh",
+      "fresher-cv-format",
+      "biodata-format",
+      "job-application-letter"
+    ],
+    "en": {
+      "title": "How to Write References in a CV (Bangladesh) + Example",
+      "description": "How to write references in a CV for Bangladesh jobs: how many, who to choose, what details to include, a sample and who not to use as a reference.",
+      "h1": "How to Write References in a CV",
+      "label": "CV references"
+    },
+    "bn": {
+      "title": "সিভিতে রেফারেন্স লেখার নিয়ম – নমুনাসহ",
+      "description": "সিভিতে রেফারেন্স কীভাবে লিখবেন: কয়টি দেবেন, কাকে বেছে নেবেন, কী তথ্য লাগবে, নমুনা এবং কাকে রেফারেন্স হিসেবে দেবেন না।",
+      "h1": "সিভিতে রেফারেন্স লেখার নিয়ম",
+      "label": "সিভির রেফারেন্স"
     }
   }
 ];

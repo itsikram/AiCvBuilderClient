@@ -98,6 +98,14 @@ Every public page exists in English at `/path` and in Bangla at `/bn/path`, link
 | `/bn/abroad-job-cv` | BN | বিদেশে চাকরির সিভি | বিদেশে চাকরির সিভি ফরমেট, সৌদি/দুবাই চাকরির সিভি, ইউরোপাস সিভি | I/T | medium |
 | `/cover-letter-bangladesh` | EN | cover letter bd | cover letter for job application bangladesh, cover letter format, ai cover letter | I/T | medium |
 | `/bn/cover-letter-bangladesh` | BN | কভার লেটার লেখার নিয়ম | চাকরির আবেদনপত্র, কভার লেটার ফরমেট, দরখাস্ত লেখার নিয়ম | I/T | medium |
+| `/job-application-letter` | EN | job application letter format bangladesh | application letter for job, application letter sample, job application bd | I | high (est.) |
+| `/bn/job-application-letter` | BN | চাকরির আবেদন পত্র লেখার নিয়ম | দরখাস্ত লেখার নিয়ম, চাকরির দরখাস্ত, আবেদন পত্রের নমুনা | I | high (est.) |
+| `/skills-for-cv` | EN | skills for cv | computer skills for cv, soft skills for cv, cv skills examples | I | high (est.) |
+| `/bn/skills-for-cv` | BN | সিভিতে দক্ষতা | সিভির স্কিল, কম্পিউটার দক্ষতা সিভি | I | medium (est.) |
+| `/garments-job-cv` | EN | garments job cv format | merchandiser cv bd, rmg cv, quality controller cv garments | I/T | medium (est.) |
+| `/bn/garments-job-cv` | BN | গার্মেন্টস চাকরির সিভি | মার্চেন্ডাইজার সিভি, গার্মেন্টস সিভি ফরমেট | I/T | medium (est.) |
+| `/reference-in-cv` | EN | reference in cv | how to write reference in cv, cv reference example | I | medium (est.) |
+| `/bn/reference-in-cv` | BN | সিভিতে রেফারেন্স | রেফারেন্স লেখার নিয়ম | I | lower (est.) |
 | `/templates` | EN | cv template bangladesh | ats cv template, professional cv template, cv template with photo | C/T | medium |
 | `/bn/templates` | BN | সিভি টেমপ্লেট | ছবিসহ সিভি, প্রফেশনাল সিভি ডিজাইন | C/T | lower |
 | `/pricing` | EN/BN | ai cv builder bd price | free cv download, premium cv templates | C | low |
