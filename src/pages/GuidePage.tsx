@@ -94,6 +94,8 @@ export default function GuidePage({ slug }: { slug: string }) {
               <figcaption className="mt-2 text-center text-sm text-muted">
                 {sampleAlt}. {t("guides.sampleCaption")}{" "}
                 <Link to={lp("/templates")} className="text-primary hover:underline">{t("guides.browseTemplates")}</Link>
+                {" · "}
+                <a href={sample.pdf} download className="text-primary hover:underline">{t("guides.downloadSamplePdf")}</a>
               </figcaption>
             </figure>
           )}

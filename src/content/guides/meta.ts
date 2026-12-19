@@ -1,11 +1,11 @@
 import type { GuideMeta, GuideSampleKey } from "./types";
 
 /** Real sample CVs (public/samples), rendered from fictional data; sizes match the files. */
-export const GUIDE_SAMPLES: Record<GuideSampleKey, { src: string; width: number; height: number }> = {
-  experienced: { src: "/samples/experienced-cv-sample.webp", width: 830, height: 886 },
-  fresher: { src: "/samples/fresher-cv-sample.webp", width: 830, height: 864 },
-  government: { src: "/samples/government-cv-sample.webp", width: 830, height: 972 },
-  bank: { src: "/samples/bank-cv-sample.webp", width: 830, height: 1019 },
+export const GUIDE_SAMPLES: Record<GuideSampleKey, { src: string; pdf: string; width: number; height: number }> = {
+  experienced: { src: "/samples/experienced-cv-sample.webp", pdf: "/samples/experienced-cv-sample.pdf", width: 830, height: 886 },
+  fresher: { src: "/samples/fresher-cv-sample.webp", pdf: "/samples/fresher-cv-sample.pdf", width: 830, height: 864 },
+  government: { src: "/samples/government-cv-sample.webp", pdf: "/samples/government-cv-sample.pdf", width: 830, height: 972 },
+  bank: { src: "/samples/bank-cv-sample.webp", pdf: "/samples/bank-cv-sample.pdf", width: 830, height: 1019 },
 };
 
 /** Lightweight guide metadata used by navigation, routes and the sitemap. Bodies load lazily. */
