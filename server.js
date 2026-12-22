@@ -2,10 +2,16 @@
 // serving static files through Apache. Mirrors the rules scripts/prerender.mjs writes to
 // dist/.htaccess: clean URLs for prerendered pages, the SPA shell for app routes, real 404s,
 // and the same caching and security headers. No dependencies, so `npm start` needs only Node.
+//
+// For search engines it also answers conditional requests with 304 (Googlebot re-checks pages with
+// If-None-Match / If-Modified-Since, so unchanged pages cost it almost nothing and it can crawl
+// more of the site), compresses with Brotli, and redirects "/index.html" style duplicates.
 import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
 import zlib from "node:zlib";
+import crypto from "node:crypto";
+import { promisify } from "node:util";
 import { fileURLToPath } from "node:url";
 
 const port = process.env.PORT || 3000;
@@ -17,6 +23,9 @@ const dist = path.join(path.dirname(fileURLToPath(import.meta.url)), "dist");
 // prerendered page carries, which points Google at https://aicvbuilderbd.online.
 
 const APP_ROUTE = /^\/(dashboard|admin|forgot-password|reset-password|verify-email|r)(\/.*)?$/;
+// Files in dist/ that are not pages: the app shell and the build manifest. Asked for directly,
+// they are kept out of the index (the shell is still served, indexable, for new blog posts).
+const NOT_PAGES = new Set(["/spa.html", "/prerender-manifest.json"]);
 // Blog posts and job circulars published since the last build
 const NEW_BLOG_POST = /^\/(bn\/)?(blog|jobs)\/[A-Za-z0-9-]+$/;
 
@@ -81,28 +90,89 @@ const cacheControl = (urlPath, ext) =>
       ? "no-cache"
       : "public, max-age=86400";
 
-const send = (req, res, file, status = 200, extraHeaders = {}) => {
+const brotli = promisify(zlib.brotliCompress);
+const gzip = promisify(zlib.gzip);
+
+// Each file is read, hashed and compressed once, then answered from memory (dist/ is a few MB).
+// The old code gzipped every response again as it streamed, which cost CPU and time on each hit.
+const cache = new Map();
+const load = (file) => {
+  const stat = fs.statSync(file);
+  const hit = cache.get(file);
+  if (hit && hit.mtimeMs === stat.mtimeMs && hit.size === stat.size) return hit;
+  const raw = fs.readFileSync(file);
+  const entry = {
+    mtimeMs: stat.mtimeMs,
+    size: stat.size,
+    raw,
+    // From the content, so a redeploy that didn't change a page keeps its ETag
+    etag: `W/"${crypto.createHash("sha1").update(raw).digest("base64url").slice(0, 20)}"`,
+    // HTTP dates have no milliseconds
+    lastModified: new Date(Math.floor(stat.mtimeMs / 1000) * 1000),
+    encoded: {},
+  };
+  cache.set(file, entry);
+  return entry;
+};
+
+const encode = (entry, encoding) =>
+  (entry.encoded[encoding] ??=
+    encoding === "br"
+      ? brotli(entry.raw, { params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 9, [zlib.constants.BROTLI_PARAM_SIZE_HINT]: entry.raw.length } })
+      : gzip(entry.raw, { level: 9 }));
+
+/** True when the copy the client already has (browser cache or Googlebot's last crawl) is current */
+const notModified = (req, entry) => {
+  const ifNoneMatch = req.headers["if-none-match"];
+  if (ifNoneMatch) {
+    const strip = (tag) => tag.trim().replace(/^W\//, "");
+    return ifNoneMatch.split(",").some((tag) => tag.trim() === "*" || strip(tag) === strip(entry.etag));
+  }
+  const since = Date.parse(req.headers["if-modified-since"] || "");
+  return !Number.isNaN(since) && entry.lastModified.getTime() <= since;
+};
+
+const send = async (req, res, file, status = 200, extraHeaders = {}) => {
   const ext = path.extname(file).toLowerCase();
-  const gzip = COMPRESSIBLE.has(ext) && /\bgzip\b/.test(req.headers["accept-encoding"] || "");
-  res.writeHead(status, {
+  const entry = load(file);
+  const headers = {
     ...SECURITY_HEADERS,
     "Content-Type": TYPES[ext] || "application/octet-stream",
     "Cache-Control": cacheControl(req.url, path.extname(req.url.split("?")[0])),
+    ETag: entry.etag,
+    "Last-Modified": entry.lastModified.toUTCString(),
     Vary: "Accept-Encoding",
-    ...(gzip && { "Content-Encoding": "gzip" }),
     ...extraHeaders,
-  });
-  if (req.method === "HEAD") return res.end();
-  const stream = fs.createReadStream(file);
-  (gzip ? stream.pipe(zlib.createGzip()) : stream).pipe(res);
+  };
+  if (status === 200 && notModified(req, entry)) {
+    res.writeHead(304, headers);
+    return res.end();
+  }
+
+  const accepts = req.headers["accept-encoding"] || "";
+  const encoding = !COMPRESSIBLE.has(ext) ? null : /\bbr\b/.test(accepts) ? "br" : /\bgzip\b/.test(accepts) ? "gzip" : null;
+  const body = encoding ? await encode(entry, encoding) : entry.raw;
+  res.writeHead(status, { ...headers, ...(encoding && { "Content-Encoding": encoding }), "Content-Length": body.length });
+  res.end(req.method === "HEAD" ? undefined : body);
 };
 
+// A Location that starts with "//" or "/\" is another site to a browser, so a request for
+// "//evil.example/" made the trailing-slash redirect below send visitors to evil.example (an
+// open redirect, which spammers look for). One leading slash keeps every redirect on this host.
 const redirect = (res, location) => {
-  res.writeHead(301, { Location: location });
+  res.writeHead(301, { Location: location.replace(/^[/\\]+/, "/") });
   res.end();
 };
 
 const server = http.createServer((req, res) => {
+  handle(req, res).catch((error) => {
+    console.error(`${req.method} ${req.url}:`, error);
+    if (!res.headersSent) res.writeHead(500, { "Content-Type": "text/plain; charset=utf-8" });
+    res.end("Server error");
+  });
+});
+
+async function handle(req, res) {
   if (req.method !== "GET" && req.method !== "HEAD") {
     res.writeHead(405, { Allow: "GET, HEAD" });
     return res.end();
@@ -126,7 +196,10 @@ const server = http.createServer((req, res) => {
   }
   const search = query ? `?${query}` : "";
 
-  if (isFile(file)) return send(req, res, file);
+  // "/index.html" -> "/", "/about/index.html" -> "/about": one URL per page
+  if (/(^|\/)index\.html$/i.test(urlPath)) return redirect(res, (rawPath.replace(/\/?index\.html$/i, "") || "/") + search);
+
+  if (isFile(file)) return send(req, res, file, 200, NOT_PAGES.has(urlPath) ? { "X-Robots-Tag": "noindex" } : {});
 
   // "/about/" -> "/about"
   if (urlPath.length > 1 && urlPath.endsWith("/")) return redirect(res, rawPath.replace(/\/+$/, "") + search);
@@ -143,7 +216,7 @@ const server = http.createServer((req, res) => {
   if (isFile(notFound)) return send(req, res, notFound, 404);
   res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" });
   res.end("Not found");
-});
+}
 
 if (!isFile(path.join(dist, "index.html"))) {
   console.warn("dist/index.html is missing; run `npm run build` before `npm start`");

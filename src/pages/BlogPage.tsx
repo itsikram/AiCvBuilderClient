@@ -6,7 +6,7 @@ import { SEO } from "@/components/seo/SEO";
 import { Skeleton } from "@/components/ui/skeleton";
 import { GUIDES } from "@/content/guides";
 import api from "@/lib/api";
-import { breadcrumbLd } from "@/lib/jsonld";
+import { breadcrumbLd, itemListLd } from "@/lib/jsonld";
 import { useLang } from "@/lib/useLang";
 import type { BlogPost } from "@/types";
 
@@ -27,10 +27,21 @@ export default function BlogPage() {
       <SEO
         title={t("guides.hubSeoTitle")}
         description={t("guides.hubSeoDescription")}
-        jsonLd={breadcrumbLd([
-          { name: t("nav.home"), path: lp("/") },
-          { name: t("nav.guides"), path: lp("/blog") },
-        ])}
+        jsonLd={[
+          breadcrumbLd([
+            { name: t("nav.home"), path: lp("/") },
+            { name: t("nav.guides"), path: lp("/blog") },
+          ]),
+          // Every guide and article this hub links to, in page order
+          itemListLd({
+            name: t("guides.hubTitle"),
+            path: lp("/blog"),
+            items: [
+              ...GUIDES.map((guide) => ({ name: guide[lang].h1, path: lp(`/${guide.slug}`) })),
+              ...(data?.blogs ?? []).map((post) => ({ name: post.title, path: lp(`/blog/${post.slug}`) })),
+            ],
+          }),
+        ]}
       />
       <section className="py-10 md:py-14">
         <div className="container mx-auto max-w-6xl px-4">
@@ -46,7 +57,7 @@ export default function BlogPage() {
                 >
                   <h2 className="text-lg font-semibold">{guide[lang].h1}</h2>
                   <p className="mt-2 line-clamp-3 text-sm text-muted">{guide[lang].description}</p>
-                  <span className="mt-auto inline-flex items-center gap-1 pt-4 text-sm font-medium text-primary">
+                  <span className="mt-auto inline-flex items-center gap-1 pt-4 text-sm font-medium text-primary dark:text-blue-400">
                     {guide[lang].label} <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </span>
                 </Link>

@@ -75,7 +75,14 @@ export function buildHead(props: SEOProps, pathname: string): HeadData {
 
   const tags: HeadData["tags"] = [
     { tag: "meta", attrs: { name: "description", content: description } },
-    { tag: "meta", attrs: { name: "robots", content: noIndex ? "noindex, nofollow" : "index, follow, max-image-preview:large" } },
+    // No limits on the snippet, image preview or video preview Google may show for the page
+    {
+      tag: "meta",
+      attrs: {
+        name: "robots",
+        content: noIndex ? "noindex, nofollow" : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      },
+    },
   ];
 
   if (!noIndex) {
@@ -119,7 +126,12 @@ export function buildHead(props: SEOProps, pathname: string): HeadData {
     tags.push({ tag: "meta", attrs: { property: "og:locale:alternate", content: OG_LOCALE[lang === "en" ? "bn" : "en"] } });
   }
   if (props.publishedTime) tags.push({ tag: "meta", attrs: { property: "article:published_time", content: props.publishedTime } });
-  if (props.modifiedTime) tags.push({ tag: "meta", attrs: { property: "article:modified_time", content: props.modifiedTime } });
+  if (props.modifiedTime) {
+    tags.push(
+      { tag: "meta", attrs: { property: "article:modified_time", content: props.modifiedTime } },
+      { tag: "meta", attrs: { property: "og:updated_time", content: props.modifiedTime } }
+    );
+  }
 
   const jsonLd = props.jsonLd ? (Array.isArray(props.jsonLd) ? props.jsonLd : [props.jsonLd]) : [];
   return { lang, title, tags, jsonLd, noIndex };

@@ -77,7 +77,7 @@ export default function GuidePage({ slug }: { slug: string }) {
           </p>
 
           <div className="mt-6 rounded-2xl border border-primary/20 bg-primary/5 p-5">
-            <p className="text-sm font-semibold uppercase tracking-wide text-primary">{t("guides.quickAnswer")}</p>
+            <p className="text-sm font-semibold uppercase tracking-wide text-primary dark:text-blue-300">{t("guides.quickAnswer")}</p>
             <p className="mt-2 leading-relaxed">{copy.lead}</p>
             <Button asChild variant="gradient" className="mt-4">
               <Link to={guide.ctaHref}>
@@ -93,9 +93,9 @@ export default function GuidePage({ slug }: { slug: string }) {
               </a>
               <figcaption className="mt-2 text-center text-sm text-muted">
                 {sampleAlt}. {t("guides.sampleCaption")}{" "}
-                <Link to={lp("/templates")} className="text-primary hover:underline">{t("guides.browseTemplates")}</Link>
+                <Link to={lp("/templates")} className="text-primary underline underline-offset-2 dark:text-blue-400">{t("guides.browseTemplates")}</Link>
                 {" · "}
-                <a href={sample.pdf} download className="text-primary hover:underline">{t("guides.downloadSamplePdf")}</a>
+                <a href={sample.pdf} download className="text-primary underline underline-offset-2 dark:text-blue-400">{t("guides.downloadSamplePdf")}</a>
               </figcaption>
             </figure>
           )}

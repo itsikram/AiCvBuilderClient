@@ -1,7 +1,7 @@
 // Writes static HTML for every public marketing route so crawlers and social
 // previews get full content without running JavaScript.
 //
-// Also writes sitemap.xml, robots.txt and the Apache .htaccess, and prerenders head
+// Also writes sitemap.xml, the RSS feeds, robots.txt and the Apache .htaccess, and prerenders head
 // tags for published blog posts (fetched from the API), so dist/ can be uploaded to
 // any static host (cPanel) with no server-side rendering.
 //
@@ -33,7 +33,7 @@ const inlineScriptHashes = [...template.matchAll(/<script>([\s\S]*?)<\/script>/g
   ([, body]) => `'sha256-${crypto.createHash("sha256").update(body, "utf8").digest("base64")}'`
 );
 
-const { render, PRERENDER_ROUTES, GUIDE_DATES } = await import(pathToFileURL(ssrEntry).href);
+const { render, PRERENDER_ROUTES, GUIDE_DATES, GUIDE_IMAGES, GUIDE_FEED } = await import(pathToFileURL(ssrEntry).href);
 
 const escapeAttr = (value) =>
   String(value).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -95,6 +95,26 @@ const fontPreloads = (lang) =>
     .map((file) => `<link rel="preload" href="/assets/${file}" as="font" type="font/woff2" crossorigin>`)
     .join("\n    ");
 
+// Feed readers and crawlers find new guides and articles through these (written further down)
+const FEEDS = {
+  en: { href: "/feed.xml", title: "AI CV Builder BD: CV guides and career articles" },
+  bn: { href: "/bn/feed.xml", title: "এআই সিভি বিল্ডার বিডি: সিভি গাইড ও ক্যারিয়ার আর্টিকেল" },
+};
+const feedLink = (lang) => {
+  const feed = FEEDS[lang] ?? FEEDS.en;
+  return `<link rel="alternate" type="application/rss+xml" title="${escapeAttr(feed.title)}" href="${feed.href}">`;
+};
+
+/**
+ * What a visitor reads on a page: the title, the description and the text, without markup
+ * (file names of built assets change on every build). Decides whether a page really changed.
+ */
+const contentHash = ({ html, head }) => {
+  const description = head.tags.find((t) => t.attrs.name === "description")?.attrs.content ?? "";
+  const text = html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+  return crypto.createHash("sha256").update(`${head.title}\n${description}\n${text}`, "utf8").digest("hex").slice(0, 16);
+};
+
 /**
  * `initialData` is the API data the page was rendered with; it is embedded as JSON
  * (not executable, so the CSP allows it) and seeds the client cache before hydration.
@@ -118,7 +138,7 @@ function writePage(url, outFile, { html, head, lang }, { initialData, lenient = 
     : "";
   const page = template
     .replace(/<html lang="[^"]*">/, `<html lang="${lang === "bn" ? "bn-BD" : "en-BD"}">`)
-    .replace("<!--head:start-->", `${fontPreloads(lang)}\n    <!--head:start-->`)
+    .replace("<!--head:start-->", `${fontPreloads(lang)}\n    ${feedLink(lang)}\n    <!--head:start-->`)
     .replace(/<!--head:start-->[\s\S]*?<!--head:end-->/, `<!--head:start-->\n${headHtml(head)}\n    <!--head:end-->`)
     .replace('<div id="root"></div>', `<div id="root">${html}</div>${data}`);
   fs.mkdirSync(path.dirname(outFile), { recursive: true });
@@ -137,6 +157,7 @@ async function getJson(urlPath) {
 
 // Base path -> [react-query key, API path] pairs, matching the useQuery calls in each page
 const PAGE_DATA = {
+  "/": (lang) => [[["blogs", lang], `/blogs?language=${lang}`]],
   "/pricing": () => [[["plans"], "/payments/plans"]],
   "/templates": () => [[["templates"], "/templates"]],
   "/blog": (lang) => [[["blogs", lang], `/blogs?language=${lang}`]],
@@ -206,6 +227,30 @@ const today = new Date().toISOString().slice(0, 10);
 const manifest = [];
 const sharedData = await fetchPageContents();
 
+/**
+ * The manifest of the build that is live now (path -> { hash, lastmod }). A page whose content
+ * hash is unchanged keeps its old <lastmod>. Stamping every page with today's date on every
+ * build teaches Google to ignore the sitemap's dates, including the real ones on guides and posts.
+ * If the live manifest can't be read, pages get today's date, as before.
+ */
+async function fetchLiveManifest() {
+  try {
+    const res = await fetch(`${siteUrl}/prerender-manifest.json`, { signal: AbortSignal.timeout(20_000) });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const { routes } = await res.json();
+    return new Map(routes.filter((route) => route.hash && /^\d{4}-\d{2}-\d{2}$/.test(route.lastmod)).map((route) => [route.path, route]));
+  } catch (error) {
+    console.warn(`warn  could not read the live build manifest (${error.message}); sitemap dates fall back to today`);
+    return new Map();
+  }
+}
+const liveManifest = await fetchLiveManifest();
+/** Date for a page's <lastmod>: the previous one while its content is the same, today otherwise. */
+const lastmodFor = (url, hash) => {
+  const live = liveManifest.get(url);
+  return live && live.hash === hash && live.lastmod <= today ? live.lastmod : today;
+};
+
 for (const url of PRERENDER_ROUTES) {
   const basePath = url.replace(/^\/bn(?=\/|$)/, "") || "/";
   const lang = url === "/bn" || url.startsWith("/bn/") ? "bn" : "en";
@@ -213,7 +258,9 @@ for (const url of PRERENDER_ROUTES) {
   const result = await render(url, initialData);
   const outFile = url === "/" ? path.join(dist, "index.html") : path.join(dist, url.slice(1), "index.html");
   writePage(url, outFile, result, { initialData });
-  manifest.push({ path: url, lang: result.lang, lastmod: GUIDE_DATES[basePath] ?? today, noIndex: Boolean(result.head?.noIndex) });
+  const hash = contentHash(result);
+  // Guides carry a hand-maintained date (src/content/guides/meta.ts -> updated)
+  manifest.push({ path: url, lang: result.lang, lastmod: GUIDE_DATES[basePath] ?? lastmodFor(url, hash), hash, noIndex: Boolean(result.head?.noIndex) });
   console.log(`prerendered ${url}`);
 }
 
@@ -228,11 +275,17 @@ for (const route of manifest.filter((r) => !r.noIndex)) {
 }
 
 const sitemapUrls = [];
-for (const entry of routesByBase.values()) {
+for (const [base, entry] of routesByBase) {
+  // The sample CV shown on a guide, so it can appear in Google Images for "CV format" searches
+  const image = GUIDE_IMAGES[base]
+    ? `
+    <image:image><image:loc>${xmlEscape(`${siteUrl}${GUIDE_IMAGES[base]}`)}</image:loc></image:image>`
+    : "";
   const alternates = entry.en && entry.bn
     ? [
-        `<xhtml:link rel="alternate" hreflang="en-BD" href="${xmlEscape(`${siteUrl}${entry.en}`)}"/>`,
-        `<xhtml:link rel="alternate" hreflang="bn-BD" href="${xmlEscape(`${siteUrl}${entry.bn}`)}"/>`,
+        // Same codes as HREFLANG in src/lib/i18nRouting.ts
+        `<xhtml:link rel="alternate" hreflang="en" href="${xmlEscape(`${siteUrl}${entry.en}`)}"/>`,
+        `<xhtml:link rel="alternate" hreflang="bn" href="${xmlEscape(`${siteUrl}${entry.bn}`)}"/>`,
         `<xhtml:link rel="alternate" hreflang="x-default" href="${xmlEscape(`${siteUrl}${entry.en}`)}"/>`,
       ].map((link) => `
     ${link}`).join("")
@@ -242,7 +295,7 @@ for (const entry of routesByBase.values()) {
     sitemapUrls.push(
       `  <url>
     <loc>${xmlEscape(`${siteUrl}${route}`)}</loc>
-    <lastmod>${xmlEscape(entry.lastmod)}</lastmod>${alternates}
+    <lastmod>${xmlEscape(entry.lastmod)}</lastmod>${alternates}${image}
   </url>`
     );
   }
@@ -288,6 +341,7 @@ for (const job of await fetchJobCirculars()) {
 }
 
 let blogCount = 0;
+const feedPosts = [];
 for (const post of await fetchBlogPosts()) {
   const urlPath = `${post.language === "bn" ? "/bn" : ""}/blog/${post.slug}`;
   const initialData = withSharedData([[["blog", post.slug], post]]);
@@ -299,6 +353,13 @@ for (const post of await fetchBlogPosts()) {
     continue;
   }
   blogCount++;
+  feedPosts.push({
+    lang: post.language === "bn" ? "bn" : "en",
+    path: urlPath,
+    title: post.title,
+    description: post.metaDescription || post.excerpt || "",
+    date: new Date(post.publishedAt || post.createdAt || Date.now()),
+  });
   const lastmod = new Date(post.updatedAt || post.publishedAt || Date.now()).toISOString().slice(0, 10);
   const image = post.coverImage
     ? `
@@ -315,6 +376,47 @@ for (const post of await fetchBlogPosts()) {
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<?xml-stylesheet type="text/xsl" href="/sitemap.xsl"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${sitemapUrls.join("\n")}\n</urlset>\n`;
 fs.writeFileSync(path.join(dist, "sitemap.xml"), sitemap);
 fs.writeFileSync(path.join(dist, "sitemap.xsl"), sitemapXsl());
+
+// RSS feeds, one per language: every guide plus the published articles, newest first.
+for (const lang of ["en", "bn"]) {
+  const prefix = lang === "bn" ? "/bn" : "";
+  const items = [
+    ...GUIDE_FEED.map((guide) => ({
+      path: `${prefix}${guide.path}`,
+      title: guide[lang].title,
+      description: guide[lang].description,
+      date: new Date(`${guide.updated}T00:00:00+06:00`),
+    })),
+    ...feedPosts.filter((post) => post.lang === lang),
+  ].sort((a, b) => b.date - a.date);
+  const feed = FEEDS[lang];
+  const rss = `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>${xmlEscape(feed.title)}</title>
+  <link>${xmlEscape(`${siteUrl}${prefix || "/"}`)}</link>
+  <description>${xmlEscape(lang === "bn" ? "বাংলাদেশে চাকরির জন্য সিভি, বায়োডাটা ও কভার লেটার লেখার ফ্রি গাইড।" : "Free guides to writing a CV, biodata and cover letter for jobs in Bangladesh.")}</description>
+  <language>${lang === "bn" ? "bn-BD" : "en-BD"}</language>
+  <lastBuildDate>${(items[0]?.date ?? new Date()).toUTCString()}</lastBuildDate>
+  <atom:link href="${xmlEscape(`${siteUrl}${feed.href}`)}" rel="self" type="application/rss+xml"/>
+${items
+  .map(
+    (item) => `  <item>
+    <title>${xmlEscape(item.title)}</title>
+    <link>${xmlEscape(`${siteUrl}${item.path}`)}</link>
+    <guid isPermaLink="true">${xmlEscape(`${siteUrl}${item.path}`)}</guid>
+    <description>${xmlEscape(item.description)}</description>
+    <pubDate>${item.date.toUTCString()}</pubDate>
+  </item>`
+  )
+  .join("\n")}
+</channel>
+</rss>
+`;
+  const feedFile = path.join(dist, feed.href.slice(1));
+  fs.mkdirSync(path.dirname(feedFile), { recursive: true });
+  fs.writeFileSync(feedFile, rss);
+}
 
 fs.writeFileSync(
   path.join(dist, "robots.txt"),
@@ -399,7 +501,9 @@ function htaccess() {
   const csp = [
     "default-src 'self'",
     ["script-src 'self'", ...inlineScriptHashes, "https://www.googletagmanager.com https://accounts.google.com/gsi/client", googleAds, ads].filter(Boolean).join(" "),
-    ["connect-src 'self'", apiOrigin, "https://accounts.google.com https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com", googleAds, "https://pagead2.googlesyndication.com", ads]
+    // ad.doubleclick.net: the Google tag reports there with fetch(); blocked, it logged a console
+    // error on every page and fell back to an image request
+    ["connect-src 'self'", apiOrigin, "https://accounts.google.com https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com", googleAds, "https://ad.doubleclick.net https://pagead2.googlesyndication.com", ads]
       .filter(Boolean)
       .join(" "),
     "img-src 'self' data: blob: https:",
@@ -441,9 +545,18 @@ ErrorDocument 404 /404.html
 <IfModule mod_rewrite.c>
   RewriteEngine On
 ${httpsRules}
+  # "/index.html" -> "/", "/about/index.html" -> "/about": one URL per page
+  RewriteCond %{THE_REQUEST} \\s/+(?:(.+)/)?index\\.html[\\s?]
+  RewriteRule ^ /%1 [R=301,L]
+
   # "/about/" -> "/about"
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteRule ^(.+)/$ /$1 [R=301,L]
+
+  # The app shell and the build manifest are not pages. THE_REQUEST is the URL the visitor asked
+  # for, so blog posts that are served from the shell further down stay indexable.
+  RewriteCond %{THE_REQUEST} \\s/(spa\\.html|prerender-manifest\\.json)[\\s?]
+  RewriteRule ^ - [E=NOINDEX:1]
 
   # Prerendered pages: "/about" -> /about/index.html
   RewriteCond %{REQUEST_FILENAME} -d

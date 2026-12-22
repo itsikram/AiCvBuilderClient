@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import {
   Sparkles,
@@ -18,6 +19,8 @@ import { SEO } from "@/components/seo/SEO";
 import { usePageContent } from "@/context/PageContentContext";
 import { GUIDES } from "@/content/guides";
 import { useLang } from "@/lib/useLang";
+import api from "@/lib/api";
+import type { BlogPost } from "@/types";
 import { faqLd, organizationLd, webApplicationLd, websiteLd } from "@/lib/jsonld";
 import heroImage from "@/assets/hero-cv.webp";
 import heroImageSm from "@/assets/hero-cv-sm.webp";
@@ -58,6 +61,20 @@ export default function LandingPage() {
       /* ignore malformed CMS JSON */
     }
   }
+
+  // Same query as the guides hub (/blog). The build embeds the result (scripts/prerender.mjs), so
+  // the static page already lists the posts and the browser doesn't ask again on load.
+  const { data: blogData } = useQuery({
+    queryKey: ["blogs", lang],
+    queryFn: async () => {
+      const { data } = await api.get("/blogs", { params: { language: lang } });
+      return data.data as { blogs: BlogPost[] };
+    },
+    // Three article links don't need to be re-fetched every time the tab gets focus again
+    staleTime: 10 * 60_000,
+    refetchOnWindowFocus: false,
+  });
+  const latestPosts = blogData?.blogs?.slice(0, 3) ?? [];
 
   const faqs = (t("landing.faqs", { returnObjects: true }) as Array<{ q: string; a: string }>) || [];
   const points = t("landing.bdPoints", { returnObjects: true }) as string[];
@@ -110,7 +127,7 @@ export default function LandingPage() {
             sizes="(min-width: 1024px) 560px, (min-width: 640px) 576px, 100vw"
             width={1272}
             height={941}
-            alt=""
+            alt={t("landing.heroImageAlt")}
             fetchPriority="high"
             decoding="async"
             className="mx-auto h-auto w-full max-w-xl rounded-3xl shadow-xl shadow-violet-200/40 dark:shadow-black/40"
@@ -208,7 +225,30 @@ export default function LandingPage() {
         </div>
       </section>
 
-      <section className="py-14 md:py-20" aria-labelledby="faq-heading">
+      {latestPosts.length > 0 && (
+        <section className="py-14 md:py-20" aria-labelledby="posts-heading">
+          <div className="container mx-auto max-w-5xl px-4">
+            <h2 id="posts-heading" className="text-center text-3xl font-bold">{t("guides.latestPosts")}</h2>
+            <ul className="mt-8 grid gap-6 md:grid-cols-3">
+              {latestPosts.map((post) => (
+                <li key={post._id}>
+                  <Link to={lp(`/blog/${post.slug}`)} className="flex h-full flex-col rounded-2xl border border-border p-5 transition-colors hover:border-primary">
+                    <h3 className="text-lg font-semibold">{post.title}</h3>
+                    <p className="mt-2 line-clamp-3 text-sm text-muted">{post.excerpt}</p>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-6 text-center">
+              <Link to={lp("/blog")} className="inline-flex items-center gap-1 font-medium text-primary hover:underline dark:text-blue-400">
+                {t("guides.hubTitle")} <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </p>
+          </div>
+        </section>
+      )}
+
+      <section className={latestPosts.length > 0 ? "bg-secondary/30 py-14 md:py-20" : "py-14 md:py-20"} aria-labelledby="faq-heading">
         <div className="container mx-auto max-w-3xl px-4">
           <h2 id="faq-heading" className="text-center text-3xl font-bold">{t("landing.faqTitle")}</h2>
           <div className="mt-8 divide-y divide-border rounded-2xl border border-border bg-background">
@@ -225,7 +265,7 @@ export default function LandingPage() {
         </div>
       </section>
 
-      <section className="bg-secondary/30 py-14 md:py-20">
+      <section className={latestPosts.length > 0 ? "py-14 md:py-20" : "bg-secondary/30 py-14 md:py-20"}>
         <div className="container mx-auto max-w-3xl px-4 text-center">
           <h2 className="text-3xl font-bold">{t("landing.finalTitle")}</h2>
           <p className="mt-3 text-muted">{t("landing.finalText")}</p>

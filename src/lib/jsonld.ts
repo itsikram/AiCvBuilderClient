@@ -4,6 +4,19 @@ import type { Lang } from "@/lib/i18nRouting";
 const ORG_ID = `${SITE_URL}/#organization`;
 const SITE_ID = `${SITE_URL}/#website`;
 
+/**
+ * The organisation as publisher or author. Only the home and about pages carry the full
+ * Organization node, so a bare { "@id" } pointed at nothing on every other page; with the name
+ * and logo inline, each page's data is complete by itself (Google reads pages one at a time).
+ */
+const PUBLISHER = {
+  "@type": "Organization",
+  "@id": ORG_ID,
+  name: SITE_NAME,
+  url: SITE_URL,
+  logo: { "@type": "ImageObject", url: absoluteUrl("/icon-512.png"), width: 512, height: 512 },
+};
+
 /** Other names people search for the brand; Google may use them as the site name in results. */
 const ALTERNATE_NAMES = [SITE_NAME_BN, "AI CV Builder", "AICVBuilderBD", "CV Builder BD"];
 
@@ -45,7 +58,8 @@ export const organizationLd = (socialLinks: Array<{ url: string }> = []) => {
     name: SITE_NAME,
     alternateName: ALTERNATE_NAMES,
     url: SITE_URL,
-    logo: absoluteUrl("/icon-512.png"),
+    logo: { "@type": "ImageObject", url: absoluteUrl("/icon-512.png"), width: 512, height: 512 },
+    image: absoluteUrl("/og-image.jpg"),
     email: SUPPORT_EMAIL,
     areaServed: { "@type": "Country", name: "Bangladesh" },
     contactPoint: {
@@ -68,7 +82,7 @@ export const websiteLd = (lang: Lang) => ({
   alternateName: ALTERNATE_NAMES,
   url: SITE_URL,
   inLanguage: ["en-BD", "bn-BD"],
-  publisher: { "@id": ORG_ID },
+  publisher: PUBLISHER,
   ...(lang === "bn" ? { description: "বাংলা ও ইংরেজিতে ফ্রি এআই সিভি বিল্ডার ও অনলাইন সিভি মেকার" } : { description: "Free AI CV builder online and CV maker for Bangladesh" }),
 });
 
@@ -88,7 +102,7 @@ export const webApplicationLd = (lang: Lang) => ({
   operatingSystem: "Any (web browser)",
   inLanguage: lang === "bn" ? "bn-BD" : "en-BD",
   browserRequirements: "Requires JavaScript",
-  publisher: { "@id": ORG_ID },
+  publisher: PUBLISHER,
   offers: {
     "@type": "Offer",
     price: "0",
@@ -110,8 +124,8 @@ export const toolLd = (input: { name: string; description: string; path: string;
   operatingSystem: "Any (web browser)",
   browserRequirements: "Requires JavaScript",
   featureList: input.features,
-  isPartOf: { "@id": SITE_ID },
-  publisher: { "@id": ORG_ID },
+  isPartOf: { "@type": "WebSite", "@id": SITE_ID, name: SITE_NAME, url: SITE_URL },
+  publisher: PUBLISHER,
 });
 
 /** The builder with one Offer per paid/free plan price, for the pricing page. */
@@ -125,7 +139,7 @@ export const pricingLd = (
   url: absoluteUrl(lang === "bn" ? "/bn/pricing" : "/pricing"),
   applicationCategory: "BusinessApplication",
   operatingSystem: "Any (web browser)",
-  publisher: { "@id": ORG_ID },
+  publisher: PUBLISHER,
   offers: plans.flatMap((plan) => {
     const currency = plan.currency || "BDT";
     const offer = (price: number, unit: "MON" | "ANN") => ({
@@ -197,10 +211,27 @@ export const articleLd = (input: {
   headline: input.headline,
   description: input.description,
   inLanguage: input.lang === "bn" ? "bn-BD" : "en-BD",
-  mainEntityOfPage: absoluteUrl(input.path),
+  url: absoluteUrl(input.path),
+  mainEntityOfPage: { "@type": "WebPage", "@id": absoluteUrl(input.path) },
   image: absoluteUrl(input.image || "/og-image.jpg"),
   datePublished: input.datePublished,
   dateModified: input.dateModified,
-  author: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
-  publisher: { "@id": ORG_ID },
+  author: PUBLISHER,
+  publisher: PUBLISHER,
+  isPartOf: { "@type": "WebSite", "@id": SITE_ID, name: SITE_NAME, url: SITE_URL },
+});
+
+/** A list of pages on this site (the guides hub), so Google sees the hub as a collection of articles. */
+export const itemListLd = (input: { name: string; path: string; items: Array<{ name: string; path: string }> }) => ({
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  name: input.name,
+  url: absoluteUrl(input.path),
+  numberOfItems: input.items.length,
+  itemListElement: input.items.map((item, index) => ({
+    "@type": "ListItem",
+    position: index + 1,
+    name: item.name,
+    url: absoluteUrl(item.path),
+  })),
 });

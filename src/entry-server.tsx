@@ -5,7 +5,7 @@ import i18n from "@/i18n";
 import { AppProviders, AppShell, type InitialQueryData } from "@/App";
 import { HeadCollectorContext, type HeadData } from "@/components/seo/head";
 import { getLangFromPath } from "@/lib/i18nRouting";
-import { GUIDES } from "@/content/guides";
+import { GUIDES, GUIDE_SAMPLES } from "@/content/guides";
 import { preloadRoute } from "@/lib/lazyPage";
 
 /** Every public URL to prerender, in both languages, plus the 404 page. */
@@ -33,6 +33,19 @@ export const PRERENDER_ROUTES: string[] = (() => {
 export const GUIDE_DATES: Record<string, string> = Object.fromEntries(
   GUIDES.map((guide) => [`/${guide.slug}`, guide.updated])
 );
+
+/** Sample CV image shown on each guide that has one, for the image sitemap. */
+export const GUIDE_IMAGES: Record<string, string> = Object.fromEntries(
+  GUIDES.filter((guide) => guide.sample).map((guide) => [`/${guide.slug}`, GUIDE_SAMPLES[guide.sample!].src])
+);
+
+/** Title and description of every guide in both languages, for the RSS feeds. */
+export const GUIDE_FEED = GUIDES.map((guide) => ({
+  path: `/${guide.slug}`,
+  updated: guide.updated,
+  en: { title: guide.en.h1, description: guide.en.description },
+  bn: { title: guide.bn.h1, description: guide.bn.description },
+}));
 
 export async function render(
   url: string,

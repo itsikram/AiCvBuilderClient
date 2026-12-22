@@ -12,9 +12,15 @@
          measures conversions (src/lib/analytics.ts). Consent mode: denied by default in the EEA, UK and
          Switzerland until the visitor accepts in ConsentBanner, granted elsewhere unless they declined
          (same storage key as ConsentBanner). Page views are sent by ConsentBanner on each route change.
-         The CSP allows the inline part by its hash (scripts/prerender.mjs), so edits are picked up on build. -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18454059893"></script>
-    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}window.gtag=gtag;(function(){var c=null;try{c=localStorage.getItem("analytics-consent")}catch(e){}var v=function(s){return{ad_storage:s,ad_user_data:s,ad_personalization:s,analytics_storage:s}};if(c==="granted"||c==="denied"){gtag("consent","default",v(c))}else{var r=v("denied");r.region=["AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IS","IE","IT","LV","LI","LT","LU","MT","NL","NO","PL","PT","RO","SK","SI","ES","SE","GB","CH"];r.wait_for_update=500;gtag("consent","default",r);gtag("consent","default",v("granted"))}})();gtag("js",new Date());gtag("config","AW-18454059893",{send_page_view:false});</script>
+         The CSP allows the inline part by its hash (scripts/prerender.mjs), so edits are picked up on build.
+         gtag.js itself (about 170 kB, the largest file on the page, over a second of script on a slow
+         phone) is added by the last part of this script:
+         - A visit from an ad (gclid, gbraid, wbraid, gad_source or dclid in the URL) loads it at once,
+           as before, so the click ID is read before the visitor can move to another page.
+         - Any other visit loads it on the first tap, key press or scroll, or 3.5 s after the page has
+           loaded, whichever is first, so it doesn't compete with the page's own text, fonts and
+           hydration. Nothing is lost: what is sent before then waits in dataLayer. -->
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}window.gtag=gtag;(function(){var c=null;try{c=localStorage.getItem("analytics-consent")}catch(e){}var v=function(s){return{ad_storage:s,ad_user_data:s,ad_personalization:s,analytics_storage:s}};if(c==="granted"||c==="denied"){gtag("consent","default",v(c))}else{var r=v("denied");r.region=["AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IS","IE","IT","LV","LI","LT","LU","MT","NL","NO","PL","PT","RO","SK","SI","ES","SE","GB","CH"];r.wait_for_update=500;gtag("consent","default",r);gtag("consent","default",v("granted"))}})();gtag("js",new Date());gtag("config","AW-18454059893",{send_page_view:false});(function(){var done=false,ev=["pointerdown","keydown","touchstart","scroll"],l=function(){if(done)return;done=true;ev.forEach(function(e){removeEventListener(e,l)});var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id=AW-18454059893";document.head.appendChild(s)};if(/[?&](gclid|gbraid|wbraid|gad_source|dclid)=/.test(location.search))return l();ev.forEach(function(e){addEventListener(e,l,{passive:true})});var t=function(){setTimeout(l,3500)};document.readyState==="complete"?t():addEventListener("load",t,{once:true})})();</script>
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
