@@ -49,11 +49,11 @@ export default function LegalPage({ slug }: { slug: LegalSlug }) {
           ))}
           <nav aria-label={t("legal.related")} className="mt-12 flex flex-wrap gap-4 border-t border-border pt-6 text-sm">
             {LEGAL_SLUGS.filter((other) => other !== slug).map((other) => (
-              <Link key={other} to={lp(`/${other}`)} className="text-primary hover:underline">
+              <Link key={other} to={lp(`/${other}`)} className="text-primary underline underline-offset-2 dark:text-blue-400">
                 {LEGAL[other][lang].h1}
               </Link>
             ))}
-            <Link to={lp("/contact")} className="text-primary hover:underline">
+            <Link to={lp("/contact")} className="text-primary underline underline-offset-2 dark:text-blue-400">
               {t("nav.contact")}
             </Link>
           </nav>

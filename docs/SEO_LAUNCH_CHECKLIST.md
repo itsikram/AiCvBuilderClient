@@ -7,11 +7,14 @@ Items marked **(you)** need your Google/Microsoft account; nothing here can be a
 
 - [ ] `https://aicvbuilderbd.online/` loads, and `http://`, `http://www.` and `https://www.` each 301 to it.
       Test with `curl -I http://www.aicvbuilderbd.online/`; the response must be `301` with a `Location:` header pointing at the https apex.
-- [ ] `https://aicvbuilderbd.online/robots.txt` lists the sitemap and blocks `/api/`, `/dashboard`, `/admin` and `/r/`.
+- [ ] `https://aicvbuilderbd.online/robots.txt` lists the sitemap and blocks `/dashboard`, `/admin` and `/r/`.
 - [ ] `https://aicvbuilderbd.online/sitemap.xml` lists about 68 page URLs (English and Bangla pages, plus login and register) plus published blog posts and job circulars.
 - [ ] A random URL such as `/this-does-not-exist` returns **HTTP 404**, not 200.
 - [ ] View the source of `/bn/cv-format-bangladesh`: it should have Bangla text inside `<div id="root">`, `<html lang="bn-BD">`,
-      a canonical link, and three `hreflang` links (en-BD, bn-BD, x-default).
+      a canonical link, and three `hreflang` links (en, bn, x-default).
+- [ ] `https://aicvbuilderbd.online/feed.xml` and `/bn/feed.xml` list the guides and published articles (RSS).
+- [ ] `https://aicvbuilderbd.online/index.html` and `/about/index.html` 301 to `/` and `/about`, and a second
+      `curl -I` with the first response's `ETag` in `If-None-Match` returns **304**.
 - [ ] Validate structured data: run the home page and one guide through https://validator.schema.org/ and
       https://search.google.com/test/rich-results. Expect Organization, WebSite, WebApplication, FAQPage,
       BreadcrumbList, Article and HowTo with no errors. Google currently shows FAQ and HowTo rich results only for

@@ -8,7 +8,10 @@ export type Lang = "en" | "bn";
 
 export const LANGS: Lang[] = ["en", "bn"];
 
-export const HREFLANG: Record<Lang, string> = { en: "en-BD", bn: "bn-BD" };
+// Language only, no region: "bn-BD" matched Bangla speakers in Bangladesh alone, so Bangla speakers
+// abroad (the Gulf, Malaysia, West Bengal) were sent to the English x-default page instead.
+// scripts/prerender.mjs writes the same codes into sitemap.xml.
+export const HREFLANG: Record<Lang, string> = { en: "en", bn: "bn" };
 
 export const OG_LOCALE: Record<Lang, string> = { en: "en_US", bn: "bn_BD" };
 

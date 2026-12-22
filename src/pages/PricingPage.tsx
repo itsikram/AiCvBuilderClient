@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
-import { Check, Star } from "lucide-react";
+import { Check, ChevronRight, Star } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -14,7 +14,7 @@ import { usePageContent } from "@/context/PageContentContext";
 import type { SubscriptionPlan } from "@/types";
 import { useHydrated } from "@/lib/useHydrated";
 import { useLang } from "@/lib/useLang";
-import { breadcrumbLd, pricingLd } from "@/lib/jsonld";
+import { breadcrumbLd, faqLd, pricingLd } from "@/lib/jsonld";
 import { localNumber, useTrial } from "@/lib/trial";
 
 export default function PricingPage() {
@@ -36,6 +36,8 @@ export default function PricingPage() {
   const pricingBadge = (pricingContent?.badge as string) || t("pricing.badge");
   const pricingFooter = (pricingContent?.footer as string) || t("pricing.footer");
 
+  const faqs = t("pricing.faqs", { returnObjects: true }) as Array<{ q: string; a: string }>;
+
   const { data: plans } = useQuery({
     queryKey: ["plans"],
     queryFn: async () => {
@@ -52,6 +54,7 @@ export default function PricingPage() {
         jsonLd={[
           breadcrumbLd([{ name: t("nav.home"), path: lp("/") }, { name: t("nav.pricing"), path: lp("/pricing") }]),
           ...(plans?.length ? [pricingLd(plans, lang)] : []),
+          faqLd(faqs),
         ]}
       />
       <section className="py-20">
@@ -83,6 +86,8 @@ export default function PricingPage() {
             </div>
           </div>
 
+          {/* Plan names are h3 (CardTitle); this keeps the outline h1 > h2 > h3 */}
+          <h2 className="sr-only">{t("pricing.plansHeading")}</h2>
           <div className="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
             {plans?.map((plan) => {
               const isCurrentPlan = currentPlan === plan.slug;
@@ -162,6 +167,29 @@ export default function PricingPage() {
           <p className="text-center text-sm text-muted mt-12">
             {pricingFooter}
           </p>
+
+          {/* Answers the questions people search before paying (free or not, payment, refunds) */}
+          <section className="mx-auto mt-16 max-w-3xl" aria-labelledby="pricing-faq">
+            <h2 id="pricing-faq" className="text-center text-3xl font-bold">{t("landing.faqTitle")}</h2>
+            <div className="mt-8 divide-y divide-border rounded-2xl border border-border bg-background">
+              {faqs.map((faq) => (
+                <details key={faq.q} className="group p-5">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-medium">
+                    {faq.q}
+                    <ChevronRight className="h-4 w-4 shrink-0 transition-transform group-open:rotate-90" aria-hidden="true" />
+                  </summary>
+                  <p className="mt-2 text-muted">{faq.a}</p>
+                </details>
+              ))}
+            </div>
+            <p className="mt-4 text-center text-sm text-muted">
+              <Link to={lp("/refund-policy")} className="text-primary underline underline-offset-2 dark:text-blue-400">{t("footer.refunds")}</Link>
+              {" · "}
+              <Link to={lp("/templates")} className="text-primary underline underline-offset-2 dark:text-blue-400">{t("guides.browseTemplates")}</Link>
+              {" · "}
+              <Link to={lp("/contact")} className="text-primary underline underline-offset-2 dark:text-blue-400">{t("nav.contact")}</Link>
+            </p>
+          </section>
         </div>
       </section>
     </>

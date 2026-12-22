@@ -70,7 +70,7 @@ phones, searching in English, Bangla, and Banglish (Bangla written in Latin lett
 ## Page → keyword map
 
 Every public page exists in English at `/path` and in Bangla at `/bn/path`, linked with `hreflang`
-(`en-BD`, `bn-BD`, `x-default` = English).
+(`en`, `bn`, `x-default` = English; language only, so Bangla speakers outside Bangladesh get the Bangla page too).
 
 | Page (EN / BN URL) | Lang | Primary keyword | Secondary keywords | Intent | Demand (estimate) |
 |---|---|---|---|---|---|

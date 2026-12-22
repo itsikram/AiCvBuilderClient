@@ -251,7 +251,7 @@ function BiodataEditor({ initial }: { initial: Draft }) {
                 />
               ))}
             </div>
-            <label className="flex cursor-pointer items-center gap-2 text-sm text-primary">
+            <label className="flex cursor-pointer items-center gap-2 text-sm text-primary dark:text-blue-400">
               <ImageUp className="h-4 w-4" aria-hidden />
               {draft.photo ? t("biodata.changePhoto") : t("biodata.addPhoto")}
               <input
@@ -361,7 +361,7 @@ export default function BiodataMakerPage() {
           </section>
           <p className="mt-10 text-sm text-muted">
             {t("biodata.jobNote")}{" "}
-            <Link to={lp("/biodata-format")} className="text-primary hover:underline">
+            <Link to={lp("/biodata-format")} className="text-primary underline underline-offset-2 dark:text-blue-400">
               {t("biodata.jobLink")}
             </Link>
           </p>

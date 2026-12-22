@@ -100,6 +100,12 @@ body:lang(bn) {
   line-height: 1.6;
 }
 
+/* Bangla set in the device's own Bangla font (Android: Noto Sans Bengali, Windows: Nirmala UI,
+   Apple: Bangla Sangam MN). For the one Bangla word on English pages, the language switch. */
+.font-bn-system {
+  font-family: "Noto Sans Bengali", "Nirmala UI", "Bangla Sangam MN", "Kohinoor Bangla", system-ui, sans-serif;
+}
+
 .gradient-text {
   background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
   -webkit-background-clip: text;
@@ -178,6 +184,13 @@ body:lang(bn) {
 .blog-content h3 { font-size: 1.25rem; font-weight: 600; margin-top: 1.5rem; }
 .blog-content ul { list-style: disc; padding-left: 1.5rem; }
 .blog-content ol { list-style: decimal; padding-left: 1.5rem; }
-.blog-content a { color: var(--color-primary); text-decoration: underline; }
+.blog-content a {
+  color: var(--color-primary);
+  text-decoration: underline;
+  /* blue-400: the primary blue is only 3.5:1 on the dark background */
+  @variant dark {
+    color: #60a5fa;
+  }
+}
 .blog-content img { border-radius: 0.75rem; max-width: 100%; height: auto; }
 .blog-content blockquote { border-left: 3px solid var(--color-border, #e2e8f0); padding-left: 1rem; color: var(--color-muted, #64748b); }

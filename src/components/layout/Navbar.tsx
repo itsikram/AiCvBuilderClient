@@ -81,7 +81,9 @@ export function Navbar() {
             lang={otherLang === "bn" ? "bn" : "en"}
           >
             <Languages className="hidden h-4 w-4 sm:block" aria-hidden="true" />
-            <span>{otherLang === "bn" ? "বাংলা" : "English"}</span>
+            {/* System Bangla font here: these five letters were making every English page
+                download the 72 kB Hind Siliguri file at the highest priority (see index.css) */}
+            <span className={otherLang === "bn" ? "font-bn-system" : undefined}>{otherLang === "bn" ? "বাংলা" : "English"}</span>
           </Button>
           <Button variant="ghost" size="icon" onClick={toggleTheme} aria-label={t(isDark ? "nav.lightMode" : "nav.darkMode")}>
             {isDark ? <Sun className="h-4 w-4" aria-hidden="true" /> : <Moon className="h-4 w-4" aria-hidden="true" />}

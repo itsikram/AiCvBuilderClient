@@ -93,7 +93,8 @@ This type-checks, builds the SPA, then `scripts/prerender.mjs`:
   the page shows embedded for hydration: the Admin → Page Content text (hero, menu, footer, about,
   contact and pricing copy) on every page, plus plans, templates or the blog list where shown
 - prerenders published blog posts and job circulars fetched from the API
-- writes `sitemap.xml`, `robots.txt`, `404.html`, `spa.html` and an Apache `.htaccess` (its
+- writes `sitemap.xml` (a page keeps its `<lastmod>` until its text changes), the RSS feeds `feed.xml` and
+  `bn/feed.xml`, `robots.txt`, `404.html`, `spa.html` and an Apache `.htaccess` (its
   Content-Security-Policy allows the inline theme script in `index.html` by hash)
 - adds a font preload for each page's language
 
