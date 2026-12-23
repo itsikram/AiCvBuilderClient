@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -28,6 +29,7 @@ export default function ContactPage() {
   const officeAddress = (contactContent?.officeAddress as string) || t("contact.address");
   const supportHours = (contactContent?.supportHours as string) || t("contact.hours");
   const contactDescription = (contactContent?.contactDescription as string) || t("contact.intro");
+  const helpItems = t("contact.helpItems", { returnObjects: true }) as string[];
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -121,6 +123,23 @@ export default function ContactPage() {
               </li>
             </ul>
           </div>
+
+          <section className="mt-10 rounded-2xl border border-border p-6" aria-labelledby="contact-help">
+            <h2 id="contact-help" className="text-lg font-semibold">{t("contact.helpTitle")}</h2>
+            <ul className="mt-3 list-disc space-y-2 pl-5 text-sm text-muted">
+              {helpItems.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+            <p className="mt-4 text-sm text-muted">{t("contact.helpNote")}</p>
+            <p className="mt-3 text-sm">
+              <Link to={lp("/refund-policy")} className="text-primary underline underline-offset-2 dark:text-blue-400">{t("footer.refunds")}</Link>
+              {" · "}
+              <Link to={lp("/pricing")} className="text-primary underline underline-offset-2 dark:text-blue-400">{t("nav.pricing")}</Link>
+              {" · "}
+              <Link to={lp("/about")} className="text-primary underline underline-offset-2 dark:text-blue-400">{t("nav.about")}</Link>
+            </p>
+          </section>
         </div>
       </section>
     </>

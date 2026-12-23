@@ -11,11 +11,30 @@ import api from "@/lib/api";
 import { cn, formatCurrency } from "@/lib/utils";
 import { useAuthStore } from "@/store/authStore";
 import { usePageContent } from "@/context/PageContentContext";
-import type { SubscriptionPlan } from "@/types";
+import type { Product, SubscriptionPlan } from "@/types";
 import { useHydrated } from "@/lib/useHydrated";
 import { useLang } from "@/lib/useLang";
 import { breadcrumbLd, faqLd, pricingLd } from "@/lib/jsonld";
 import { localNumber, useTrial } from "@/lib/trial";
+import { getGuide } from "@/content/guides";
+
+// Stock text older admin screens saved into the CMS without anyone choosing it. It replaced the
+// keyworded H1 on the live page, so it is ignored (same rule as the home page hero).
+const STOCK_PRICING_TEXT = new Set([
+  "Simple, Transparent Pricing",
+  "Choose the plan that works best for you. All plans include access to our AI-powered resume builder.",
+  "Flexible pricing for every stage",
+]);
+const cmsText = (value: unknown) =>
+  typeof value === "string" && value.trim() && !STOCK_PRICING_TEXT.has(value.trim()) ? value : undefined;
+
+// The guide that explains each kind of one-time extra
+const EXTRA_GUIDE: Partial<Record<Product["kind"], string>> = {
+  pdf_credits: "cv-maker-without-watermark",
+  ai_credits: "ai-interview-practice",
+  screening_credits: "cv-screening-for-employers",
+};
+const RELATED_GUIDES = ["cv-maker-without-watermark", "cv-writing-service-bangladesh", "ai-ats-checker", "ai-cover-letter-generator"];
 
 export default function PricingPage() {
   const { t } = useTranslation();
@@ -31,9 +50,9 @@ export default function PricingPage() {
   const pricingContent = getPageContent("pricing");
 
   // Dynamic content from admin
-  const pricingTitle = (pricingContent?.title as string) || t("pricing.title");
-  const pricingSubtitle = (pricingContent?.subtitle as string) || t("pricing.subtitle");
-  const pricingBadge = (pricingContent?.badge as string) || t("pricing.badge");
+  const pricingTitle = cmsText(pricingContent?.title) || t("pricing.title");
+  const pricingSubtitle = cmsText(pricingContent?.subtitle) || t("pricing.subtitle");
+  const pricingBadge = cmsText(pricingContent?.badge) || t("pricing.badge");
   const pricingFooter = (pricingContent?.footer as string) || t("pricing.footer");
 
   const faqs = t("pricing.faqs", { returnObjects: true }) as Array<{ q: string; a: string }>;
@@ -45,15 +64,59 @@ export default function PricingPage() {
       return data.data as SubscriptionPlan[];
     },
   });
+  // One-time extras (same query as the dashboard's Extras page). The build embeds both lists
+  // (scripts/prerender.mjs), so the static page already shows every price.
+  const { data: products } = useQuery({
+    queryKey: ["products"],
+    queryFn: async () => (await api.get("/payments/products")).data.data as Product[],
+  });
+
+  const freePlan = plans?.find((plan) => plan.slug === "free");
+  const premiumPlan = plans?.find((plan) => plan.slug === "premium");
+
+  // Title and description quote the lowest Premium price when it is known and still fits
+  const passPrices = premiumPlan
+    ? [premiumPlan.priceWeekly ?? 0, premiumPlan.priceMonthly, premiumPlan.priceYearly].filter((price) => price > 0)
+    : [];
+  const fromPrice = passPrices.length ? localNumber(Math.min(...passPrices), lang) : "";
+  const pricedTitle = fromPrice ? t("pricing.seoTitleFrom", { price: fromPrice }) : "";
+  const pricedDescription = fromPrice ? t("pricing.seoDescriptionFrom", { price: fromPrice }) : "";
+  const seoTitle = pricedTitle && pricedTitle.length <= 60 ? pricedTitle : t("pricing.seoTitle");
+  const seoDescription = pricedDescription && pricedDescription.length <= 155 ? pricedDescription : t("pricing.seoDescription");
+
+  const count = (value: number) => (value < 0 ? t("pricing.compare.unlimited") : localNumber(value, lang));
+  const included = (on: boolean) => (on ? t("pricing.compare.yes") : t("pricing.compare.no"));
+  const pdfLine = (plan: SubscriptionPlan) => (plan.limits.watermarkPdf ? t("pricing.compare.pdfFree") : t("pricing.compare.pdfPremium"));
+  const compareRows =
+    freePlan && premiumPlan
+      ? [
+          { label: t("pricing.compare.resumes"), free: count(freePlan.limits.maxResumes), premium: count(premiumPlan.limits.maxResumes) },
+          { label: t("pricing.compare.aiRequests"), free: count(freePlan.limits.maxAiRequests), premium: count(premiumPlan.limits.maxAiRequests) },
+          { label: t("pricing.compare.pdf"), free: pdfLine(freePlan), premium: pdfLine(premiumPlan) },
+          { label: t("pricing.compare.templates"), free: included(freePlan.limits.premiumTemplates), premium: included(premiumPlan.limits.premiumTemplates) },
+          { label: t("pricing.compare.ats"), free: included(freePlan.limits.atsChecker), premium: included(premiumPlan.limits.atsChecker) },
+          { label: t("pricing.compare.coverLetters"), free: included(freePlan.limits.coverLetters), premium: included(premiumPlan.limits.coverLetters) },
+        ]
+      : [];
+
+  const productDetail = (product: Product) =>
+    product.kind === "service"
+      ? product.deliveryDays
+        ? t("shop.delivery", { n: localNumber(product.deliveryDays, lang) })
+        : ""
+      : product.validDays
+        ? t("shop.validFor", { n: localNumber(product.validDays, lang) })
+        : t("shop.noExpiry");
+  const relatedGuides = RELATED_GUIDES.map((slug) => getGuide(slug)).filter((guide) => guide !== undefined);
 
   return (
     <>
       <SEO
-        title={t("pricing.seoTitle")}
-        description={t("pricing.seoDescription")}
+        title={seoTitle}
+        description={seoDescription}
         jsonLd={[
           breadcrumbLd([{ name: t("nav.home"), path: lp("/") }, { name: t("nav.pricing"), path: lp("/pricing") }]),
-          ...(plans?.length ? [pricingLd(plans, lang)] : []),
+          ...(plans?.length ? [pricingLd(plans, lang, products)] : []),
           faqLd(faqs),
         ]}
       />
@@ -126,6 +189,15 @@ export default function PricingPage() {
                         {yearly ? t("pricing.perYear") : t("pricing.perMonth")}
                       </span>
                     </p>
+                    {plan.slug === "premium" && (plan.priceWeekly ?? 0) > 0 && (
+                      <p className="mt-2 text-sm text-muted">
+                        {t("pricing.passes", {
+                          weekly: formatCurrency(plan.priceWeekly ?? 0),
+                          monthly: formatCurrency(plan.priceMonthly),
+                          yearly: formatCurrency(plan.priceYearly),
+                        })}
+                      </p>
+                    )}
                   </CardHeader>
                   <CardContent>
                     <ul className="space-y-3 mb-6">
@@ -168,6 +240,65 @@ export default function PricingPage() {
             {pricingFooter}
           </p>
 
+          {/* Built from the plan limits the server enforces, so the table cannot drift from them */}
+          {compareRows.length > 0 && (
+            <section className="mx-auto mt-16 max-w-3xl" aria-labelledby="pricing-compare">
+              <h2 id="pricing-compare" className="text-center text-3xl font-bold">{t("pricing.compareTitle")}</h2>
+              <div className="mt-8 overflow-x-auto rounded-2xl border border-border bg-background">
+                <table className="w-full text-left text-sm">
+                  <thead>
+                    <tr className="border-b border-border">
+                      <th scope="col" className="p-4 font-semibold">{t("pricing.compare.feature")}</th>
+                      <th scope="col" className="p-4 font-semibold">{t("pricing.free")}</th>
+                      <th scope="col" className="p-4 font-semibold">{t("pricing.premium")}</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-border">
+                    {compareRows.map((row) => (
+                      <tr key={row.label}>
+                        <th scope="row" className="p-4 font-medium">{row.label}</th>
+                        <td className="p-4 text-muted">{row.free}</td>
+                        <td className="p-4 text-muted">{row.premium}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          )}
+
+          {/* One-time extras from Admin -> Products, each linked to the page that explains it */}
+          {!!products?.length && (
+            <section className="mx-auto mt-16 max-w-5xl" aria-labelledby="pricing-extras">
+              <h2 id="pricing-extras" className="text-center text-3xl font-bold">{t("pricing.extrasTitle")}</h2>
+              <p className="mx-auto mt-3 max-w-2xl text-center text-muted">{t("pricing.extrasText")}</p>
+              <ul className="mt-8 grid gap-4 md:grid-cols-2">
+                {products.map((product) => {
+                  const guide = getGuide(EXTRA_GUIDE[product.kind] ?? "");
+                  const detail = productDetail(product);
+                  return (
+                    <li key={product.slug} className="flex flex-col rounded-2xl border border-border bg-background p-5">
+                      <div className="flex items-start justify-between gap-4">
+                        <h3 className="font-semibold">{product.name}</h3>
+                        <p className="shrink-0 text-lg font-bold">{formatCurrency(product.price, product.currency)}</p>
+                      </div>
+                      <p className="mt-1 text-sm text-muted">{product.description}</p>
+                      {detail && <p className="mt-2 text-xs text-muted">{detail}</p>}
+                      {guide && (
+                        <p className="mt-3 text-sm">
+                          <span className="text-muted">{t("pricing.extrasLearn")}: </span>
+                          <Link to={lp(`/${guide.slug}`)} className="text-primary underline underline-offset-2 dark:text-blue-400">
+                            {guide[lang].h1}
+                          </Link>
+                        </p>
+                      )}
+                    </li>
+                  );
+                })}
+              </ul>
+            </section>
+          )}
+
           {/* Answers the questions people search before paying (free or not, payment, refunds) */}
           <section className="mx-auto mt-16 max-w-3xl" aria-labelledby="pricing-faq">
             <h2 id="pricing-faq" className="text-center text-3xl font-bold">{t("landing.faqTitle")}</h2>
@@ -190,6 +321,22 @@ export default function PricingPage() {
               <Link to={lp("/contact")} className="text-primary underline underline-offset-2 dark:text-blue-400">{t("nav.contact")}</Link>
             </p>
           </section>
+
+          {relatedGuides.length > 0 && (
+            <section className="mx-auto mt-16 max-w-3xl" aria-labelledby="pricing-related">
+              <h2 id="pricing-related" className="text-center text-2xl font-bold">{t("pricing.relatedTitle")}</h2>
+              <ul className="mt-6 divide-y divide-border rounded-2xl border border-border bg-background">
+                {relatedGuides.map((guide) => (
+                  <li key={guide.slug}>
+                    <Link to={lp(`/${guide.slug}`)} className="flex items-center justify-between gap-3 p-4 transition-colors hover:text-primary">
+                      <span>{guide[lang].h1}</span>
+                      <ChevronRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
         </div>
       </section>
     </>

@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { Target, Lightbulb, Award, Heart, Globe, Shield } from "lucide-react";
+import { Target, Lightbulb, Award, Heart, Globe, Shield, CheckCircle2 } from "lucide-react";
 import { SEO } from "@/components/seo/SEO";
 import { Button } from "@/components/ui/button";
 import { usePageContent } from "@/context/PageContentContext";
@@ -25,6 +25,9 @@ export default function AboutPage() {
   const teamTitle = (aboutContent?.teamTitle as string) || t("about.whyTitle");
   const storyContent = (aboutContent?.storyContent as string) || t("about.story");
   const features = t("about.features", { returnObjects: true }) as Array<{ title: string; text: string }>;
+  const trustText = t("about.trustText", { returnObjects: true }) as string[];
+  const standards = t("about.standards", { returnObjects: true }) as string[];
+  const linkClass = "text-primary underline underline-offset-2 dark:text-blue-400";
 
   return (
     <>
@@ -84,6 +87,43 @@ export default function AboutPage() {
               );
             })}
           </ul>
+        </div>
+      </section>
+
+      {/* Who is behind the site and how the guides are written: fixed text, not editable in the CMS */}
+      <section className="bg-secondary/30 py-12">
+        <div className="container mx-auto grid max-w-6xl gap-10 px-4 md:grid-cols-2">
+          <div>
+            <h2 className="text-2xl font-bold">{t("about.trustTitle")}</h2>
+            {trustText.map((paragraph) => (
+              <p key={paragraph} className="mt-4 leading-relaxed text-muted">{paragraph}</p>
+            ))}
+            <p className="mt-4 text-sm">
+              <Link to={lp("/refund-policy")} className={linkClass}>{t("footer.refunds")}</Link>
+              {" · "}
+              <Link to={lp("/privacy")} className={linkClass}>{t("footer.privacy")}</Link>
+              {" · "}
+              <Link to={lp("/terms")} className={linkClass}>{t("footer.terms")}</Link>
+              {" · "}
+              <Link to={lp("/contact")} className={linkClass}>{t("nav.contact")}</Link>
+            </p>
+          </div>
+          <div>
+            <h2 className="text-2xl font-bold">{t("about.standardsTitle")}</h2>
+            <ul className="mt-4 space-y-3">
+              {standards.map((item) => (
+                <li key={item} className="flex gap-2">
+                  <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" aria-hidden="true" />
+                  <span className="text-muted">{item}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-4 text-sm">
+              <Link to={lp("/blog")} className={linkClass}>{t("nav.guides")}</Link>
+              {" · "}
+              <Link to={lp("/pricing")} className={linkClass}>{t("nav.pricing")}</Link>
+            </p>
+          </div>
         </div>
       </section>
 

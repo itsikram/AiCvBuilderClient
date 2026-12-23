@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { GUIDES } from "@/content/guides";
+import { GUIDES, getGuide } from "@/content/guides";
 import { useLang } from "@/lib/useLang";
 import { SUPPORT_EMAIL, siteName } from "@/lib/site";
 import { usePageContent } from "@/context/PageContentContext";
@@ -40,9 +40,15 @@ export function Footer() {
     { label: t("nav.pricing"), href: "/pricing" },
   ]).map((link) => ({ ...link, href: lp(link.href) }));
 
+  // Tool pages are named by their guide's own short label, so the footer needs no extra text
+  const toolLinks = ["ai-cover-letter-generator", "ai-interview-practice", "cv-maker-without-watermark", "cv-screening-for-employers"].flatMap((slug) => {
+    const guide = getGuide(slug);
+    return guide ? [{ label: guide[lang].label, href: lp(`/${guide.slug}`) }] : [];
+  });
   const productLinks = [
     { label: t("footer.createCv"), href: "/register" },
     { label: t("footer.atsChecker"), href: lp("/ai-ats-checker") },
+    ...toolLinks,
     { label: t("nav.templates"), href: lp("/templates") },
     { label: t("nav.jobs"), href: lp("/jobs") },
     { label: t("footer.resizer"), href: lp("/photo-signature-resizer") },

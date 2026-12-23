@@ -158,7 +158,7 @@ async function getJson(urlPath) {
 // Base path -> [react-query key, API path] pairs, matching the useQuery calls in each page
 const PAGE_DATA = {
   "/": (lang) => [[["blogs", lang], `/blogs?language=${lang}`]],
-  "/pricing": () => [[["plans"], "/payments/plans"]],
+  "/pricing": () => [[["plans"], "/payments/plans"], [["products"], "/payments/products"]],
   "/templates": () => [[["templates"], "/templates"]],
   "/blog": (lang) => [[["blogs", lang], `/blogs?language=${lang}`]],
   "/jobs": () => [[["jobs"], "/jobs?limit=100"]],

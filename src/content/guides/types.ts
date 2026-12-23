@@ -28,8 +28,12 @@ export interface GuideBodyLocale {
   sections: GuideSection[];
   faqs: Array<{ q: string; a: string }>;
   cta: { title: string; text: string; button: string };
-  /** Set on pages about one tool in the app; adds WebApplication structured data. */
-  app?: { name: string; features: string[] };
+  /**
+   * Set on pages about one tool in the app; adds WebApplication structured data.
+   * `offers` are the prices quoted on the page (BDT), so keep them equal to the page's own text
+   * and to Admin -> Plans / Products.
+   */
+  app?: { name: string; features: string[]; offers?: Array<{ name: string; price: number }> };
 }
 
 export interface GuideMeta extends Record<Lang, GuideMetaLocale> {

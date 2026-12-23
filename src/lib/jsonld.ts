@@ -112,7 +112,15 @@ export const webApplicationLd = (lang: Lang) => ({
 });
 
 /** A single tool inside the app (such as the ATS checker), for its landing page. */
-export const toolLd = (input: { name: string; description: string; path: string; features: string[]; lang: Lang }) => ({
+export const toolLd = (input: {
+  name: string;
+  description: string;
+  path: string;
+  features: string[];
+  lang: Lang;
+  /** Prices in BDT that the page itself states */
+  offers?: Array<{ name: string; price: number }>;
+}) => ({
   "@context": "https://schema.org",
   "@type": "WebApplication",
   name: input.name,
@@ -126,41 +134,70 @@ export const toolLd = (input: { name: string; description: string; path: string;
   featureList: input.features,
   isPartOf: { "@type": "WebSite", "@id": SITE_ID, name: SITE_NAME, url: SITE_URL },
   publisher: PUBLISHER,
+  ...(input.offers?.length
+    ? {
+        offers: input.offers.map((offer) => ({
+          "@type": "Offer",
+          name: offer.name,
+          price: String(offer.price),
+          priceCurrency: "BDT",
+          availability: "https://schema.org/InStock",
+          url: absoluteUrl(input.path),
+        })),
+      }
+    : {}),
 });
 
 /** The builder with one Offer per paid/free plan price, for the pricing page. */
 export const pricingLd = (
-  plans: Array<{ name: string; description?: string; priceMonthly: number; priceYearly: number; currency?: string }>,
-  lang: Lang
-) => ({
-  "@context": "https://schema.org",
-  "@type": "WebApplication",
-  name: lang === "bn" ? SITE_NAME_BN : SITE_NAME,
-  url: absoluteUrl(lang === "bn" ? "/bn/pricing" : "/pricing"),
-  applicationCategory: "BusinessApplication",
-  operatingSystem: "Any (web browser)",
-  publisher: PUBLISHER,
-  offers: plans.flatMap((plan) => {
-    const currency = plan.currency || "BDT";
-    const offer = (price: number, unit: "MON" | "ANN") => ({
-      "@type": "Offer",
-      name: plan.name,
-      ...(plan.description ? { description: plan.description } : {}),
-      price: String(price),
-      priceCurrency: currency,
-      availability: "https://schema.org/InStock",
-      url: absoluteUrl(lang === "bn" ? "/bn/pricing" : "/pricing"),
-      ...(price > 0
-        ? { priceSpecification: { "@type": "UnitPriceSpecification", price: String(price), priceCurrency: currency, billingDuration: 1, billingIncrement: 1, unitCode: unit } }
-        : {}),
-    });
-    if (!plan.priceMonthly && !plan.priceYearly) return [offer(0, "MON")];
-    return [
-      ...(plan.priceMonthly ? [offer(plan.priceMonthly, "MON")] : []),
-      ...(plan.priceYearly ? [offer(plan.priceYearly, "ANN")] : []),
-    ];
-  }),
-});
+  plans: Array<{ name: string; description?: string; priceWeekly?: number; priceMonthly: number; priceYearly: number; currency?: string }>,
+  lang: Lang,
+  /** One-time extras (Admin -> Products) listed on the page */
+  products: Array<{ name: string; description?: string; price: number; currency?: string }> = []
+) => {
+  const url = absoluteUrl(lang === "bn" ? "/bn/pricing" : "/pricing");
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    name: lang === "bn" ? SITE_NAME_BN : SITE_NAME,
+    url,
+    applicationCategory: "BusinessApplication",
+    operatingSystem: "Any (web browser)",
+    publisher: PUBLISHER,
+    offers: [
+      ...plans.flatMap((plan) => {
+        const currency = plan.currency || "BDT";
+        const offer = (price: number, unit: "WEE" | "MON" | "ANN") => ({
+          "@type": "Offer",
+          name: plan.name,
+          ...(plan.description ? { description: plan.description } : {}),
+          price: String(price),
+          priceCurrency: currency,
+          availability: "https://schema.org/InStock",
+          url,
+          ...(price > 0
+            ? { priceSpecification: { "@type": "UnitPriceSpecification", price: String(price), priceCurrency: currency, billingDuration: 1, billingIncrement: 1, unitCode: unit } }
+            : {}),
+        });
+        if (!plan.priceWeekly && !plan.priceMonthly && !plan.priceYearly) return [offer(0, "MON")];
+        return [
+          ...(plan.priceWeekly ? [offer(plan.priceWeekly, "WEE")] : []),
+          ...(plan.priceMonthly ? [offer(plan.priceMonthly, "MON")] : []),
+          ...(plan.priceYearly ? [offer(plan.priceYearly, "ANN")] : []),
+        ];
+      }),
+      ...products.map((product) => ({
+        "@type": "Offer",
+        name: product.name,
+        ...(product.description ? { description: product.description } : {}),
+        price: String(product.price),
+        priceCurrency: product.currency || "BDT",
+        availability: "https://schema.org/InStock",
+        url,
+      })),
+    ],
+  };
+};
 
 export const breadcrumbLd = (items: Array<{ name: string; path: string }>) => ({
   "@context": "https://schema.org",
