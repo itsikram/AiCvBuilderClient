@@ -40,7 +40,7 @@ export default function GuidePage({ slug }: { slug: string }) {
     ]),
   ];
   if (copy.app) {
-    jsonLd.push(toolLd({ name: copy.app.name, description: copy.description, path, features: copy.app.features, lang }));
+    jsonLd.push(toolLd({ name: copy.app.name, description: copy.description, path, features: copy.app.features, lang, offers: copy.app.offers }));
   }
   if (copy.faqs.length) jsonLd.push(faqLd(copy.faqs));
   if (stepSection?.steps) {

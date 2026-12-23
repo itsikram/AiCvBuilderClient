@@ -13,7 +13,7 @@ export const GUIDE_META: GuideMeta[] = [
   {
     "slug": "cv-format-bangladesh",
     "sample": "experienced",
-    "updated": "2026-10-19",
+    "updated": "2026-12-23",
     "ctaHref": "/register",
     "related": [
       "best-free-cv-maker",
@@ -24,14 +24,14 @@ export const GUIDE_META: GuideMeta[] = [
       "garments-job-cv"
     ],
     "en": {
-      "title": "CV Format for Job in Bangladesh (2026) + Free Builder",
-      "description": "The CV and resume format Bangladeshi employers expect: section order, photo, personal details and length, with a sample and a free CV builder.",
-      "h1": "CV Format for Jobs in Bangladesh",
+      "title": "CV Format BD 2026: Best CV Format for Jobs in Bangladesh",
+      "description": "The best CV format for jobs in Bangladesh in 2026: standard section order, photo, personal details and length, with a sample and a free CV builder.",
+      "h1": "Best CV Format for Jobs in Bangladesh (2026)",
       "label": "CV format BD"
     },
     "bn": {
-      "title": "চাকরির সিভি ফরমেট ২০২৬ – নমুনাসহ সম্পূর্ণ গাইড",
-      "description": "বাংলাদেশে চাকরির জন্য সঠিক সিভি ফরমেট: কোন অংশ কোথায় বসবে, ছবি ও ব্যক্তিগত তথ্য, দৈর্ঘ্য, নমুনা এবং ফ্রি সিভি মেকার।",
+      "title": "সিভি ফরমেট ২০২৬: বাংলাদেশে চাকরির সেরা সিভি ফরমেট",
+      "description": "বাংলাদেশে চাকরির জন্য সেরা ও স্ট্যান্ডার্ড সিভি ফরমেট ২০২৬: কোন অংশ কোথায় বসবে, ছবি, ব্যক্তিগত তথ্য, দৈর্ঘ্য, নমুনা এবং ফ্রি সিভি মেকার।",
       "h1": "বাংলাদেশে চাকরির জন্য সিভি ফরমেট",
       "label": "সিভি ফরমেট"
     }
@@ -45,7 +45,8 @@ export const GUIDE_META: GuideMeta[] = [
       "best-free-cv-maker",
       "cv-format-bangladesh",
       "fresher-cv-format",
-      "ats-friendly-cv"
+      "ats-friendly-cv",
+      "cv-maker-without-watermark"
     ],
     "en": {
       "title": "CV Format PDF Download BD – Free CV Sample & Template",
@@ -69,7 +70,9 @@ export const GUIDE_META: GuideMeta[] = [
       "cv-format-bangladesh",
       "cv-format-pdf-download",
       "ats-friendly-cv",
-      "fresher-cv-format"
+      "fresher-cv-format",
+      "cv-maker-without-watermark",
+      "cv-writing-service-bangladesh"
     ],
     "en": {
       "title": "Best Free CV Builder BD (2026): Free CV Maker Bangladesh",
@@ -145,7 +148,8 @@ export const GUIDE_META: GuideMeta[] = [
       "cover-letter-bangladesh",
       "bank-job-cv",
       "teacher-job-cv",
-      "job-application-letter"
+      "job-application-letter",
+      "ai-interview-practice"
     ],
     "en": {
       "title": "CV for Government Job in Bangladesh – Format & Checklist",
@@ -168,7 +172,8 @@ export const GUIDE_META: GuideMeta[] = [
       "ats-friendly-cv",
       "cv-writing-tips",
       "bdjobs-cv-format",
-      "best-free-cv-maker"
+      "best-free-cv-maker",
+      "cv-screening-for-employers"
     ],
     "en": {
       "title": "AI ATS Checker – Check Your CV's ATS Score Online",
@@ -192,7 +197,8 @@ export const GUIDE_META: GuideMeta[] = [
       "cv-format-bangladesh",
       "government-job-cv",
       "cover-letter-bangladesh",
-      "job-interview-questions"
+      "job-interview-questions",
+      "ai-interview-practice"
     ],
     "en": {
       "title": "CV Format for Bank Job in Bangladesh – With Sample",
@@ -242,7 +248,8 @@ export const GUIDE_META: GuideMeta[] = [
       "bdjobs-cv-format",
       "ats-friendly-cv",
       "career-objective-for-cv",
-      "skills-for-cv"
+      "skills-for-cv",
+      "cv-writing-service-bangladesh"
     ],
     "en": {
       "title": "How to Write a CV in Bangladesh – 9 Steps That Work",
@@ -292,7 +299,8 @@ export const GUIDE_META: GuideMeta[] = [
       "cv-format-bangladesh",
       "abroad-job-cv",
       "ngo-job-cv",
-      "job-application-letter"
+      "job-application-letter",
+      "ai-cover-letter-generator"
     ],
     "en": {
       "title": "Cover Letter for Job Application in Bangladesh + Sample",
@@ -387,7 +395,8 @@ export const GUIDE_META: GuideMeta[] = [
       "career-objective-for-cv",
       "bank-job-cv",
       "cv-writing-tips",
-      "government-job-cv"
+      "government-job-cv",
+      "ai-interview-practice"
     ],
     "en": {
       "title": "Job Interview Questions in Bangladesh (With Answers)",
@@ -434,7 +443,8 @@ export const GUIDE_META: GuideMeta[] = [
       "cover-letter-bangladesh",
       "government-job-cv",
       "cv-format-bangladesh",
-      "reference-in-cv"
+      "reference-in-cv",
+      "ai-cover-letter-generator"
     ],
     "en": {
       "title": "Job Application Letter Format in Bangladesh + Sample",
@@ -519,6 +529,123 @@ export const GUIDE_META: GuideMeta[] = [
       "description": "সিভিতে রেফারেন্স কীভাবে লিখবেন: কয়টি দেবেন, কাকে বেছে নেবেন, কী তথ্য লাগবে, নমুনা এবং কাকে রেফারেন্স হিসেবে দেবেন না।",
       "h1": "সিভিতে রেফারেন্স লেখার নিয়ম",
       "label": "সিভির রেফারেন্স"
+    }
+  },
+  {
+    "slug": "cv-maker-without-watermark",
+    "updated": "2026-12-23",
+    "ctaHref": "/register",
+    "related": [
+      "best-free-cv-maker",
+      "cv-format-pdf-download",
+      "cv-writing-service-bangladesh",
+      "ats-friendly-cv"
+    ],
+    "en": {
+      "title": "CV Maker Without Watermark – Clean CV PDF from ৳39",
+      "description": "Make your CV free, then download it without a watermark: one clean PDF for ৳39, a Premium pass from ৳99, or a free trial. Pay with bKash or Nagad.",
+      "h1": "CV Maker Without Watermark: How to Get a Clean CV PDF",
+      "label": "CV without watermark"
+    },
+    "bn": {
+      "title": "ওয়াটারমার্ক ছাড়া সিভি মেকার – ৩৯ টাকায় পরিষ্কার পিডিএফ",
+      "description": "ফ্রিতে সিভি বানান, ওয়াটারমার্ক ছাড়া ডাউনলোড করুন: ৩৯ টাকায় একটি পরিষ্কার পিডিএফ, ৯৯ টাকা থেকে প্রিমিয়াম পাস, অথবা ফ্রি ট্রায়াল। বিকাশ ও নগদে পেমেন্ট।",
+      "h1": "ওয়াটারমার্ক ছাড়া সিভি মেকার: পরিষ্কার সিভি পিডিএফ পাওয়ার উপায়",
+      "label": "ওয়াটারমার্ক ছাড়া সিভি"
+    }
+  },
+  {
+    "slug": "cv-writing-service-bangladesh",
+    "sample": "experienced",
+    "updated": "2026-12-23",
+    "ctaHref": "/register",
+    "related": [
+      "best-free-cv-maker",
+      "cv-maker-without-watermark",
+      "ai-ats-checker",
+      "cv-writing-tips",
+      "cv-format-bangladesh"
+    ],
+    "en": {
+      "title": "CV Writing Service in Bangladesh: Cost, Checks & AI Option",
+      "description": "Thinking of paying for a CV writing service in Bangladesh? What it does, what to ask, warning signs, and how an AI CV builder does it from ৳39.",
+      "h1": "CV Writing Service in Bangladesh: How to Choose, or Do It Yourself with AI",
+      "label": "CV writing service"
+    },
+    "bn": {
+      "title": "সিভি রাইটিং সার্ভিস বাংলাদেশ – খরচ, সতর্কতা ও এআই বিকল্প",
+      "description": "টাকা দিয়ে সিভি লেখাবেন? সিভি রাইটিং সার্ভিস কী করে, কী জিজ্ঞেস করবেন, সতর্ক সংকেত, আর এআই সিভি বিল্ডারে ৩৯ টাকা থেকে নিজেই কীভাবে করবেন।",
+      "h1": "সিভি রাইটিং সার্ভিস: কীভাবে বেছে নেবেন, নাকি এআই দিয়ে নিজেই করবেন",
+      "label": "সিভি রাইটিং সার্ভিস"
+    }
+  },
+  {
+    "slug": "ai-cover-letter-generator",
+    "updated": "2026-12-23",
+    "ctaHref": "/register",
+    "related": [
+      "cover-letter-bangladesh",
+      "job-application-letter",
+      "ai-ats-checker",
+      "cv-writing-tips"
+    ],
+    "en": {
+      "title": "AI Cover Letter Generator – English & Bangla, From Your CV",
+      "description": "Generate a cover letter with AI from your CV and the job circular, in English or Bangla. Edit, copy and print it. Try it free with no payment details.",
+      "h1": "AI Cover Letter Generator for Jobs in Bangladesh",
+      "label": "AI cover letter generator"
+    },
+    "bn": {
+      "title": "এআই কভার লেটার জেনারেটর – বাংলা ও ইংরেজিতে",
+      "description": "সিভি ও চাকরির বিজ্ঞপ্তি থেকে এআই দিয়ে বাংলা বা ইংরেজিতে কভার লেটার তৈরি করুন। সম্পাদনা, কপি ও প্রিন্ট করুন। পেমেন্টের তথ্য ছাড়াই ফ্রি ট্রাই।",
+      "h1": "এআই কভার লেটার জেনারেটর",
+      "label": "এআই কভার লেটার"
+    }
+  },
+  {
+    "slug": "ai-interview-practice",
+    "updated": "2026-12-23",
+    "ctaHref": "/register",
+    "related": [
+      "job-interview-questions",
+      "bank-job-cv",
+      "government-job-cv",
+      "career-objective-for-cv"
+    ],
+    "en": {
+      "title": "AI Mock Interview & Viva Practice for Jobs in Bangladesh",
+      "description": "Practise job interview and viva questions with AI: likely questions for your post, model answers from your CV, and a score and feedback on your answers.",
+      "h1": "AI Interview Practice: Mock Interview and Viva Preparation",
+      "label": "AI interview practice"
+    },
+    "bn": {
+      "title": "এআই মক ইন্টারভিউ ও ভাইভা প্র্যাকটিস – চাকরির প্রস্তুতি",
+      "description": "এআই দিয়ে চাকরির ইন্টারভিউ ও ভাইভা প্র্যাকটিস করুন: পদ অনুযায়ী সম্ভাব্য প্রশ্ন, সিভি থেকে নমুনা উত্তর, আর আপনার উত্তরের স্কোর ও মূল্যায়ন।",
+      "h1": "এআই ইন্টারভিউ প্র্যাকটিস: মক ইন্টারভিউ ও ভাইভা প্রস্তুতি",
+      "label": "এআই ইন্টারভিউ প্র্যাকটিস"
+    }
+  },
+  {
+    "slug": "cv-screening-for-employers",
+    "updated": "2026-12-23",
+    "ctaHref": "/register",
+    "related": [
+      "ai-ats-checker",
+      "ats-friendly-cv",
+      "job-interview-questions",
+      "cv-format-bangladesh"
+    ],
+    "en": {
+      "title": "AI CV Screening Tool for Employers in Bangladesh",
+      "description": "Screen and rank candidate CVs against your job description with AI. Upload PDF or Word CVs in bulk and get a match score for each. Packs from ৳499.",
+      "h1": "AI CV Screening for Employers in Bangladesh",
+      "label": "CV screening for employers"
+    },
+    "bn": {
+      "title": "নিয়োগদাতাদের জন্য এআই সিভি স্ক্রিনিং – দ্রুত সিভি বাছাই",
+      "description": "এআই দিয়ে চাকরির বিবরণের সাথে মিলিয়ে প্রার্থীদের সিভি বাছাই ও র‍্যাঙ্ক করুন। একসাথে অনেক পিডিএফ বা Word সিভি আপলোড করুন। প্যাক ৪৯৯ টাকা থেকে।",
+      "h1": "নিয়োগদাতাদের জন্য এআই সিভি স্ক্রিনিং",
+      "label": "সিভি স্ক্রিনিং"
     }
   }
 ];

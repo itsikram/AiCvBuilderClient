@@ -13,11 +13,14 @@ import {
   ChevronRight,
   ClipboardList,
   Wand2,
+  MessagesSquare,
+  PenLine,
+  Users,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SEO } from "@/components/seo/SEO";
 import { usePageContent } from "@/context/PageContentContext";
-import { GUIDES } from "@/content/guides";
+import { GUIDES, getGuide } from "@/content/guides";
 import { useLang } from "@/lib/useLang";
 import api from "@/lib/api";
 import type { BlogPost } from "@/types";
@@ -28,6 +31,16 @@ import heroImageSm from "@/assets/hero-cv-sm.webp";
 const featureIcons = [Sparkles, Target, Mail, FileText, Download, Languages];
 const featureKeys = ["aiWriting", "tailor", "coverLetter", "templates", "pdf", "bilingual"] as const;
 const stepIcons = [ClipboardList, Wand2, Download];
+
+// Pages about one tool or paid option each; the home page links to them by name
+const TOOL_PAGES = [
+  { slug: "ai-ats-checker", Icon: Target },
+  { slug: "ai-cover-letter-generator", Icon: Mail },
+  { slug: "ai-interview-practice", Icon: MessagesSquare },
+  { slug: "cv-maker-without-watermark", Icon: Download },
+  { slug: "cv-writing-service-bangladesh", Icon: PenLine },
+  { slug: "cv-screening-for-employers", Icon: Users },
+];
 
 // Stock text older admin screens saved into the CMS without anyone choosing it. It replaced the
 // keyworded H1 ("Free AI CV Builder for Jobs in Bangladesh") on the live site, so it is ignored.
@@ -77,6 +90,10 @@ export default function LandingPage() {
   const latestPosts = blogData?.blogs?.slice(0, 3) ?? [];
 
   const faqs = (t("landing.faqs", { returnObjects: true }) as Array<{ q: string; a: string }>) || [];
+  const toolPages = TOOL_PAGES.flatMap(({ slug, Icon }) => {
+    const guide = getGuide(slug);
+    return guide ? [{ guide, Icon }] : [];
+  });
   const points = t("landing.bdPoints", { returnObjects: true }) as string[];
 
   return (
@@ -186,7 +203,31 @@ export default function LandingPage() {
         </div>
       </section>
 
-      <section className="py-14 md:py-20" aria-labelledby="what-heading">
+      <section className="py-14 md:py-20" aria-labelledby="tools-heading">
+        <div className="container mx-auto max-w-5xl px-4">
+          <h2 id="tools-heading" className="text-center text-3xl font-bold">{t("landing.toolsTitle")}</h2>
+          <p className="mx-auto mt-3 max-w-3xl text-center text-muted">{t("landing.toolsText")}</p>
+          <ul className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            {toolPages.map(({ guide, Icon }) => (
+              <li key={guide.slug} className="relative rounded-2xl border border-border p-5 transition-colors hover:border-primary">
+                <Icon className="h-7 w-7 text-primary" aria-hidden="true" />
+                <h3 className="mt-3 font-semibold">
+                  {/* The link covers the whole card, but its text is only the page's name */}
+                  <Link to={lp(`/${guide.slug}`)} className="after:absolute after:inset-0 after:rounded-2xl hover:text-primary">
+                    {guide[lang].h1}
+                  </Link>
+                </h3>
+                <p className="mt-1 text-sm text-muted">{guide[lang].description}</p>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-6 text-center text-sm">
+            <Link to={lp("/pricing")} className="text-primary underline underline-offset-2 dark:text-blue-400">{t("landing.toolsPricing")}</Link>
+          </p>
+        </div>
+      </section>
+
+      <section className="border-t border-border py-14 md:py-20" aria-labelledby="what-heading">
         <div className="container mx-auto max-w-3xl px-4">
           <h2 id="what-heading" className="text-center text-3xl font-bold">{t("landing.whatTitle")}</h2>
           {(t("landing.whatText", { returnObjects: true }) as string[]).map((paragraph) => (

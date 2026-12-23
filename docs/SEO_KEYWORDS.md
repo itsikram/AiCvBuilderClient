@@ -263,6 +263,66 @@ Target keywords from the owner: **CV builder**, **AI CV builder**, **free CV bui
   Expect to rank first for the Bangladesh-qualified versions (searches from Bangladesh, "cv builder bd"),
   and only with backlinks and time for the bare terms.
 
+## Update 2026-12-23: buy-intent pages and what Search Console shows
+
+**What Search Console showed (URL-prefix property `https://aicvbuilderbd.online/`, last 3 months):**
+4 clicks, 73 impressions, average position 25. Only 1 page was indexed; 59 were "Discovered" or "Crawled –
+currently not indexed". A live URL test of `/cv-format-bangladesh` passed (page renders, can be indexed), so
+this is not a technical fault. The site is about two months old on a `.online` domain and has almost no
+links from other sites (6, from 2 domains), so Google is crawling it but not yet spending index space on
+it. Queries that did get impressions: "best cv format in bangladesh", "standard cv format for bangladesh",
+"cv format bd 2026", "smart cv format bd", "bangla cv maker free", "online cv maker bd", "cv maker bd",
+"bdjobs cv format", "biodata format for job bangladesh".
+
+**Changes made from that data:**
+
+- `/cv-format-bangladesh`: title "CV Format BD 2026: Best CV Format for Jobs in Bangladesh"; new sections
+  "Which CV format is best in Bangladesh?", "Standard CV, smart CV and biodata", "CV format checklist for
+  2026" and four new FAQs, in both languages. **The year is in the title and H1: change it each January.**
+- Home title now says "CV Maker" once ("AI CV Builder BD – Best Free CV Maker Online in Bangladesh"), because
+  the searches Google already shows the site for say "cv maker", not "cv builder". The brand name still
+  carries "CV Builder".
+- `/pricing`: H1 "CV Builder Pricing in Bangladesh: Free and Premium Plans"; the title quotes the lowest
+  Premium price from Admin → Plans ("… Free & Premium from ৳99"); pass prices, a Free vs Premium table built
+  from the plan limits, and the one-time extras from Admin → Products with their prices. The stock CMS text
+  ("Simple, Transparent Pricing" and its subtitle and badge) is ignored, as on the home page.
+- `/about` gained "Who we are and how we work" and "How our CV guides are written"; `/contact` gained a
+  "What we can help with" list. Both were the thinnest pages on the site.
+- Home page has an "AI tools for job seekers and employers" section linking to the six tool pages by name,
+  and the footer links to four of them.
+
+**New pages for people who are ready to pay (commercial and transactional intent):**
+
+| Page | Lang | Primary | Secondary | Intent |
+|---|---|---|---|---|
+| `/cv-maker-without-watermark` | EN | cv maker without watermark | cv pdf without watermark, remove watermark from cv, one time cv download price | T |
+| `/bn/cv-maker-without-watermark` | BN | ওয়াটারমার্ক ছাড়া সিভি | ওয়াটারমার্ক ছাড়া সিভি মেকার, সিভি পিডিএফ ডাউনলোড | T |
+| `/cv-writing-service-bangladesh` | EN | cv writing service in bangladesh | professional cv writer bd, cv writing service cost, cv writing service dhaka | C |
+| `/bn/cv-writing-service-bangladesh` | BN | সিভি রাইটিং সার্ভিস | সিভি লেখার সার্ভিস, প্রফেশনাল সিভি রাইটার | C |
+| `/ai-cover-letter-generator` | EN | ai cover letter generator | cover letter generator bangla, cover letter maker bd | T |
+| `/bn/ai-cover-letter-generator` | BN | এআই কভার লেটার | কভার লেটার জেনারেটর, বাংলা কভার লেটার | T |
+| `/ai-interview-practice` | EN | ai mock interview | ai interview practice, viva preparation bangladesh, bank viva practice | T |
+| `/bn/ai-interview-practice` | BN | এআই ইন্টারভিউ প্র্যাকটিস | মক ইন্টারভিউ, ভাইভা প্রস্তুতি | T |
+| `/cv-screening-for-employers` | EN | ai cv screening tool | cv screening software bangladesh, resume screening for hr, cv shortlisting tool | T (employers) |
+| `/bn/cv-screening-for-employers` | BN | সিভি স্ক্রিনিং | এআই সিভি স্ক্রিনিং, সিভি বাছাই সফটওয়্যার | T (employers) |
+
+Rules for these pages:
+
+- **Prices are written into the page text** ("as of December 2026": ৳39 PDF credit, ৳99 / ৳199 / ৳1,500
+  Premium passes, ৳149 interview pack, ৳499 / ৳1,499 screening packs) and into each page's `app.offers`
+  structured data. When a price changes in Admin → Plans or Admin → Products, update the matching file in
+  `src/content/guides/` in both languages. `/pricing` reads prices live and needs no edit.
+- `/cv-writing-service-bangladesh` quotes no competitor prices, because no reliable public price list exists.
+  It compares a human writer with doing it yourself and does not claim we sell a writing service.
+- Each page states which plan a feature needs (ATS checker and cover letters: Premium or the free trial;
+  interview coach: AI requests on any plan; screening: credits). Keep these in step with the server's
+  feature gates.
+
+**What code cannot do.** Indexing and ranking now depend mostly on other sites linking here and on time.
+See section 6 of `SEO_LAUNCH_CHECKLIST.md`; the first few real links (university career offices, job
+groups, a Facebook page and LinkedIn company page that actually exist) matter more than any further
+on-page change.
+
 ## After launch
 
 - Check Search Console every week for queries with impressions but CTR under 2%, and rewrite those

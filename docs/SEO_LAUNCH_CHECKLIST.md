@@ -38,6 +38,15 @@ Items marked **(you)** need your Google/Microsoft account; nothing here can be a
    Console. The page then shows clicks, positions and quick wins for every search, and the positions of your tracked keywords.
 8. **Settings → International targeting** is retired. Language targeting comes from the hreflang tags, which are already in place.
 9. After 2–4 weeks, check **Pages** (indexing errors), **Core Web Vitals** and **Performance → Queries**, filtered to country = Bangladesh.
+10. **Status on 2026-12-23.** The verified property is the URL-prefix one, `https://aicvbuilderbd.online/` (the
+    domain property is not verified for the owner's Google account). Pages: 1 indexed, 59 not indexed
+    ("Discovered" 30, "Crawled – currently not indexed" 28, one `www` duplicate of `/contact`). The pages pass the
+    live URL test, so the cause is a new domain with almost no inbound links, not a fault in the pages. After each
+    deploy that adds pages: resubmit `sitemap.xml`, then request indexing for the new URLs (about 10 a day). The
+    2026-12 buy-intent pages to request: cv-maker-without-watermark, cv-writing-service-bangladesh,
+    ai-cover-letter-generator, ai-interview-practice, cv-screening-for-employers, plus `/pricing`.
+11. The social links saved in Admin → Page Content (Facebook, LinkedIn, Twitter) are published in the
+    Organization structured data as `sameAs`. Create those profiles, or remove the links that do not exist.
 
 ## 2. Bing Webmaster Tools (you)
 

@@ -42,7 +42,7 @@
     "bilingualDesc": "Full bilingual support for Bangladesh market"
   },
   "pricing": {
-    "title": "Free CV maker plans and pricing",
+    "title": "CV Builder Pricing in Bangladesh: Free and Premium Plans",
     "subtitle": "Start free, try Premium free, and upgrade only when you are ready",
     "free": "Free",
     "premium": "Premium",
@@ -52,8 +52,30 @@
     "perYear": "/year",
     "getStarted": "Start free",
     "upgrade": "Upgrade Now",
-    "seoTitle": "Pricing – Free CV Maker Plan & Free Premium Trial",
-    "seoDescription": "Make and download your CV free. Try Premium free with no payment details: unlimited CVs, all templates, watermark-free PDFs. Pay later via bKash or card.",
+    "seoTitle": "CV Maker Price in Bangladesh – Free Plan & Premium Trial",
+    "seoDescription": "CV maker price in Bangladesh: a free plan, Premium passes with a free trial and no auto-renewal, and one-time extras. Pay by bKash, Nagad or card.",
+    "seoTitleFrom": "CV Builder Price in Bangladesh – Free & Premium from ৳{{price}}",
+    "seoDescriptionFrom": "CV maker price in Bangladesh: free plan, Premium from ৳{{price}} with a free trial and no auto-renewal, plus one-time extras. Pay by bKash, Nagad or card.",
+    "passes": "Premium passes: 7 days {{weekly}} · 1 month {{monthly}} · 1 year {{yearly}}. A pass never renews by itself.",
+    "compareTitle": "Free vs Premium: what each plan includes",
+    "compare": {
+      "feature": "Feature",
+      "resumes": "CVs you can keep",
+      "aiRequests": "AI requests per month",
+      "pdf": "PDF download",
+      "templates": "Premium templates",
+      "ats": "AI ATS checker",
+      "coverLetters": "AI cover letters",
+      "unlimited": "Unlimited",
+      "pdfFree": "Free, with one small footer line",
+      "pdfPremium": "No watermark line",
+      "yes": "Included",
+      "no": "Not included"
+    },
+    "extrasTitle": "One-time extras, no Premium needed",
+    "extrasText": "Need only one thing? Pay once from the Extras page in your dashboard and the credits are added to your account.",
+    "extrasLearn": "How it works",
+    "relatedTitle": "More about what you are paying for",
     "badge": "Free plan · Free Premium trial · No card needed",
     "footer": "Pay with bKash, Nagad, SSLCommerz or any Bangladeshi card",
     "yearlyToggle": "Show yearly prices",
@@ -80,6 +102,14 @@
       {
         "q": "Will I be charged again automatically?",
         "a": "No. Premium is sold as a pass for a fixed period and does not renew by itself, so you are never charged again without asking. A new pass adds its days after your current end date."
+      },
+      {
+        "q": "Can I pay only once for a single CV PDF?",
+        "a": "Yes. If you do not want Premium, you can buy a single watermark-free PDF download from the Extras page. The credit does not expire, and the current price is shown in the extras list on this page."
+      },
+      {
+        "q": "Which costs less: a pass or a one-time PDF?",
+        "a": "If you need one clean PDF of one CV, the single PDF credit costs less. If you will edit and download several versions, or also want the ATS checker and AI cover letters, a 7-day pass usually works out cheaper. Both prices are on this page."
       },
       {
         "q": "Can I get a refund?",
@@ -164,8 +194,8 @@
     "new": "New"
   },
   "landing": {
-    "seoTitle": "AI CV Builder BD – Best Free CV Builder Online in Bangladesh",
-    "seoDescription": "Best free AI CV builder online for Bangladesh. Build an ATS-friendly CV in minutes in English or Bangla, check it with AI and download a free PDF.",
+    "seoTitle": "AI CV Builder BD – Best Free CV Maker Online in Bangladesh",
+    "seoDescription": "Free AI CV builder and online CV maker for Bangladesh. Build an ATS-friendly CV in English or Bangla in minutes, check it with AI and download a free PDF.",
     "badge": "Free AI CV builder online · Bangla + English · AI ATS checker",
     "heroTitle": "Free AI CV Builder Online for Jobs in Bangladesh",
     "heroSubtitle": "Build a professional, ATS-friendly CV online in minutes with AI. Bangladeshi formats with SSC/HSC and personal details, AI writing help, an AI ATS checker to score your CV, and a free PDF download.",
@@ -234,6 +264,9 @@
       "Passport-size photo option"
     ],
     "guidesTitle": "Free CV guides",
+    "toolsTitle": "AI tools for job seekers and employers",
+    "toolsText": "The CV builder is the start. You can also check your ATS score, write a cover letter, practise interview and viva answers, download a PDF without the watermark line, or screen applicants' CVs. Each page below explains how the tool works and what it costs.",
+    "toolsPricing": "See all plans and prices",
     "faqTitle": "Frequently asked questions",
     "faqs": [
       {
@@ -375,6 +408,21 @@
         "text": "Your CV is private unless you choose to share a link. We never sell your data."
       }
     ],
+    "trustTitle": "Who we are and how we work",
+    "trustText": [
+      "AI CV Builder BD is an independent online CV builder based in Dhaka, Bangladesh. It is not part of, or affiliated with, bdjobs.com, any government office, bank or recruiter. Job circulars and employer names appear on this site only to explain their application requirements.",
+      "Payments are taken through bKash, Nagad and SSLCommerz. Premium is sold as a pass for a fixed period that does not renew by itself, and refunds follow our published refund policy.",
+      "Your CV stays private unless you choose to share a link, and we do not sell your data."
+    ],
+    "standardsTitle": "How our CV guides are written",
+    "standards": [
+      "Every guide shows the date it was last updated.",
+      "Sample CVs and the names in them are fictional. They show a format, not a real person.",
+      "We do not invent statistics, salary figures or success rates. If we cannot check a number, we leave it out.",
+      "A job circular's own instructions always come first, and our guides say so.",
+      "Prices can change. The pricing page always shows the current ones.",
+      "Found a mistake? Tell us through the contact page and we will correct it."
+    ],
     "ctaTitle": "Ready to build your CV?",
     "ctaText": "It's free and takes about 10 minutes."
   },
@@ -383,6 +431,15 @@
     "seoDescription": "Questions about your CV, your account or payments? Contact the AI CV Builder BD support team by email or with our contact form.",
     "title": "Contact us",
     "intro": "Questions about your CV, your account or payments? Send us a message and we'll reply by email.",
+    "helpTitle": "What we can help with",
+    "helpItems": [
+      "Account and login problems.",
+      "Payments: a bKash, Nagad or card payment that did not activate your plan, a double charge, or a refund request.",
+      "CV and PDF problems: a template that looks wrong, Bangla text that breaks, or a download that fails.",
+      "Access codes for universities, coaching centres and training institutes.",
+      "Corrections to our CV guides and job circular pages."
+    ],
+    "helpNote": "Please include the email address of your account and, for payment questions, the transaction ID. Never send your password or card number.",
     "formTitle": "Send a message",
     "name": "Your name",
     "email": "Email",
