@@ -199,7 +199,7 @@
     "badge": "Free AI CV builder online · Bangla + English · AI ATS checker",
     "heroTitle": "Free AI CV Builder Online for Jobs in Bangladesh",
     "heroSubtitle": "Build a professional, ATS-friendly CV online in minutes with AI. Bangladeshi formats with SSC/HSC and personal details, AI writing help, an AI ATS checker to score your CV, and a free PDF download.",
-    "heroImageAlt": "Illustration of a CV made with AI CV Builder BD, with a 95% ATS score, skills and template choices",
+    "heroImageAlt": "Sample CV for a sales job in Bangladesh made with AI CV Builder BD, with career summary, work experience and an education table with CGPA",
     "heroCta": "Create my CV free",
     "heroCtaSecondary": "See CV templates",
     "heroTrust": [
@@ -319,7 +319,72 @@
       }
     ],
     "finalTitle": "Your next job starts with a better CV",
-    "finalText": "Create your CV now. It takes about 10 minutes."
+    "finalText": "Create your CV now. It takes about 10 minutes.",
+    "heroAccent": "Free AI CV Builder",
+    "heroDemo": {
+      "scoreLabel": "ATS score",
+      "scoreNote": "Example result",
+      "scoreHint": "3 keywords to add",
+      "before": "You write",
+      "beforeText": "sales went from 48 lakh to 63 lakh in 18 months",
+      "after": "AI suggests",
+      "afterText": "Raised monthly territory sales from Tk 48 lakh to Tk 63 lakh in 18 months."
+    },
+    "facts": [
+      {
+        "value": "৳0",
+        "label": "to build your first CV and download the PDF"
+      },
+      {
+        "value": "40+",
+        "label": "Bangladeshi, ATS and international templates"
+      },
+      {
+        "value": "2",
+        "label": "languages: write your CV in Bangla or English"
+      },
+      {
+        "value": "10 min",
+        "label": "is about all it takes on a phone or computer"
+      }
+    ],
+    "samplesTitle": "CV samples for jobs in Bangladesh",
+    "samplesText": "See what employers here expect before you start. Open a guide for the full format, or download the sample as a free PDF.",
+    "samples": {
+      "experienced": {
+        "title": "Experienced CV format",
+        "text": "Work results first, then education with CGPA."
+      },
+      "fresher": {
+        "title": "Fresher CV format",
+        "text": "Education, projects and skills for a first job."
+      },
+      "government": {
+        "title": "Government job CV format",
+        "text": "Full personal details, exam table and declaration."
+      },
+      "bank": {
+        "title": "Bank job CV format",
+        "text": "For MTO, probationary and cash officer posts."
+      }
+    },
+    "samplesPdf": "Free PDF sample",
+    "samplesAll": "See all CV templates",
+    "howText": "No design skills and no Word document to fix. You bring the facts and approve every line.",
+    "featuresText": "Write your CV, check it against the job post and draft the cover letter in one place.",
+    "pricingTitle": "Start free. Pay only if you need more.",
+    "pricingText": "Premium is a one-time pass that never renews by itself. Pay with bKash, Nagad or card.",
+    "pricingFrom": "from {{price}}",
+    "pricingFreeText": "For your first CV and a quick application.",
+    "pricingPremiumText": "For an active job search with several applications.",
+    "guidesText": "Formats, examples and wording for the jobs people in Bangladesh apply for most.",
+    "guideGroups": {
+      "format": "CV formats and samples",
+      "jobs": "CVs by type of job",
+      "writing": "Writing and interviews"
+    },
+    "faqText": "Still have a question? Our support team answers in Bangla and English.",
+    "faqContact": "Contact support"
   },
   "guides": {
     "updated": "Updated",
