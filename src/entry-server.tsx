@@ -34,10 +34,13 @@ export const GUIDE_DATES: Record<string, string> = Object.fromEntries(
   GUIDES.map((guide) => [`/${guide.slug}`, guide.updated])
 );
 
-/** Sample CV image shown on each guide that has one, for the image sitemap. */
-export const GUIDE_IMAGES: Record<string, string> = Object.fromEntries(
-  GUIDES.filter((guide) => guide.sample).map((guide) => [`/${guide.slug}`, GUIDE_SAMPLES[guide.sample!].src])
-);
+/** Sample CV images shown on the home page and on each guide that has one, for the image sitemap. */
+export const PAGE_IMAGES: Record<string, string[]> = {
+  "/": Object.values(GUIDE_SAMPLES).map((sample) => sample.src),
+  ...Object.fromEntries(
+    GUIDES.filter((guide) => guide.sample).map((guide) => [`/${guide.slug}`, [GUIDE_SAMPLES[guide.sample!].src]])
+  ),
+};
 
 /** Title and description of every guide in both languages, for the RSS feeds. */
 export const GUIDE_FEED = GUIDES.map((guide) => ({

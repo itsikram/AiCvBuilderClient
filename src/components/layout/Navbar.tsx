@@ -51,7 +51,7 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-40 w-full border-b border-border glass">
-      <div className="container mx-auto flex h-16 items-center justify-between gap-2 px-4">
+      <div className="container mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-4">
         <Link to={lp("/")} className="flex min-w-0 items-center gap-2" aria-label={siteName(lang)}>
           {headerFooterContent.headerLogo ? (
             <img src={headerFooterContent.headerLogo} alt={siteName(lang)} className="h-8 object-contain" width="120" height="32" />
@@ -113,8 +113,9 @@ export function Navbar() {
               </>
             ) : (
               <>
-                <Button variant="ghost" onClick={() => navigate("/login")}>{t("nav.login")}</Button>
-                <Button variant="gradient" onClick={() => navigate("/register")}>{t("nav.register")}</Button>
+                {/* Real links, so they can be opened in a new tab and crawlers can follow them */}
+                <Button variant="ghost" asChild><Link to="/login">{t("nav.login")}</Link></Button>
+                <Button asChild><Link to="/register">{t("nav.register")}</Link></Button>
               </>
             )}
           </div>
@@ -148,8 +149,8 @@ export function Navbar() {
               </>
             ) : (
               <>
-                <Button variant="gradient" onClick={() => { navigate("/register"); setOpen(false); }}>{t("nav.register")}</Button>
-                <Button variant="outline" onClick={() => { navigate("/login"); setOpen(false); }}>{t("nav.login")}</Button>
+                <Button asChild><Link to="/register" onClick={() => setOpen(false)}>{t("nav.register")}</Link></Button>
+                <Button variant="outline" asChild><Link to="/login" onClick={() => setOpen(false)}>{t("nav.login")}</Link></Button>
               </>
             )}
           </div>

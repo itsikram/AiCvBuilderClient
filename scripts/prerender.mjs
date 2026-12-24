@@ -33,7 +33,7 @@ const inlineScriptHashes = [...template.matchAll(/<script>([\s\S]*?)<\/script>/g
   ([, body]) => `'sha256-${crypto.createHash("sha256").update(body, "utf8").digest("base64")}'`
 );
 
-const { render, PRERENDER_ROUTES, GUIDE_DATES, GUIDE_IMAGES, GUIDE_FEED } = await import(pathToFileURL(ssrEntry).href);
+const { render, PRERENDER_ROUTES, GUIDE_DATES, PAGE_IMAGES, GUIDE_FEED } = await import(pathToFileURL(ssrEntry).href);
 
 const escapeAttr = (value) =>
   String(value).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -157,7 +157,7 @@ async function getJson(urlPath) {
 
 // Base path -> [react-query key, API path] pairs, matching the useQuery calls in each page
 const PAGE_DATA = {
-  "/": (lang) => [[["blogs", lang], `/blogs?language=${lang}`]],
+  "/": (lang) => [[["blogs", lang], `/blogs?language=${lang}`], [["plans"], "/payments/plans"]],
   "/pricing": () => [[["plans"], "/payments/plans"], [["products"], "/payments/products"]],
   "/templates": () => [[["templates"], "/templates"]],
   "/blog": (lang) => [[["blogs", lang], `/blogs?language=${lang}`]],
@@ -276,11 +276,11 @@ for (const route of manifest.filter((r) => !r.noIndex)) {
 
 const sitemapUrls = [];
 for (const [base, entry] of routesByBase) {
-  // The sample CV shown on a guide, so it can appear in Google Images for "CV format" searches
-  const image = GUIDE_IMAGES[base]
-    ? `
-    <image:image><image:loc>${xmlEscape(`${siteUrl}${GUIDE_IMAGES[base]}`)}</image:loc></image:image>`
-    : "";
+  // The sample CVs shown on a page, so they can appear in Google Images for "CV format" searches
+  const image = (PAGE_IMAGES[base] ?? [])
+    .map((src) => `
+    <image:image><image:loc>${xmlEscape(`${siteUrl}${src}`)}</image:loc></image:image>`)
+    .join("");
   const alternates = entry.en && entry.bn
     ? [
         // Same codes as HREFLANG in src/lib/i18nRouting.ts

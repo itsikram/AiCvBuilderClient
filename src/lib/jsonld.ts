@@ -86,6 +86,32 @@ export const websiteLd = (lang: Lang) => ({
   ...(lang === "bn" ? { description: "বাংলা ও ইংরেজিতে ফ্রি এআই সিভি বিল্ডার ও অনলাইন সিভি মেকার" } : { description: "Free AI CV builder online and CV maker for Bangladesh" }),
 });
 
+/** The home page itself, tied to the site and organisation, with its main picture for image results. */
+export const webPageLd = (input: {
+  name: string;
+  description: string;
+  path: string;
+  lang: Lang;
+  image: { src: string; width: number; height: number; caption: string };
+}) => ({
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": `${absoluteUrl(input.path)}#webpage`,
+  url: absoluteUrl(input.path),
+  name: input.name,
+  description: input.description,
+  inLanguage: input.lang === "bn" ? "bn-BD" : "en-BD",
+  isPartOf: { "@type": "WebSite", "@id": SITE_ID, name: SITE_NAME, url: SITE_URL },
+  about: { "@id": ORG_ID },
+  primaryImageOfPage: {
+    "@type": "ImageObject",
+    url: absoluteUrl(input.image.src),
+    width: input.image.width,
+    height: input.image.height,
+    caption: input.image.caption,
+  },
+});
+
 export const webApplicationLd = (lang: Lang) => ({
   "@context": "https://schema.org",
   "@type": "WebApplication",
@@ -97,6 +123,7 @@ export const webApplicationLd = (lang: Lang) => ({
       : "Free AI CV builder online, CV maker and AI ATS checker for job seekers in Bangladesh.",
   url: absoluteUrl(lang === "bn" ? "/bn" : "/"),
   image: absoluteUrl("/og-image.jpg"),
+  screenshot: absoluteUrl("/samples/experienced-cv-sample.webp"),
   featureList: FEATURES[lang],
   applicationCategory: "BusinessApplication",
   operatingSystem: "Any (web browser)",
