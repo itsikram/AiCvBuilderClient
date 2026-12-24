@@ -196,16 +196,16 @@
   "landing": {
     "seoTitle": "AI CV Builder BD – Best Free CV Maker Online in Bangladesh",
     "seoDescription": "Free AI CV builder and online CV maker for Bangladesh. Build an ATS-friendly CV in English or Bangla in minutes, check it with AI and download a free PDF.",
-    "badge": "Free AI CV builder online · Bangla + English · AI ATS checker",
+    "badge": "AI-powered · Bangla and English",
     "heroTitle": "Free AI CV Builder Online for Jobs in Bangladesh",
-    "heroSubtitle": "Build a professional, ATS-friendly CV online in minutes with AI. Bangladeshi formats with SSC/HSC and personal details, AI writing help, an AI ATS checker to score your CV, and a free PDF download.",
+    "heroSubtitle": "Create a professional, ATS-friendly CV in about 10 minutes. Answer a few simple questions, let AI improve the wording, and download your CV as a PDF.",
     "heroImageAlt": "Sample CV for a sales job in Bangladesh made with AI CV Builder BD, with career summary, work experience and an education table with CGPA",
     "heroCta": "Create my CV free",
     "heroCtaSecondary": "See CV templates",
     "heroTrust": [
       "Free plan, no time limit",
       "No app or card needed",
-      "Bangla & English"
+      "Free PDF download"
     ],
     "howTitle": "How to build your CV with AI in 3 steps",
     "steps": [
@@ -264,8 +264,6 @@
       "Passport-size photo option"
     ],
     "guidesTitle": "Free CV guides",
-    "toolsTitle": "AI tools for job seekers and employers",
-    "toolsText": "The CV builder is the start. You can also check your ATS score, write a cover letter, practise interview and viva answers, download a PDF without the watermark line, or screen applicants' CVs. Each page below explains how the tool works and what it costs.",
     "toolsPricing": "See all plans and prices",
     "faqTitle": "Frequently asked questions",
     "faqs": [
@@ -333,19 +331,19 @@
     "facts": [
       {
         "value": "৳0",
-        "label": "to build your first CV and download the PDF"
+        "label": "to create and download your first CV"
       },
       {
         "value": "40+",
-        "label": "Bangladeshi, ATS and international templates"
+        "label": "CV templates to choose from"
       },
       {
         "value": "2",
-        "label": "languages: write your CV in Bangla or English"
+        "label": "languages: Bangla and English"
       },
       {
         "value": "10 min",
-        "label": "is about all it takes on a phone or computer"
+        "label": "to finish a CV on a phone or computer"
       }
     ],
     "samplesTitle": "CV samples for jobs in Bangladesh",
@@ -384,7 +382,22 @@
       "writing": "Writing and interviews"
     },
     "faqText": "Still have a question? Our support team answers in Bangla and English.",
-    "faqContact": "Contact support"
+    "faqContact": "Contact support",
+    "stepDemo": {
+      "nameLabel": "Full name",
+      "nameValue": "Tanvir Ahmed",
+      "jobLabel": "Job title",
+      "jobValue": "Senior Sales Executive",
+      "saved": "Saved",
+      "download": "Download PDF"
+    },
+    "moreTools": {
+      "label": "More tools:",
+      "interview": "AI interview practice",
+      "watermark": "CV without watermark",
+      "writing": "CV writing service",
+      "employers": "CV screening for employers"
+    }
   },
   "guides": {
     "updated": "Updated",
