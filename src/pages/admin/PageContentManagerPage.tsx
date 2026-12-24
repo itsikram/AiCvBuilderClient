@@ -6,6 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Skeleton, SkeletonCard } from "@/components/ui/skeleton";
 import { useToast } from "@/components/ui/toast";
 import api from "@/lib/api";
+import { SUPPORT_EMAIL } from "@/lib/site";
 import { usePageContent } from "@/context/PageContentContext";
 import { Save, RefreshCw, Globe, Home, FileText, Mail, DollarSign, Plus, Edit3 } from "lucide-react";
 
@@ -131,7 +132,7 @@ const defaultPageValues = {
   },
   contact: {
     title: "Contact Us",
-    email: "support@aicvbuilderbd.online",
+    email: SUPPORT_EMAIL,
     phone: "+880 1XXX-XXXXXX",
     officeAddress: "Dhaka, Bangladesh",
     supportHours: "Sunday - Friday: 9:00 AM - 6:00 PM",

@@ -1,4 +1,5 @@
 import type { Lang } from "@/lib/i18nRouting";
+import { SUPPORT_EMAIL } from "@/lib/site";
 
 // Privacy policy, terms and refund policy. They describe what this app really does (check them
 // whenever a feature changes) and are a reasonable starting point, not legal advice: have a
@@ -25,7 +26,7 @@ export type LegalSlug = "privacy" | "terms" | "refund-policy";
 
 export const LEGAL_SLUGS: LegalSlug[] = ["privacy", "terms", "refund-policy"];
 
-const CONTACT = "support@aicvbuilderbd.online";
+const CONTACT = SUPPORT_EMAIL;
 
 export const LEGAL: Record<LegalSlug, Record<Lang, LegalDoc>> = {
   privacy: {

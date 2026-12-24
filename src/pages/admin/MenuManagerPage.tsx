@@ -6,6 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useToast } from "@/components/ui/toast";
 import api from "@/lib/api";
+import { SUPPORT_EMAIL } from "@/lib/site";
 import { usePageContent } from "@/context/PageContentContext";
 import {
   Save,
@@ -665,7 +666,7 @@ export default function MenuManagerPage() {
                   type="email"
                   value={contactEmail}
                   onChange={(e) => setContactEmail(e.target.value)}
-                  placeholder="support@aicvbuilderbd.online"
+                  placeholder={SUPPORT_EMAIL}
                 />
               </div>
               <div className="space-y-2">
