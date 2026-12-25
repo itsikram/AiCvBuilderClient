@@ -5,7 +5,7 @@ import { SUPPORT_EMAIL } from "@/lib/site";
 // whenever a feature changes) and are a reasonable starting point, not legal advice: have a
 // lawyer in Bangladesh review them, and update LEGAL_UPDATED when you change the text.
 
-export const LEGAL_UPDATED = "2026-11-08";
+export const LEGAL_UPDATED = "2026-12-25";
 
 export interface LegalSection {
   heading: string;
@@ -44,6 +44,7 @@ export const LEGAL: Record<LegalSlug, Record<Lang, LegalDoc>> = {
             "Payments: the plan or product, amount, payment method and transaction ID. Card and mobile banking payments are handled by SSLCommerz; we never receive your card number. For manual bKash payments we keep the bKash number you send from.",
             "Activity: actions such as signing in, creating or downloading a CV and using AI tools, with the IP address and browser used. We use this for security, support and improving the service.",
             "Cookies and browser storage: a cookie that keeps you signed in, and local storage for your settings and drafts. Google Analytics loads only if you accept analytics cookies. The Google tag measures visits and sign-ups or purchases that come from our Google Ads; it uses cookies only if you accept them (in the EU, UK and Switzerland) or don't decline them (elsewhere).",
+            "Meta Pixel, for our Facebook and Instagram ads: it loads only if you accept cookies. It tells Meta which pages you visit and when you create an account, with your IP address, browser details and a cookie ID, so we can measure our ads and show them to people likely to sign up. We never send Meta your name, email, phone number or CV.",
           ],
         },
         {
@@ -58,7 +59,7 @@ export const LEGAL: Record<LegalSlug, Record<Lang, LegalDoc>> = {
         {
           heading: "Who else processes your data",
           paragraphs: [
-            "We don't sell your personal information. We share it only with services that help us run the site, for the purposes above: Google (Gemini AI, Sign-In, Ads conversion measurement and, with your consent, Analytics), Cloudinary (photos and uploaded files), SSLCommerz, bKash and Nagad (payments), our email provider and our hosting providers.",
+            "We don't sell your personal information. We share it only with services that help us run the site, for the purposes above: Google (Gemini AI, Sign-In, Ads conversion measurement and, with your consent, Analytics), Meta (only with your consent, to measure and target our ads), Cloudinary (photos and uploaded files), SSLCommerz, bKash and Nagad (payments), our email provider and our hosting providers.",
             "Your CV is public only if you create a share link. Anyone with that link can see it until you turn sharing off.",
           ],
         },
@@ -106,6 +107,7 @@ export const LEGAL: Record<LegalSlug, Record<Lang, LegalDoc>> = {
             "পেমেন্ট: প্ল্যান বা পণ্য, পরিমাণ, পেমেন্টের মাধ্যম ও ট্রানজেকশন আইডি। কার্ড ও মোবাইল ব্যাংকিং পেমেন্ট SSLCommerz সামলায়; আপনার কার্ড নম্বর আমরা কখনো পাই না। বিকাশে নিজে পাঠানো পেমেন্টের ক্ষেত্রে আপনি যে নম্বর থেকে পাঠান সেটি রাখি।",
             "কার্যকলাপ: সাইন ইন, সিভি তৈরি বা ডাউনলোড, এআই টুল ব্যবহারের মতো কাজ, ব্যবহৃত আইপি ঠিকানা ও ব্রাউজারসহ। নিরাপত্তা, সহায়তা ও সেবা উন্নত করতে এগুলো ব্যবহার করি।",
             "কুকি ও ব্রাউজার স্টোরেজ: সাইন ইন রাখতে একটি কুকি, আর আপনার সেটিংস ও খসড়ার জন্য লোকাল স্টোরেজ। অ্যানালিটিক্স কুকি মেনে নিলে তবেই গুগল অ্যানালিটিক্স চালু হয়। গুগল ট্যাগ আমাদের গুগল বিজ্ঞাপন থেকে আসা ভিজিট, সাইন-আপ ও কেনাকাটা মাপে; কুকি ব্যবহার করে শুধু আপনি মেনে নিলে (ইইউ, যুক্তরাজ্য ও সুইজারল্যান্ডে) বা বাতিল না করলে (অন্য সব জায়গায়)।",
+            "মেটা পিক্সেল, আমাদের ফেসবুক ও ইনস্টাগ্রাম বিজ্ঞাপনের জন্য: শুধু আপনি কুকি মেনে নিলে চালু হয়। আপনি কোন কোন পেজ দেখেন ও কখন অ্যাকাউন্ট খোলেন তা এটি মেটাকে জানায়, সাথে আপনার আইপি ঠিকানা, ব্রাউজারের তথ্য ও একটি কুকি আইডি, যাতে আমরা বিজ্ঞাপনের ফল মাপতে পারি এবং যাদের সাইন আপ করার সম্ভাবনা বেশি তাদের বিজ্ঞাপন দেখাতে পারি। আপনার নাম, ইমেইল, ফোন নম্বর বা সিভি আমরা কখনো মেটাকে পাঠাই না।",
           ],
         },
         {
@@ -120,7 +122,7 @@ export const LEGAL: Record<LegalSlug, Record<Lang, LegalDoc>> = {
         {
           heading: "আর কারা আপনার তথ্য প্রক্রিয়া করে",
           paragraphs: [
-            "আমরা আপনার ব্যক্তিগত তথ্য বিক্রি করি না। শুধু উপরের কাজগুলোর জন্য সাইট চালাতে সাহায্যকারী সেবাগুলোর সাথে শেয়ার করি: গুগল (Gemini এআই, সাইন-ইন, বিজ্ঞাপনের কনভার্সন পরিমাপ এবং আপনার সম্মতিতে অ্যানালিটিক্স), Cloudinary (ছবি ও আপলোড করা ফাইল), SSLCommerz, বিকাশ ও নগদ (পেমেন্ট), আমাদের ইমেইল ও হোস্টিং সেবাদাতা।",
+            "আমরা আপনার ব্যক্তিগত তথ্য বিক্রি করি না। শুধু উপরের কাজগুলোর জন্য সাইট চালাতে সাহায্যকারী সেবাগুলোর সাথে শেয়ার করি: গুগল (Gemini এআই, সাইন-ইন, বিজ্ঞাপনের কনভার্সন পরিমাপ এবং আপনার সম্মতিতে অ্যানালিটিক্স), মেটা (শুধু আপনার সম্মতিতে, আমাদের বিজ্ঞাপন মাপতে ও উপযুক্ত মানুষকে দেখাতে), Cloudinary (ছবি ও আপলোড করা ফাইল), SSLCommerz, বিকাশ ও নগদ (পেমেন্ট), আমাদের ইমেইল ও হোস্টিং সেবাদাতা।",
             "শেয়ার লিংক তৈরি করলে তবেই আপনার সিভি পাবলিক হয়। শেয়ারিং বন্ধ না করা পর্যন্ত লিংকটি যার কাছে আছে সে সিভি দেখতে পারবে।",
           ],
         },

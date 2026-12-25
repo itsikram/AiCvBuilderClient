@@ -498,12 +498,14 @@ function htaccess() {
   // Google Ads conversion tracking (the Google tag in index.html, src/lib/analytics.ts)
   const googleAds =
     "https://www.googleadservices.com https://googleads.g.doubleclick.net https://www.google.com https://google.com https://www.google.com.bd";
+  // Meta Pixel, only when VITE_META_PIXEL_ID is set (see src/lib/metaPixel.ts); img-src allows any https host
+  const metaPixel = Boolean((env.VITE_META_PIXEL_ID || "").trim());
   const csp = [
     "default-src 'self'",
-    ["script-src 'self'", ...inlineScriptHashes, "https://www.googletagmanager.com https://accounts.google.com/gsi/client", googleAds, ads].filter(Boolean).join(" "),
+    ["script-src 'self'", ...inlineScriptHashes, "https://www.googletagmanager.com https://accounts.google.com/gsi/client", googleAds, ads, metaPixel && "https://connect.facebook.net"].filter(Boolean).join(" "),
     // ad.doubleclick.net: the Google tag reports there with fetch(); blocked, it logged a console
     // error on every page and fell back to an image request
-    ["connect-src 'self'", apiOrigin, "https://accounts.google.com https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com", googleAds, "https://ad.doubleclick.net https://pagead2.googlesyndication.com", ads]
+    ["connect-src 'self'", apiOrigin, "https://accounts.google.com https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com", googleAds, "https://ad.doubleclick.net https://pagead2.googlesyndication.com", ads, metaPixel && "https://www.facebook.com"]
       .filter(Boolean)
       .join(" "),
     "img-src 'self' data: blob: https:",

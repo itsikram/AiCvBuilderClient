@@ -13,6 +13,7 @@ import { useAuthStore } from "@/store/authStore";
 import { useToast } from "@/components/ui/toast";
 import { localNumber, useStartTrial } from "@/lib/trial";
 import { trackEvent, trackLead } from "@/lib/analytics";
+import { completeRegistration } from "@/lib/metaPixel";
 import { GoogleSignIn, type GoogleSignInResult } from "@/components/auth/GoogleSignIn";
 import type { SubscriptionPlan } from "@/types";
 
@@ -42,6 +43,7 @@ export default function RegisterPage() {
   const welcomeNewUser = async (method: "email" | "google", createdMessage: string) => {
     trackEvent("sign_up", { method, referred: Boolean(form.referralCode), trial: trialDays > 0 });
     trackLead();
+    completeRegistration();
     if (trialDays > 0) {
       // The account exists either way; a refused trial (e.g. email not verified yet) is only a notice
       try {
