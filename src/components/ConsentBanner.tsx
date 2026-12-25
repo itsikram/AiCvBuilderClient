@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
+import { loadMetaPixel, pageview } from "@/lib/metaPixel";
 import { useHydrated } from "@/lib/useHydrated";
 
 const GA_ID = import.meta.env.VITE_GA_MEASUREMENT_ID || "";
@@ -43,6 +44,7 @@ const consentState = (value: Exclude<Consent, null>) => ({
 /**
  * Cookie choice for the Google tag (index.html sets the consent-mode defaults from it before
  * anything loads). GA4 is added only after the visitor accepts, and only with VITE_GA_MEASUREMENT_ID.
+ * The Meta Pixel has no such defaults, so like GA4 it loads only after the visitor accepts.
  */
 export function ConsentBanner() {
   const { t } = useTranslation();
@@ -58,6 +60,13 @@ export function ConsentBanner() {
   useEffect(() => {
     window.gtag?.("event", "page_view", { page_path: pathname, page_location: window.location.href, page_title: document.title });
   }, [pathname]);
+
+  // Meta Pixel: one PageView for the page where consent is (or was already) given, then one per route change
+  useEffect(() => {
+    if (consent !== "granted") return;
+    loadMetaPixel();
+    pageview();
+  }, [consent, pathname]);
 
   if (!hydrated || consent !== null) return null;
 

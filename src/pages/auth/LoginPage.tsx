@@ -9,6 +9,7 @@ import api, { getErrorMessage } from "@/lib/api";
 import { useAuthStore } from "@/store/authStore";
 import { useToast } from "@/components/ui/toast";
 import { trackEvent, trackLead } from "@/lib/analytics";
+import { completeRegistration } from "@/lib/metaPixel";
 import { GoogleSignIn, type GoogleSignInResult } from "@/components/auth/GoogleSignIn";
 
 export default function LoginPage() {
@@ -44,6 +45,7 @@ export default function LoginPage() {
     if (isNewUser) {
       trackEvent("sign_up", { method: "google" });
       trackLead();
+      completeRegistration();
     }
     toast.add(isNewUser ? t("auth.googleCreated") : t("auth.welcome"), "success");
     navigate(from);
