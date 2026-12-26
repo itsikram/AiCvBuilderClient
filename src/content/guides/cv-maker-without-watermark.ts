@@ -30,7 +30,7 @@ const body: GuideBody = {
         steps: [
           { name: "Finish your CV first", text: "Fill in every section, choose your template and check the live preview. A ৳39 credit covers one download, so download when the CV is final." },
           { name: "Open the download dialog", text: "Click Download in the CV editor. The dialog shows whether your PDF will carry the watermark line." },
-          { name: "Choose how to remove it", text: "Start the free Premium trial, buy a Premium pass, or buy one watermark-free PDF from Extras. Pay with bKash, Nagad or a card." },
+          { name: "Choose how to remove it", text: "Start the free Premium trial, buy a Premium pass, or buy one watermark-free PDF from Extras. Pay with bKash, Nagad or Rocket." },
           { name: "Download the clean PDF", text: "Choose \"Download without watermark\". The file looks exactly like the preview, with no footer line." },
         ],
       },
@@ -77,7 +77,7 @@ const body: GuideBody = {
       },
       {
         q: "Can I pay with bKash?",
-        a: "Yes. You can pay with bKash, Nagad or any Bangladeshi debit or credit card through SSLCommerz.",
+        a: "Yes. You can pay with bKash, Nagad or Rocket.",
       },
       {
         q: "Does the ৳39 credit expire?",
@@ -101,7 +101,7 @@ const body: GuideBody = {
         "Premium passes for 7 days, 30 days or 1 year",
         "Free Premium trial with no payment details",
         "PDF that matches the live preview, with correct Bangla text",
-        "Pay with bKash, Nagad or card",
+        "Pay with bKash, Nagad or Rocket",
       ],
       offers: [
         { name: "1 watermark-free PDF", price: 39 },
@@ -138,7 +138,7 @@ const body: GuideBody = {
         steps: [
           { name: "আগে সিভি শেষ করুন", text: "সব অংশ পূরণ করুন, টেমপ্লেট বেছে নিন এবং লাইভ প্রিভিউ মিলিয়ে দেখুন। ৩৯ টাকার একটি ক্রেডিটে একটি ডাউনলোড হয়, তাই সিভি চূড়ান্ত হলে তবেই ডাউনলোড করুন।" },
           { name: "ডাউনলোড ডায়ালগ খুলুন", text: "সিভি এডিটরে ডাউনলোড বাটনে ক্লিক করুন। পিডিএফে ওয়াটারমার্ক লাইন থাকবে কি না তা ডায়ালগেই দেখা যায়।" },
-          { name: "সরানোর উপায় বেছে নিন", text: "প্রিমিয়ামের ফ্রি ট্রায়াল শুরু করুন, প্রিমিয়াম পাস কিনুন, অথবা \"এক্সট্রা\" থেকে একটি ওয়াটারমার্ক ছাড়া পিডিএফ কিনুন। বিকাশ, নগদ বা কার্ডে পেমেন্ট করুন।" },
+          { name: "সরানোর উপায় বেছে নিন", text: "প্রিমিয়ামের ফ্রি ট্রায়াল শুরু করুন, প্রিমিয়াম পাস কিনুন, অথবা \"এক্সট্রা\" থেকে একটি ওয়াটারমার্ক ছাড়া পিডিএফ কিনুন। বিকাশ, নগদ বা রকেটে পেমেন্ট করুন।" },
           { name: "পরিষ্কার পিডিএফ ডাউনলোড করুন", text: "\"ওয়াটারমার্ক ছাড়া ডাউনলোড\" বেছে নিন। ফাইল হুবহু প্রিভিউয়ের মতো হবে, ফুটার লাইন ছাড়া।" },
         ],
       },
@@ -185,7 +185,7 @@ const body: GuideBody = {
       },
       {
         q: "বিকাশে পেমেন্ট করা যাবে?",
-        a: "হ্যাঁ। বিকাশ, নগদ বা SSLCommerz-এর মাধ্যমে যেকোনো বাংলাদেশি ডেবিট বা ক্রেডিট কার্ডে পেমেন্ট করতে পারবেন।",
+        a: "হ্যাঁ। বিকাশ, নগদ বা রকেটে পেমেন্ট করতে পারবেন।",
       },
       {
         q: "৩৯ টাকার ক্রেডিটের কি মেয়াদ আছে?",
@@ -209,7 +209,7 @@ const body: GuideBody = {
         "৭ দিন, ৩০ দিন বা ১ বছরের প্রিমিয়াম পাস",
         "পেমেন্টের তথ্য ছাড়াই প্রিমিয়ামের ফ্রি ট্রায়াল",
         "লাইভ প্রিভিউয়ের মতো পিডিএফ, নির্ভুল বাংলা লেখাসহ",
-        "বিকাশ, নগদ বা কার্ডে পেমেন্ট",
+        "বিকাশ, নগদ বা রকেটে পেমেন্ট",
       ],
       offers: [
         { name: "১টি ওয়াটারমার্ক ছাড়া পিডিএফ", price: 39 },

@@ -51,6 +51,9 @@ export const daysLeft = (endsAt?: string) =>
 /** A number in the UI language's digits (Bangla text reads ৭, not 7). */
 export const localNumber = (value: number, lang: string) => value.toLocaleString(lang === "bn" ? "bn-BD" : "en");
 
+/** The signed-in user's own record, kept fresh by useRefreshUser */
+export const ME_KEY = ["me"] as const;
+
 /**
  * Refreshes the stored user's plan and account flags from the server. The browser keeps the user
  * from sign-in, so without this a trial that ended or a payment an admin approved would only
@@ -60,7 +63,7 @@ export const useRefreshUser = () => {
   const authed = useAuthStore((state) => state.isAuthenticated);
   const setUser = useAuthStore((state) => state.setUser);
   const { data } = useQuery({
-    queryKey: ["me"],
+    queryKey: ME_KEY,
     queryFn: async () => (await api.get("/auth/me")).data.data as User,
     enabled: authed,
     staleTime: 5 * 60_000,

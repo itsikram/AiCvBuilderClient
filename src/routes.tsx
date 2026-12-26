@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useRef, type ReactNode } from "react";
-import { Outlet, Route, Routes, useLocation } from "react-router-dom";
+import { Navigate, Outlet, Route, Routes, useLocation } from "react-router-dom";
 import { MainLayout } from "@/components/layout/MainLayout";
 import { ProtectedRoute, PublicRoute } from "@/components/auth/ProtectedRoute";
 import { AuthProvider } from "@/components/auth/AuthProvider";
@@ -82,7 +82,7 @@ const SeoPage = lazy(() => import("@/pages/admin/SeoPage"));
 const PlansPage = lazy(() => import("@/pages/admin/PlansPage"));
 const PageContentManagerPage = lazy(() => import("@/pages/admin/PageContentManagerPage"));
 const MenuManagerPage = lazy(() => import("@/pages/admin/MenuManagerPage"));
-const BkashPaymentsPage = lazy(() => import("@/pages/admin/BkashPaymentsPage"));
+const AdminPaymentsPage = lazy(() => import("@/pages/admin/PaymentsPage"));
 const AdminSettingsPage = lazy(() => import("@/pages/admin/SettingsPage"));
 const AdminTemplatesPage = lazy(() => import("@/pages/admin/TemplatesPage"));
 const AdminBlogPage = lazy(() => import("@/pages/admin/AdminDashboardPage"));
@@ -202,7 +202,9 @@ export function AppRoutes() {
           <Route path="products" element={page(<AdminProductsPage />)} />
           <Route path="access-codes" element={page(<AdminAccessCodesPage />)} />
           <Route path="jobs" element={page(<AdminJobCircularsPage />)} />
-          <Route path="bkash-payments" element={page(<BkashPaymentsPage />)} />
+          <Route path="payments" element={page(<AdminPaymentsPage />)} />
+          {/* Linked from notification emails sent before the page covered every method */}
+          <Route path="bkash-payments" element={<Navigate to="/admin/payments" replace />} />
           <Route path="plans" element={page(<PlansPage />)} />
           <Route path="content-manager" element={page(<PageContentManagerPage />)} />
           <Route path="menu-manager" element={page(<MenuManagerPage />)} />

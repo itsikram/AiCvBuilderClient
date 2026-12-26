@@ -142,7 +142,7 @@ const defaultPageValues = {
     title: "Simple, Transparent Pricing",
     subtitle: "Choose the plan that works best for you. All plans include access to our AI-powered resume builder.",
     badge: "Flexible pricing for every stage",
-    footer: "Pay with bKash, Nagad, SSLCommerz, or any Bangladeshi card",
+    footer: "Pay with bKash, Nagad or Rocket",
   },
 };
 

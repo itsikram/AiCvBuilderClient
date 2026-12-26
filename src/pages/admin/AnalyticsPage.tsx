@@ -4,6 +4,7 @@ import { Download, Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import api, { getErrorMessage } from "@/lib/api";
+import { PROVIDER_NAMES, type PaymentProvider } from "@/lib/payments";
 import { cn } from "@/lib/utils";
 import {
   BarList,
@@ -66,7 +67,6 @@ interface Insights {
   planMix: Counted[];
 }
 
-const METHOD_NAMES: Record<string, string> = { bkash: "bKash", sslcommerz: "Card / SSLCommerz", nagad: "Nagad" };
 const SLOTS = ["var(--chart-1)", "var(--chart-2)", "var(--chart-3)"];
 
 export default function AnalyticsPage() {
@@ -264,7 +264,7 @@ export default function AnalyticsPage() {
             table={
               <table className="w-full text-sm">
                 <tbody className="tabular-nums">
-                  {[...(data?.revenueByItem ?? []), ...(data?.revenueByMethod ?? []).map((m) => ({ ...m, label: METHOD_NAMES[m.label] ?? m.label }))].map((row, i) => (
+                  {[...(data?.revenueByItem ?? []), ...(data?.revenueByMethod ?? []).map((m) => ({ ...m, label: PROVIDER_NAMES[m.label as PaymentProvider] ?? m.label }))].map((row, i) => (
                     <tr key={`${row.label}-${i}`} className="border-t border-border">
                       <td className="py-1.5 pr-3">{row.label}</td>
                       <td className="py-1.5 text-right">{fmtInt(row.count)} orders</td>
@@ -284,7 +284,7 @@ export default function AnalyticsPage() {
               <SegmentedBar
                 label="Revenue by payment method"
                 format={fmtTaka}
-                parts={(data?.revenueByMethod ?? []).slice(0, 3).map((m, i) => ({ id: m.label, label: METHOD_NAMES[m.label] ?? m.label, value: m.revenue, color: SLOTS[i] }))}
+                parts={(data?.revenueByMethod ?? []).slice(0, 3).map((m, i) => ({ id: m.label, label: PROVIDER_NAMES[m.label as PaymentProvider] ?? m.label, value: m.revenue, color: SLOTS[i] }))}
               />
             </div>
           </ChartCard>

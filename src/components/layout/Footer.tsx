@@ -32,7 +32,7 @@ export function Footer() {
   const siteDescription = headerFooterContent.footerDescription || t("footer.description");
   const contactEmail = headerFooterContent.contactEmail || SUPPORT_EMAIL;
   const copyrightText = headerFooterContent.copyrightText || t("footer.copyright", { year: new Date().getFullYear(), name: siteName(lang) });
-  const paymentMethods = headerFooterContent.paymentMethods || "bKash, Nagad, SSLCommerz";
+  const paymentMethods = headerFooterContent.paymentMethods || "bKash, Nagad, Rocket";
 
   const companyLinks = (headerFooterContent.footerLinks || [
     { label: t("nav.about"), href: "/about" },

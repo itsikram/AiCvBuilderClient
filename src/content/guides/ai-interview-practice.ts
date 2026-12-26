@@ -68,7 +68,7 @@ const body: GuideBody = {
         heading: "Price: free to try, a pack for serious practice",
         paragraphs: [
           "The interview coach works on every plan. Each set of questions and each piece of feedback uses one AI request, and the Free plan includes a small number of AI requests each month, enough to try it before an interview.",
-          "For a full week of practice before a viva or final interview, the Viva & interview practice pack adds 50 AI requests for 30 days for ৳149 (price as of December 2026, paid once by bKash, Nagad or card). Premium includes a larger monthly AI allowance together with the ATS checker and cover letters.",
+          "For a full week of practice before a viva or final interview, the Viva & interview practice pack adds 50 AI requests for 30 days for ৳149 (price as of December 2026, paid once by bKash, Nagad or Rocket). Premium includes a larger monthly AI allowance together with the ATS checker and cover letters.",
         ],
       },
     ],
@@ -182,7 +182,7 @@ const body: GuideBody = {
         heading: "মূল্য: ফ্রিতে চেষ্টা করুন, বেশি প্র্যাকটিসের জন্য প্যাক",
         paragraphs: [
           "ইন্টারভিউ কোচ সব প্ল্যানেই কাজ করে। প্রতিটি প্রশ্নের সেট ও প্রতিটি মূল্যায়নে একটি করে এআই রিকোয়েস্ট লাগে, আর ফ্রি প্ল্যানে প্রতি মাসে অল্প কিছু এআই রিকোয়েস্ট থাকে, যা ইন্টারভিউয়ের আগে চেষ্টা করে দেখার জন্য যথেষ্ট।",
-          "ভাইভা বা চূড়ান্ত ইন্টারভিউয়ের আগে পুরো এক সপ্তাহ প্র্যাকটিসের জন্য \"ভাইভা ও ইন্টারভিউ প্র্যাকটিস প্যাক\" ১৪৯ টাকায় ৩০ দিনের জন্য ৫০টি এআই রিকোয়েস্ট যোগ করে (ডিসেম্বর ২০২৬-এর মূল্য, বিকাশ, নগদ বা কার্ডে একবারই পেমেন্ট)। প্রিমিয়ামে মাসে আরও বেশি এআই রিকোয়েস্ট, সাথে ATS চেকার ও কভার লেটার থাকে।",
+          "ভাইভা বা চূড়ান্ত ইন্টারভিউয়ের আগে পুরো এক সপ্তাহ প্র্যাকটিসের জন্য \"ভাইভা ও ইন্টারভিউ প্র্যাকটিস প্যাক\" ১৪৯ টাকায় ৩০ দিনের জন্য ৫০টি এআই রিকোয়েস্ট যোগ করে (ডিসেম্বর ২০২৬-এর মূল্য, বিকাশ, নগদ বা রকেটে একবারই পেমেন্ট)। প্রিমিয়ামে মাসে আরও বেশি এআই রিকোয়েস্ট, সাথে ATS চেকার ও কভার লেটার থাকে।",
         ],
       },
     ],
