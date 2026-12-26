@@ -191,8 +191,14 @@ export default function PageContentManagerPage() {
       }
       setEditingContent(flatContent);
     }
-    setIsEditing(false);
   }
+
+  // The list's Edit buttons open the form at once; the page and language buttons show what is saved
+  const openContent = (page: typeof selectedPage, language: typeof selectedLanguage, edit = false) => {
+    setSelectedPage(page);
+    setSelectedLanguage(language);
+    setIsEditing(edit);
+  };
 
   const saveMutation = useMutation({
     mutationFn: async (payload: { pageId: string; language: string; content: Record<string, unknown> }) => {
@@ -261,7 +267,7 @@ export default function PageContentManagerPage() {
               <Button
                 key={page}
                 variant={isActive ? "gradient" : "outline"}
-                onClick={() => setSelectedPage(page)}
+                onClick={() => openContent(page, selectedLanguage)}
                 className="gap-2"
               >
                 <Icon className="h-4 w-4" />
@@ -273,7 +279,7 @@ export default function PageContentManagerPage() {
         <div className="flex gap-2 ml-auto">
           <Button
             variant={selectedLanguage === "en" ? "default" : "outline"}
-            onClick={() => setSelectedLanguage("en")}
+            onClick={() => openContent(selectedPage, "en")}
             className="gap-2"
           >
             <Globe className="h-4 w-4" />
@@ -281,7 +287,7 @@ export default function PageContentManagerPage() {
           </Button>
           <Button
             variant={selectedLanguage === "bn" ? "default" : "outline"}
-            onClick={() => setSelectedLanguage("bn")}
+            onClick={() => openContent(selectedPage, "bn")}
             className="gap-2"
           >
             <Globe className="h-4 w-4" />
@@ -444,9 +450,8 @@ export default function PageContentManagerPage() {
                           size="sm"
                           variant="outline"
                           onClick={() => {
-                            setSelectedPage(content.pageId);
-                            setSelectedLanguage(content.language);
-                            setIsEditing(true);
+                            openContent(content.pageId, content.language, true);
+                            window.scrollTo({ top: 0, behavior: "smooth" });
                           }}
                         >
                           Edit

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Check, ChevronDown, Search, X } from "lucide-react";
+import { Check, Search, X } from "lucide-react";
 import { PaymentMethodSettings } from "@/components/admin/PaymentMethodSettings";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -12,7 +12,7 @@ import { Input } from "@/components/ui/input";
 import { SkeletonTable } from "@/components/ui/skeleton";
 import { useToast } from "@/components/ui/toast";
 import api, { getErrorMessage } from "@/lib/api";
-import { PAYMENT_METHODS_KEY, PROVIDER_NAMES, WALLETS, type MethodSettings, type PaymentProvider, type PaymentStatus } from "@/lib/payments";
+import { PROVIDER_NAMES, WALLETS, type PaymentProvider, type PaymentStatus } from "@/lib/payments";
 import { cn, formatCurrency } from "@/lib/utils";
 
 type View = "review" | "completed" | "failed" | "unfinished" | "all";
@@ -84,7 +84,6 @@ export default function AdminPaymentsPage() {
   const [searchDraft, setSearchDraft] = useState("");
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(1);
-  const [showSettings, setShowSettings] = useState<boolean | null>(null);
   const [reviewing, setReviewing] = useState<{ payment: AdminPayment; approve: boolean } | null>(null);
   const [note, setNote] = useState("");
 
@@ -97,13 +96,6 @@ export default function AdminPaymentsPage() {
     placeholderData: keepPreviousData,
     refetchInterval: 60_000,
   });
-  const methods = useQuery({
-    queryKey: PAYMENT_METHODS_KEY,
-    queryFn: async () => (await api.get("/admin/payment-methods")).data.data as MethodSettings[],
-  });
-  const activeMethods = methods.data?.filter((method) => method.enabled) ?? [];
-  // Open by itself until there is a number to pay to
-  const settingsOpen = showSettings ?? (methods.isSuccess && !activeMethods.length);
 
   const review = useMutation({
     mutationFn: async ({ payment, approve }: { payment: AdminPayment; approve: boolean }) =>
@@ -132,22 +124,12 @@ export default function AdminPaymentsPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div>
-          <h1 className="text-2xl font-bold">Payments</h1>
-          <p className="text-muted">Every customer's bKash, Nagad and Rocket payments. Check each one in your wallet app, then approve it.</p>
-        </div>
-        <Button variant="outline" onClick={() => setShowSettings(!settingsOpen)} aria-expanded={settingsOpen} aria-controls="payment-numbers">
-          Payment numbers
-          <ChevronDown className={cn("h-4 w-4 transition-transform", settingsOpen && "rotate-180")} aria-hidden />
-        </Button>
+      <div>
+        <h1 className="text-2xl font-bold">Payments</h1>
+        <p className="text-muted">Every customer's bKash, Nagad and Rocket payments. Check each one in your wallet app, then approve it.</p>
       </div>
 
-      {settingsOpen && methods.data && (
-        <div id="payment-numbers">
-          <PaymentMethodSettings methods={methods.data} />
-        </div>
-      )}
+      <PaymentMethodSettings />
 
       <Card>
         <CardContent className="grid gap-5 pt-6 sm:grid-cols-[auto_1fr] sm:gap-10">
