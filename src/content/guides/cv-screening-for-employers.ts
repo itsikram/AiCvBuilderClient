@@ -22,7 +22,7 @@ const body: GuideBody = {
         heading: "How to screen CVs with AI",
         steps: [
           { name: "Create a free account", text: "Sign up with your email or Google account. No Premium plan is needed for CV screening." },
-          { name: "Buy a screening pack", text: "Open Extras in your dashboard and choose 25 or 100 CVs. Pay with bKash, Nagad or a card. Each CV you score uses one credit." },
+          { name: "Buy a screening pack", text: "Open Extras in your dashboard and choose 25 or 100 CVs. Pay with bKash, Nagad or Rocket. Each CV you score uses one credit." },
           { name: "Start a screening", text: "Enter the job title and paste the full job description or circular, including the required education, experience and skills." },
           { name: "Upload the CVs", text: "Select the PDF or Word files you received by email, from your job post or from a recruitment agency. You can pick several at once." },
           { name: "Shortlist and read", text: "Open the ranked list, read the summary and gaps for the top candidates, then read their full CVs before you call anyone." },
@@ -38,7 +38,7 @@ const body: GuideBody = {
           "100 CVs: ৳1,499, about ৳15 per CV.",
           "Credits never expire, so unused ones stay for your next vacancy.",
           "If a file can't be read, for example a scanned photo of a CV, the credit is given back automatically.",
-          "Pay with bKash, Nagad or any Bangladeshi debit or credit card through SSLCommerz.",
+          "Pay with bKash, Nagad or Rocket.",
         ],
       },
       {
@@ -94,7 +94,7 @@ const body: GuideBody = {
       },
       {
         q: "How much does CV screening cost in Bangladesh?",
-        a: "As of December 2026, a pack of 25 CVs costs ৳499 and a pack of 100 CVs costs ৳1,499 in AI CV Builder BD. It is a one-time payment by bKash, Nagad or card, with no monthly fee, and credits never expire.",
+        a: "As of December 2026, a pack of 25 CVs costs ৳499 and a pack of 100 CVs costs ৳1,499 in AI CV Builder BD. It is a one-time payment by bKash, Nagad or Rocket, with no monthly fee, and credits never expire.",
       },
       {
         q: "Which file types can I upload?",
@@ -131,7 +131,7 @@ const body: GuideBody = {
         "Bulk upload of PDF and Word CVs",
         "Instructed to ignore name, gender, age and religion",
         "CV files not stored; screenings deleted after 30 days",
-        "One-time packs paid by bKash, Nagad or card",
+        "One-time packs paid by bKash, Nagad or Rocket",
       ],
       offers: [
         { name: "CV screening: 25 CVs", price: 499 },
@@ -158,7 +158,7 @@ const body: GuideBody = {
         heading: "এআই দিয়ে কীভাবে সিভি বাছাই করবেন",
         steps: [
           { name: "ফ্রি অ্যাকাউন্ট খুলুন", text: "ইমেইল বা গুগল অ্যাকাউন্ট দিয়ে সাইন আপ করুন। সিভি স্ক্রিনিংয়ের জন্য প্রিমিয়াম প্ল্যান লাগে না।" },
-          { name: "স্ক্রিনিং প্যাক কিনুন", text: "ড্যাশবোর্ডের \"এক্সট্রা\" থেকে ২৫ বা ১০০টি সিভির প্যাক বেছে নিন। বিকাশ, নগদ বা কার্ডে পেমেন্ট করুন। প্রতিটি সিভি স্কোর করতে একটি ক্রেডিট লাগে।" },
+          { name: "স্ক্রিনিং প্যাক কিনুন", text: "ড্যাশবোর্ডের \"এক্সট্রা\" থেকে ২৫ বা ১০০টি সিভির প্যাক বেছে নিন। বিকাশ, নগদ বা রকেটে পেমেন্ট করুন। প্রতিটি সিভি স্কোর করতে একটি ক্রেডিট লাগে।" },
           { name: "স্ক্রিনিং শুরু করুন", text: "পদের নাম লিখুন এবং শিক্ষাগত যোগ্যতা, অভিজ্ঞতা ও দক্ষতাসহ পুরো চাকরির বিবরণ বা বিজ্ঞপ্তি পেস্ট করুন।" },
           { name: "সিভি আপলোড করুন", text: "ইমেইলে, চাকরির পোস্টে বা রিক্রুটমেন্ট এজেন্সির কাছ থেকে পাওয়া পিডিএফ বা Word ফাইলগুলো বেছে নিন। একসাথে কয়েকটি বেছে নেওয়া যায়।" },
           { name: "শর্টলিস্ট করে পড়ুন", text: "র‍্যাঙ্ক করা তালিকা খুলুন, ওপরের দিকের প্রার্থীদের সারাংশ ও ঘাটতি দেখুন, তারপর কাউকে ডাকার আগে তাঁদের পুরো সিভি পড়ুন।" },
@@ -174,7 +174,7 @@ const body: GuideBody = {
           "১০০টি সিভি: ১,৪৯৯ টাকা, প্রতি সিভি প্রায় ১৫ টাকা।",
           "ক্রেডিটের মেয়াদ শেষ হয় না, তাই অব্যবহৃত ক্রেডিট পরের নিয়োগে কাজে লাগবে।",
           "কোনো ফাইল পড়া না গেলে, যেমন সিভির স্ক্যান করা ছবি, ক্রেডিট নিজে থেকেই ফেরত আসে।",
-          "বিকাশ, নগদ বা SSLCommerz-এর মাধ্যমে যেকোনো বাংলাদেশি ডেবিট বা ক্রেডিট কার্ডে পেমেন্ট করা যায়।",
+          "বিকাশ, নগদ বা রকেটে পেমেন্ট করা যায়।",
         ],
       },
       {
@@ -230,7 +230,7 @@ const body: GuideBody = {
       },
       {
         q: "বাংলাদেশে সিভি স্ক্রিনিংয়ের খরচ কত?",
-        a: "ডিসেম্বর ২০২৬ অনুযায়ী এআই সিভি বিল্ডার বিডিতে ২৫টি সিভির প্যাক ৪৯৯ টাকা এবং ১০০টি সিভির প্যাক ১,৪৯৯ টাকা। বিকাশ, নগদ বা কার্ডে এককালীন পেমেন্ট, কোনো মাসিক ফি নেই, আর ক্রেডিটের মেয়াদ শেষ হয় না।",
+        a: "ডিসেম্বর ২০২৬ অনুযায়ী এআই সিভি বিল্ডার বিডিতে ২৫টি সিভির প্যাক ৪৯৯ টাকা এবং ১০০টি সিভির প্যাক ১,৪৯৯ টাকা। বিকাশ, নগদ বা রকেটে এককালীন পেমেন্ট, কোনো মাসিক ফি নেই, আর ক্রেডিটের মেয়াদ শেষ হয় না।",
       },
       {
         q: "কোন ধরনের ফাইল আপলোড করা যায়?",
@@ -267,7 +267,7 @@ const body: GuideBody = {
         "একসাথে অনেক পিডিএফ ও Word সিভি আপলোড",
         "নাম, লিঙ্গ, বয়স ও ধর্ম বিবেচনা না করার নির্দেশ",
         "সিভি ফাইল সংরক্ষণ হয় না; ৩০ দিন পর স্ক্রিনিং মুছে যায়",
-        "বিকাশ, নগদ বা কার্ডে এককালীন প্যাক",
+        "বিকাশ, নগদ বা রকেটে এককালীন প্যাক",
       ],
       offers: [
         { name: "সিভি স্ক্রিনিং: ২৫টি সিভি", price: 499 },

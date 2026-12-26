@@ -58,7 +58,7 @@ const body: GuideBody = {
         heading: "Cover letter generator price and free trial",
         paragraphs: [
           "AI cover letters are included in Premium, together with unlimited CVs, every template, watermark-free PDFs and the AI ATS checker. New accounts can try Premium free for a few days without entering payment details, which is enough time to write the letters for the jobs you are applying to now.",
-          "After the trial you stay on the Free plan unless you buy a pass. Premium passes do not renew by themselves, and you can pay with bKash, Nagad or a card. The pricing page lists the current pass prices.",
+          "After the trial you stay on the Free plan unless you buy a pass. Premium passes do not renew by themselves, and you can pay with bKash, Nagad or Rocket. The pricing page lists the current pass prices.",
         ],
       },
     ],
@@ -162,7 +162,7 @@ const body: GuideBody = {
         heading: "কভার লেটার জেনারেটরের মূল্য ও ফ্রি ট্রায়াল",
         paragraphs: [
           "এআই কভার লেটার প্রিমিয়ামের অংশ, সাথে থাকে যত খুশি সিভি, সব টেমপ্লেট, ওয়াটারমার্ক ছাড়া পিডিএফ ও এআই ATS চেকার। নতুন অ্যাকাউন্টে পেমেন্টের তথ্য ছাড়াই কয়েক দিন প্রিমিয়াম ফ্রি ব্যবহার করা যায়, এখন যেসব চাকরিতে আবেদন করছেন সেগুলোর চিঠি লেখার জন্য তা যথেষ্ট।",
-          "ট্রায়াল শেষে পাস না কিনলে আপনি ফ্রি প্ল্যানেই থাকবেন। প্রিমিয়াম পাস নিজে থেকে নবায়ন হয় না, আর বিকাশ, নগদ বা কার্ডে পেমেন্ট করা যায়। পাসের বর্তমান মূল্য প্রাইসিং পাতায় আছে।",
+          "ট্রায়াল শেষে পাস না কিনলে আপনি ফ্রি প্ল্যানেই থাকবেন। প্রিমিয়াম পাস নিজে থেকে নবায়ন হয় না, আর বিকাশ, নগদ বা রকেটে পেমেন্ট করা যায়। পাসের বর্তমান মূল্য প্রাইসিং পাতায় আছে।",
         ],
       },
     ],

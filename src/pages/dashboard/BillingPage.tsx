@@ -9,6 +9,7 @@ import { TextField } from "@/components/editor/fields";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { CheckoutPanel } from "@/components/billing/CheckoutPanel";
+import { MyPayments } from "@/components/billing/MyPayments";
 import api, { getErrorMessage } from "@/lib/api";
 import { useAuthStore, type User } from "@/store/authStore";
 import { useToast } from "@/components/ui/toast";
@@ -33,7 +34,7 @@ export default function BillingPage() {
   const [params] = useSearchParams();
   const paymentResult = params.get("payment");
 
-  // Card and Nagad payments come back here from the gateway: report a paid checkout to Google Ads once
+  // Card payments come back here from the gateway: report a paid checkout to Google Ads once
   useEffect(() => {
     if (paymentResult === "success") reportReturnedCheckout();
     else if (paymentResult === "failed" || paymentResult === "cancelled") forgetCheckout();
@@ -179,6 +180,8 @@ export default function BillingPage() {
           </CardContent>
         </Card>
       )}
+
+      <MyPayments />
 
       <Card>
         <CardContent className="space-y-3 pt-6">

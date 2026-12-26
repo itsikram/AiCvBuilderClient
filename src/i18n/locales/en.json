@@ -53,9 +53,9 @@
     "getStarted": "Start free",
     "upgrade": "Upgrade Now",
     "seoTitle": "CV Maker Price in Bangladesh – Free Plan & Premium Trial",
-    "seoDescription": "CV maker price in Bangladesh: a free plan, Premium passes with a free trial and no auto-renewal, and one-time extras. Pay by bKash, Nagad or card.",
+    "seoDescription": "CV maker price in Bangladesh: a free plan, Premium passes with a free trial and no auto-renewal, and one-time extras. Pay by bKash, Nagad or Rocket.",
     "seoTitleFrom": "CV Builder Price in Bangladesh – Free & Premium from ৳{{price}}",
-    "seoDescriptionFrom": "CV maker price in Bangladesh: free plan, Premium from ৳{{price}} with a free trial and no auto-renewal, plus one-time extras. Pay by bKash, Nagad or card.",
+    "seoDescriptionFrom": "CV maker price in Bangladesh: free plan, Premium from ৳{{price}} with a free trial and no auto-renewal, plus one-time extras. Pay by bKash, Nagad or Rocket.",
     "passes": "Premium passes: 7 days {{weekly}} · 1 month {{monthly}} · 1 year {{yearly}}. A pass never renews by itself.",
     "compareTitle": "Free vs Premium: what each plan includes",
     "compare": {
@@ -77,7 +77,7 @@
     "extrasLearn": "How it works",
     "relatedTitle": "More about what you are paying for",
     "badge": "Free plan · Free Premium trial · No card needed",
-    "footer": "Pay with bKash, Nagad, SSLCommerz or any Bangladeshi card",
+    "footer": "Pay with bKash, Nagad or Rocket",
     "yearlyToggle": "Show yearly prices",
     "save": "Save 17%",
     "currentPlan": "Current plan",
@@ -97,7 +97,7 @@
       },
       {
         "q": "How do I pay from Bangladesh?",
-        "a": "Pay with bKash, Nagad or any Bangladeshi debit or credit card. Card and mobile banking payments go through SSLCommerz, so we never see your card number."
+        "a": "Pay with bKash, Nagad or Rocket. Send the amount to the number shown at checkout, then enter your transaction ID. We check it, usually within a few hours, and email you when your purchase is active."
       },
       {
         "q": "Will I be charged again automatically?",
@@ -371,7 +371,7 @@
     "howText": "No design skills and no Word document to fix. You bring the facts and approve every line.",
     "featuresText": "Write your CV, check it against the job post and draft the cover letter in one place.",
     "pricingTitle": "Start free. Pay only if you need more.",
-    "pricingText": "Premium is a one-time pass that never renews by itself. Pay with bKash, Nagad or card.",
+    "pricingText": "Premium is a one-time pass that never renews by itself. Pay with bKash, Nagad or Rocket.",
     "pricingFrom": "from {{price}}",
     "pricingFreeText": "For your first CV and a quick application.",
     "pricingPremiumText": "For an active job search with several applications.",
@@ -489,7 +489,7 @@
     "trustTitle": "Who we are and how we work",
     "trustText": [
       "AI CV Builder BD is an independent online CV builder based in Dhaka, Bangladesh. It is not part of, or affiliated with, bdjobs.com, any government office, bank or recruiter. Job circulars and employer names appear on this site only to explain their application requirements.",
-      "Payments are taken through bKash, Nagad and SSLCommerz. Premium is sold as a pass for a fixed period that does not renew by itself, and refunds follow our published refund policy.",
+      "Payments are taken through bKash, Nagad and Rocket. Premium is sold as a pass for a fixed period that does not renew by itself, and refunds follow our published refund policy.",
       "Your CV stays private unless you choose to share a link, and we do not sell your data."
     ],
     "standardsTitle": "How our CV guides are written",
@@ -512,7 +512,7 @@
     "helpTitle": "What we can help with",
     "helpItems": [
       "Account and login problems.",
-      "Payments: a bKash, Nagad or card payment that did not activate your plan, a double charge, or a refund request.",
+      "Payments: a bKash, Nagad or Rocket payment that did not activate your plan, a double charge, or a refund request.",
       "CV and PDF problems: a template that looks wrong, Bangla text that breaks, or a download that fails.",
       "Access codes for universities, coaching centres and training institutes.",
       "Corrections to our CV guides and job circular pages."
@@ -1143,21 +1143,76 @@
     "yearly": "Pay yearly (save 17%)",
     "coupon": "Coupon code (optional)",
     "method": "Payment method",
-    "card": "Card / SSLCommerz",
-    "bkashTitle": "Pay with bKash",
-    "bkashText": "Send the payment to the bKash number below, then enter your details for review.",
-    "bkashNumber": "bKash number",
-    "bkashMissing": "bKash payments aren't set up yet.",
-    "bkashFrom": "Your bKash number",
-    "trxId": "Transaction ID",
-    "trxPlaceholder": "e.g. 9A7B6C5D4E",
-    "submitReview": "Submit for review",
-    "payNow": "Pay now",
-    "secure": "Secure payment through Bangladeshi payment gateways",
-    "initiated": "Payment started",
+    "card": "Card",
+    "wallet": {
+      "bkash": "bKash",
+      "nagad": "Nagad",
+      "rocket": "Rocket"
+    },
+    "action": {
+      "bkash": {
+        "personal": "Send Money",
+        "merchant": "Payment",
+        "agent": "Cash Out"
+      },
+      "nagad": {
+        "personal": "Send Money",
+        "merchant": "Merchant Pay",
+        "agent": "Cash Out"
+      },
+      "rocket": {
+        "personal": "Send Money",
+        "merchant": "Merchant Pay",
+        "agent": "Cash Out"
+      }
+    },
+    "numberLabel": {
+      "personal": "Send to",
+      "merchant": "Pay to",
+      "agent": "Cash out to"
+    },
+    "step1": "1. Pay with {{wallet}}",
+    "step1Text": "Open the {{wallet}} app or dial {{ussd}}, choose {{action}}, and send exactly this amount to this number.",
+    "amountLabel": "Amount",
+    "copy": "Copy",
+    "copyNumber": "Copy the number",
+    "copyAmount": "Copy the amount",
+    "step2": "2. Tell us about the payment",
+    "senderNumber": "{{wallet}} number you paid from",
+    "trxId": "Transaction ID (TrxID)",
+    "trxHint": "It's in the confirmation message you get after paying.",
+    "trxPlaceholder": {
+      "bkash": "e.g. 9A7B6C5D4E",
+      "nagad": "e.g. 71R5ABCD",
+      "rocket": "e.g. 1234567890"
+    },
+    "submitReview": "Submit payment",
+    "submitting": "Submitting",
+    "reviewNote": "We check each payment by hand, usually within a few hours, and email you when it's approved.",
+    "payAmount": "Pay {{amount}}",
     "failed": "Payment couldn't be started. Please try again.",
-    "bkashSubmitted": "Payment submitted. We'll activate Premium after review.",
-    "bkashFailed": "Couldn't submit your bKash payment.",
+    "submitted": "Payment submitted. We'll email you once it's checked.",
+    "submitFailed": "Couldn't submit your payment. Please try again.",
+    "submittedTitle": "Payment submitted",
+    "submittedText": "We're checking {{amount}} with transaction ID {{trx}}. This usually takes a few hours, and we'll email you when it's done.",
+    "submitAnother": "Submit another payment",
+    "methodsFailed": "Couldn't load the payment methods.",
+    "retry": "Try again",
+    "noMethods": "Payment isn't available right now.",
+    "contactUs": "Contact us",
+    "couponApplied": "Coupon applied: {{now}} instead of {{was}}.",
+    "couponRejected": "This coupon code doesn't work here, so the price is unchanged.",
+    "myPayments": "Your payments",
+    "premiumPass": "Premium, {{length}}",
+    "paymentStatus": {
+      "pending": "Being checked",
+      "completed": "Approved",
+      "failed": "Not confirmed",
+      "cancelled": "Cancelled",
+      "refunded": "Refunded"
+    },
+    "declinedBecause": "We couldn't confirm this payment: {{reason}}",
+    "declinedHelp": "We couldn't confirm this payment. Check the transaction ID and submit it again, or contact us.",
     "endsOn": "Premium ends on {{date}}. Buy another pass any time: its days are added after this date.",
     "extendTitle": "Add more Premium days",
     "passTitle": "Choose a pass",
@@ -1315,7 +1370,7 @@
     "subtitle": "Extras you bought and their delivery.",
     "shop": "Buy extras",
     "empty": "No orders yet.",
-    "awaitingHelp": "We’re checking your bKash payment. This usually takes a few hours.",
+    "awaitingHelp": "We’re checking your payment. This usually takes a few hours.",
     "delivery": "Our reply",
     "status": {
       "awaiting_payment": "Checking payment",

@@ -86,7 +86,7 @@ export default function MenuManagerPage() {
   const [copyrightText, setCopyrightText] = useState(DEFAULT_COPYRIGHT);
   const [footerDescription, setFooterDescription] = useState(DEFAULT_FOOTER_DESCRIPTION);
   const [contactEmail, setContactEmail] = useState("");
-  const [paymentMethods, setPaymentMethods] = useState("bKash, Nagad, SSLCommerz");
+  const [paymentMethods, setPaymentMethods] = useState("bKash, Nagad, Rocket");
   const [headerLogo, setHeaderLogo] = useState(DEFAULT_HEADER_LOGO);
   const [footerLogo, setFooterLogo] = useState(DEFAULT_FOOTER_LOGO);
   const [siteIcon, setSiteIcon] = useState(DEFAULT_SITE_ICON);
@@ -183,10 +183,10 @@ export default function MenuManagerPage() {
       if (typeof pricingContent.content.paymentMethods === "string") {
         setPaymentMethods(pricingContent.content.paymentMethods);
       } else {
-        setPaymentMethods("bKash, Nagad, SSLCommerz");
+        setPaymentMethods("bKash, Nagad, Rocket");
       }
     } else {
-      setPaymentMethods("bKash, Nagad, SSLCommerz");
+      setPaymentMethods("bKash, Nagad, Rocket");
     }
   }
 
@@ -674,7 +674,7 @@ export default function MenuManagerPage() {
                 <Input
                   value={paymentMethods}
                   onChange={(e) => setPaymentMethods(e.target.value)}
-                  placeholder="bKash, Nagad, SSLCommerz"
+                  placeholder="bKash, Nagad, Rocket"
                 />
               </div>
             </CardContent>

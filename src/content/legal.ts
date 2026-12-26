@@ -5,7 +5,7 @@ import { SUPPORT_EMAIL } from "@/lib/site";
 // whenever a feature changes) and are a reasonable starting point, not legal advice: have a
 // lawyer in Bangladesh review them, and update LEGAL_UPDATED when you change the text.
 
-export const LEGAL_UPDATED = "2026-12-25";
+export const LEGAL_UPDATED = "2026-12-26";
 
 export interface LegalSection {
   heading: string;
@@ -41,7 +41,7 @@ export const LEGAL: Record<LegalSlug, Record<Lang, LegalDoc>> = {
           bullets: [
             "Account details: your name, email address and password (stored only as a secure hash). If you sign in with Google, we receive your name, email and profile photo from Google.",
             "What you write in your CVs, cover letters and biodata, including personal details you choose to add, such as date of birth, address, NID, religion or a photo.",
-            "Payments: the plan or product, amount, payment method and transaction ID. Card and mobile banking payments are handled by SSLCommerz; we never receive your card number. For manual bKash payments we keep the bKash number you send from.",
+            "Payments: the plan or product, amount, payment method and transaction ID. We also keep the bKash, Nagad or Rocket number you paid from, to check the payment. We never ask for your PIN or OTP.",
             "Activity: actions such as signing in, creating or downloading a CV and using AI tools, with the IP address and browser used. We use this for security, support and improving the service.",
             "Cookies and browser storage: a cookie that keeps you signed in, and local storage for your settings and drafts. Google Analytics loads only if you accept analytics cookies. The Google tag measures visits and sign-ups or purchases that come from our Google Ads; it uses cookies only if you accept them (in the EU, UK and Switzerland) or don't decline them (elsewhere).",
             "Meta Pixel, for our Facebook and Instagram ads: it loads only if you accept cookies. It tells Meta which pages you visit and when you create an account, with your IP address, browser details and a cookie ID, so we can measure our ads and show them to people likely to sign up. We never send Meta your name, email, phone number or CV.",
@@ -59,7 +59,7 @@ export const LEGAL: Record<LegalSlug, Record<Lang, LegalDoc>> = {
         {
           heading: "Who else processes your data",
           paragraphs: [
-            "We don't sell your personal information. We share it only with services that help us run the site, for the purposes above: Google (Gemini AI, Sign-In, Ads conversion measurement and, with your consent, Analytics), Meta (only with your consent, to measure and target our ads), Cloudinary (photos and uploaded files), SSLCommerz, bKash and Nagad (payments), our email provider and our hosting providers.",
+            "We don't sell your personal information. We share it only with services that help us run the site, for the purposes above: Google (Gemini AI, Sign-In, Ads conversion measurement and, with your consent, Analytics), Meta (only with your consent, to measure and target our ads), Cloudinary (photos and uploaded files), bKash, Nagad and Rocket (payments), our email provider and our hosting providers.",
             "Your CV is public only if you create a share link. Anyone with that link can see it until you turn sharing off.",
           ],
         },
@@ -104,7 +104,7 @@ export const LEGAL: Record<LegalSlug, Record<Lang, LegalDoc>> = {
           bullets: [
             "অ্যাকাউন্টের তথ্য: আপনার নাম, ইমেইল ঠিকানা ও পাসওয়ার্ড (শুধু নিরাপদ হ্যাশ হিসেবে রাখা হয়)। গুগল দিয়ে সাইন ইন করলে গুগল থেকে আপনার নাম, ইমেইল ও প্রোফাইল ছবি পাই।",
             "সিভি, কভার লেটার ও বায়োডাটায় আপনি যা লেখেন, আপনার দেওয়া ব্যক্তিগত তথ্যসহ, যেমন জন্ম তারিখ, ঠিকানা, এনআইডি, ধর্ম বা ছবি।",
-            "পেমেন্ট: প্ল্যান বা পণ্য, পরিমাণ, পেমেন্টের মাধ্যম ও ট্রানজেকশন আইডি। কার্ড ও মোবাইল ব্যাংকিং পেমেন্ট SSLCommerz সামলায়; আপনার কার্ড নম্বর আমরা কখনো পাই না। বিকাশে নিজে পাঠানো পেমেন্টের ক্ষেত্রে আপনি যে নম্বর থেকে পাঠান সেটি রাখি।",
+            "পেমেন্ট: প্ল্যান বা পণ্য, পরিমাণ, পেমেন্টের মাধ্যম ও ট্রানজেকশন আইডি। পেমেন্ট যাচাইয়ের জন্য আপনি যে বিকাশ, নগদ বা রকেট নম্বর থেকে টাকা পাঠান সেটিও রাখি। আমরা কখনো আপনার পিন বা ওটিপি চাই না।",
             "কার্যকলাপ: সাইন ইন, সিভি তৈরি বা ডাউনলোড, এআই টুল ব্যবহারের মতো কাজ, ব্যবহৃত আইপি ঠিকানা ও ব্রাউজারসহ। নিরাপত্তা, সহায়তা ও সেবা উন্নত করতে এগুলো ব্যবহার করি।",
             "কুকি ও ব্রাউজার স্টোরেজ: সাইন ইন রাখতে একটি কুকি, আর আপনার সেটিংস ও খসড়ার জন্য লোকাল স্টোরেজ। অ্যানালিটিক্স কুকি মেনে নিলে তবেই গুগল অ্যানালিটিক্স চালু হয়। গুগল ট্যাগ আমাদের গুগল বিজ্ঞাপন থেকে আসা ভিজিট, সাইন-আপ ও কেনাকাটা মাপে; কুকি ব্যবহার করে শুধু আপনি মেনে নিলে (ইইউ, যুক্তরাজ্য ও সুইজারল্যান্ডে) বা বাতিল না করলে (অন্য সব জায়গায়)।",
             "মেটা পিক্সেল, আমাদের ফেসবুক ও ইনস্টাগ্রাম বিজ্ঞাপনের জন্য: শুধু আপনি কুকি মেনে নিলে চালু হয়। আপনি কোন কোন পেজ দেখেন ও কখন অ্যাকাউন্ট খোলেন তা এটি মেটাকে জানায়, সাথে আপনার আইপি ঠিকানা, ব্রাউজারের তথ্য ও একটি কুকি আইডি, যাতে আমরা বিজ্ঞাপনের ফল মাপতে পারি এবং যাদের সাইন আপ করার সম্ভাবনা বেশি তাদের বিজ্ঞাপন দেখাতে পারি। আপনার নাম, ইমেইল, ফোন নম্বর বা সিভি আমরা কখনো মেটাকে পাঠাই না।",
@@ -122,7 +122,7 @@ export const LEGAL: Record<LegalSlug, Record<Lang, LegalDoc>> = {
         {
           heading: "আর কারা আপনার তথ্য প্রক্রিয়া করে",
           paragraphs: [
-            "আমরা আপনার ব্যক্তিগত তথ্য বিক্রি করি না। শুধু উপরের কাজগুলোর জন্য সাইট চালাতে সাহায্যকারী সেবাগুলোর সাথে শেয়ার করি: গুগল (Gemini এআই, সাইন-ইন, বিজ্ঞাপনের কনভার্সন পরিমাপ এবং আপনার সম্মতিতে অ্যানালিটিক্স), মেটা (শুধু আপনার সম্মতিতে, আমাদের বিজ্ঞাপন মাপতে ও উপযুক্ত মানুষকে দেখাতে), Cloudinary (ছবি ও আপলোড করা ফাইল), SSLCommerz, বিকাশ ও নগদ (পেমেন্ট), আমাদের ইমেইল ও হোস্টিং সেবাদাতা।",
+            "আমরা আপনার ব্যক্তিগত তথ্য বিক্রি করি না। শুধু উপরের কাজগুলোর জন্য সাইট চালাতে সাহায্যকারী সেবাগুলোর সাথে শেয়ার করি: গুগল (Gemini এআই, সাইন-ইন, বিজ্ঞাপনের কনভার্সন পরিমাপ এবং আপনার সম্মতিতে অ্যানালিটিক্স), মেটা (শুধু আপনার সম্মতিতে, আমাদের বিজ্ঞাপন মাপতে ও উপযুক্ত মানুষকে দেখাতে), Cloudinary (ছবি ও আপলোড করা ফাইল), বিকাশ, নগদ ও রকেট (পেমেন্ট), আমাদের ইমেইল ও হোস্টিং সেবাদাতা।",
             "শেয়ার লিংক তৈরি করলে তবেই আপনার সিভি পাবলিক হয়। শেয়ারিং বন্ধ না করা পর্যন্ত লিংকটি যার কাছে আছে সে সিভি দেখতে পারবে।",
           ],
         },
@@ -311,7 +311,7 @@ export const LEGAL: Record<LegalSlug, Record<Lang, LegalDoc>> = {
         {
           heading: "How to ask and how you're paid",
           paragraphs: [
-            `Email ${CONTACT} from your account's email with the transaction ID. We reply within 2 working days. Approved bKash refunds go to the number you paid from within 7 working days; card and other SSLCommerz payments are refunded through SSLCommerz, which usually takes 7–10 working days to reach your account.`,
+            `Email ${CONTACT} from your account's email with the transaction ID. We reply within 2 working days. Approved refunds go to the bKash, Nagad or Rocket number you paid from within 7 working days.`,
           ],
         },
       ],
@@ -345,7 +345,7 @@ export const LEGAL: Record<LegalSlug, Record<Lang, LegalDoc>> = {
         {
           heading: "কীভাবে চাইবেন ও কীভাবে পাবেন",
           paragraphs: [
-            `অ্যাকাউন্টের ইমেইল থেকে ট্রানজেকশন আইডিসহ ${CONTACT} ঠিকানায় লিখুন। ২ কর্মদিবসের মধ্যে উত্তর দিই। অনুমোদিত বিকাশ রিফান্ড ৭ কর্মদিবসের মধ্যে যে নম্বর থেকে পেমেন্ট করেছিলেন সেখানে যায়; কার্ড ও অন্যান্য SSLCommerz পেমেন্ট SSLCommerz-এর মাধ্যমে ফেরত হয়, যা আপনার অ্যাকাউন্টে পৌঁছাতে সাধারণত ৭–১০ কর্মদিবস লাগে।`,
+            `অ্যাকাউন্টের ইমেইল থেকে ট্রানজেকশন আইডিসহ ${CONTACT} ঠিকানায় লিখুন। ২ কর্মদিবসের মধ্যে উত্তর দিই। অনুমোদিত রিফান্ড ৭ কর্মদিবসের মধ্যে যে বিকাশ, নগদ বা রকেট নম্বর থেকে পেমেন্ট করেছিলেন সেখানে যায়।`,
           ],
         },
       ],

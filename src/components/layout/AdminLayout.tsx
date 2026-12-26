@@ -39,7 +39,7 @@ interface NavItem {
   to: string;
   label: string;
   icon: ComponentType<{ className?: string }>;
-  /** Shows the number of bKash payments waiting for review */
+  /** Shows the number of payments waiting for review */
   pendingPayments?: boolean;
   /** Shows the number of paid service orders waiting to be delivered */
   waitingOrders?: boolean;
@@ -63,13 +63,13 @@ const navGroups: Array<{ title: string; items: NavItem[] }> = [
       { to: "/admin/resumes", label: "All CVs", icon: FileUser },
       { to: "/admin/activity", label: "User activity", icon: Activity },
       { to: "/admin/contact-messages", label: "Contact messages", icon: Mail, openMessages: true },
-      { to: "/admin/bkash-payments", label: "bKash payments", icon: CreditCard, pendingPayments: true },
       { to: "/admin/plans", label: "Subscription plans", icon: DollarSign },
     ],
   },
   {
     title: "Sales",
     items: [
+      { to: "/admin/payments", label: "Payments", icon: CreditCard, pendingPayments: true },
       { to: "/admin/orders", label: "Orders", icon: Package, waitingOrders: true },
       { to: "/admin/products", label: "Products", icon: ShoppingBag },
       { to: "/admin/access-codes", label: "Access codes", icon: KeyRound },
@@ -120,13 +120,13 @@ export function AdminLayout() {
   const closeButton = useRef<HTMLButtonElement>(null);
   const menuButton = useRef<HTMLButtonElement>(null);
 
-  // Same query (and cache) as the bKash payments page with the "pending" filter
+  // Refreshed with the Payments page's own lists, which share the first part of this key
   const pending = useQuery({
-    queryKey: ["admin-bkash-payments", "pending"],
-    queryFn: async () => (await api.get("/admin/bkash/payments?status=pending")).data.data as { payments: unknown[] },
+    queryKey: ["admin-payments", "awaiting-count"],
+    queryFn: async () => (await api.get("/admin/payments?view=review&limit=1")).data.data as { awaitingReview: number },
     refetchInterval: 60_000,
   });
-  const pendingCount = pending.data?.payments.length ?? 0;
+  const pendingCount = pending.data?.awaitingReview ?? 0;
   const orders = useQuery({
     queryKey: ["admin-orders", "waiting"],
     queryFn: async () => (await api.get("/admin/orders")).data.data as { waiting: number },

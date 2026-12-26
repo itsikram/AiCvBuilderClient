@@ -36,7 +36,7 @@ export const trackPurchase = ({ value, transactionId, currency = "BDT" }: { valu
 /** Google Ads "Quote request (website, all forms)" conversion: sign-ups and the contact form. */
 export const trackLead = () => gtag("event", "conversion", { send_to: ADS_CONVERSIONS.lead });
 
-// Card and Nagad payments leave the site for the gateway and come back to
+// Card payments leave the site for the gateway and come back to
 // /dashboard/billing?payment=success; the checkout is remembered meanwhile so the
 // conversion can carry its amount and transaction ID (see usePaymentReturnConversion).
 const PENDING_KEY = "pending-checkout";

@@ -72,7 +72,7 @@ export default function AdminOrdersPage() {
         <h1 className="text-2xl font-bold">Orders</h1>
         <p className="text-muted">
           Extras customers bought. Credit packs are added automatically once the payment is approved; services wait here
-          until you deliver them. Approve bKash payments in <Link to="/admin/bkash-payments" className="text-primary hover:underline">bKash payments</Link>.
+          until you deliver them. Approve payments in <Link to="/admin/payments" className="text-primary hover:underline">Payments</Link>.
         </p>
       </div>
 
