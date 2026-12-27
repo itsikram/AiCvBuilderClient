@@ -47,7 +47,7 @@ export const PAGE_IMAGES: Record<string, string[]> = {
 /** Title and description of every guide in both languages, for the RSS feeds. */
 export const GUIDE_FEED = GUIDES.map((guide) => ({
   path: `/${guide.slug}`,
-  updated: guide.updated,
+  published: guide.published,
   en: { title: guide.en.h1, description: guide.en.description },
   bn: { title: guide.bn.h1, description: guide.bn.description },
 }));

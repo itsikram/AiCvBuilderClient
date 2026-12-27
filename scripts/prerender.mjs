@@ -27,6 +27,17 @@ if (!template.includes("<!--head:start-->")) {
 // Unrendered shell for app routes (dashboard, editor, auth); .htaccess falls back to it.
 fs.writeFileSync(path.join(dist, "spa.html"), template);
 
+// Prerendered pages are readable before any JavaScript runs, but the browser fetches the page's two
+// dozen script files at high priority, so on a phone connection they compete with the stylesheet,
+// fonts and main picture. At low priority those come first: on throttled 4G the sample CV on the guides
+// showed after 1.3 s instead of 2.2 s. The shell keeps normal priority, as it is blank without scripts.
+const pageTemplate = template
+  .replaceAll('<link rel="modulepreload"', '<link rel="modulepreload" fetchpriority="low"')
+  .replace('<script type="module"', '<script type="module" fetchpriority="low"');
+if (!pageTemplate.includes('<script type="module" fetchpriority="low"')) {
+  console.warn("warn  no module script found in dist/index.html; scripts keep their normal priority");
+}
+
 // Inline scripts in the shell (the theme script in index.html) run before the first paint, which
 // a separate file can't do without an extra request. The CSP allows exactly these by hash.
 const inlineScriptHashes = [...template.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(
@@ -136,7 +147,7 @@ function writePage(url, outFile, { html, head, lang }, { initialData, lenient = 
   const data = initialData
     ? `\n    <script type="application/json" id="prerender-data">${JSON.stringify(initialData).replace(/</g, "\\u003c")}</script>`
     : "";
-  const page = template
+  const page = pageTemplate
     .replace(/<html lang="[^"]*">/, `<html lang="${lang === "bn" ? "bn-BD" : "en-BD"}">`)
     .replace("<!--head:start-->", `${fontPreloads(lang)}\n    ${feedLink(lang)}\n    <!--head:start-->`)
     .replace(/<!--head:start-->[\s\S]*?<!--head:end-->/, `<!--head:start-->\n${headHtml(head)}\n    <!--head:end-->`)
@@ -392,7 +403,7 @@ for (const lang of ["en", "bn"]) {
       path: `${prefix}${guide.path}`,
       title: guide[lang].title,
       description: guide[lang].description,
-      date: new Date(`${guide.updated}T00:00:00+06:00`),
+      date: new Date(`${guide.published}T00:00:00+06:00`),
     })),
     ...feedPosts.filter((post) => post.lang === lang),
   ].sort((a, b) => b.date - a.date);
@@ -442,7 +453,7 @@ if (/^ca-pub-\d+$/.test(adsenseClient)) {
 const notFoundData = withSharedData();
 writePage("/404", path.join(dist, "404.html"), await render("/__not-found__", notFoundData), { initialData: notFoundData });
 
-fs.writeFileSync(path.join(dist, "prerender-manifest.json"), JSON.stringify({ generatedAt: today, routes: manifest }, null, 2));
+fs.writeFileSync(path.join(dist, "prerender-manifest.json"), JSON.stringify({ generatedAt: today, apiUrl, routes: manifest }, null, 2));
 
 if (problems.length) {
   console.error(`\nSEO length check failed:\n${problems.map((p) => `  - ${p}`).join("\n")}`);
@@ -578,7 +589,8 @@ ${httpsRules}
   # Client-rendered app sections and shared CVs: SPA shell, kept out of the index
   RewriteRule ^(${appRoutes})(/.*)?$ /spa.html [E=NOINDEX:1,L]
 
-  # Blog posts and job circulars published since the last build
+  # Blog posts and job circulars published since the last build. Apache can't ask the API whether the
+  # slug exists, so a made-up one gets HTTP 200 here; server.js (the live host) answers it with 404.
   RewriteRule ^(bn/)?blog/[A-Za-z0-9-]+$ /spa.html [L]
   RewriteRule ^(bn/)?jobs/[A-Za-z0-9-]+$ /spa.html [L]
 

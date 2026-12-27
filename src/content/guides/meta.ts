@@ -1,18 +1,26 @@
 import type { GuideMeta, GuideSampleKey } from "./types";
 
-/** Real sample CVs (public/samples), rendered from fictional data; sizes match the files. */
-export const GUIDE_SAMPLES: Record<GuideSampleKey, { src: string; pdf: string; width: number; height: number }> = {
-  experienced: { src: "/samples/experienced-cv-sample.webp", pdf: "/samples/experienced-cv-sample.pdf", width: 830, height: 886 },
-  fresher: { src: "/samples/fresher-cv-sample.webp", pdf: "/samples/fresher-cv-sample.pdf", width: 830, height: 864 },
-  government: { src: "/samples/government-cv-sample.webp", pdf: "/samples/government-cv-sample.pdf", width: 830, height: 972 },
-  bank: { src: "/samples/bank-cv-sample.webp", pdf: "/samples/bank-cv-sample.pdf", width: 830, height: 1019 },
+/**
+ * Real sample CVs (public/samples), rendered from fictional data; sizes match the files. `og` is the
+ * same CV on a 1200x630 JPEG for link previews: Facebook and WhatsApp crop a tall picture badly.
+ */
+export const GUIDE_SAMPLES: Record<GuideSampleKey, { src: string; pdf: string; og: string; width: number; height: number }> = {
+  experienced: { src: "/samples/experienced-cv-sample.webp", pdf: "/samples/experienced-cv-sample.pdf", og: "/samples/experienced-cv-og.jpg", width: 830, height: 886 },
+  fresher: { src: "/samples/fresher-cv-sample.webp", pdf: "/samples/fresher-cv-sample.pdf", og: "/samples/fresher-cv-og.jpg", width: 830, height: 864 },
+  government: { src: "/samples/government-cv-sample.webp", pdf: "/samples/government-cv-sample.pdf", og: "/samples/government-cv-og.jpg", width: 830, height: 972 },
+  bank: { src: "/samples/bank-cv-sample.webp", pdf: "/samples/bank-cv-sample.pdf", og: "/samples/bank-cv-og.jpg", width: 830, height: 1019 },
 };
+
+/** Each sample picture also exists 360, 480 and 680 px wide, so phones don't download the full 830 px. */
+export const sampleSrcSet = (src: string) =>
+  [360, 480, 680].map((width) => `${src.replace(/\.webp$/, `-${width}.webp`)} ${width}w`).concat(`${src} 830w`).join(", ");
 
 /** Lightweight guide metadata used by navigation, routes and the sitemap. Bodies load lazily. */
 export const GUIDE_META: GuideMeta[] = [
   {
     "slug": "cv-format-bangladesh",
     "sample": "experienced",
+    "published": "2026-10-19",
     "updated": "2026-12-27",
     "ctaHref": "/try",
     "related": [
@@ -39,6 +47,7 @@ export const GUIDE_META: GuideMeta[] = [
   {
     "slug": "cv-format-pdf-download",
     "sample": "experienced",
+    "published": "2026-11-05",
     "updated": "2026-12-27",
     "ctaHref": "/try",
     "related": [
@@ -64,6 +73,7 @@ export const GUIDE_META: GuideMeta[] = [
   {
     "slug": "best-free-cv-maker",
     "sample": "fresher",
+    "published": "2026-11-07",
     "updated": "2026-12-27",
     "ctaHref": "/try",
     "related": [
@@ -90,6 +100,7 @@ export const GUIDE_META: GuideMeta[] = [
   {
     "slug": "fresher-cv-format",
     "sample": "fresher",
+    "published": "2026-10-19",
     "updated": "2026-10-19",
     "ctaHref": "/try",
     "related": [
@@ -116,8 +127,10 @@ export const GUIDE_META: GuideMeta[] = [
   {
     "slug": "biodata-format",
     "sample": "government",
+    "published": "2026-10-19",
     "updated": "2026-10-19",
     "ctaHref": "/try",
+    "tools": ["marriage-biodata-maker"],
     "related": [
       "government-job-cv",
       "cv-format-bangladesh",
@@ -140,8 +153,10 @@ export const GUIDE_META: GuideMeta[] = [
   {
     "slug": "government-job-cv",
     "sample": "government",
+    "published": "2026-10-19",
     "updated": "2026-10-19",
     "ctaHref": "/try",
+    "tools": ["photo-signature-resizer"],
     "related": [
       "cv-format-bangladesh",
       "biodata-format",
@@ -166,6 +181,7 @@ export const GUIDE_META: GuideMeta[] = [
   },
   {
     "slug": "ai-ats-checker",
+    "published": "2026-11-12",
     "updated": "2026-12-27",
     "ctaHref": "/register?trial=1&next=%2Fdashboard%2Fats",
     "related": [
@@ -191,8 +207,10 @@ export const GUIDE_META: GuideMeta[] = [
   {
     "slug": "bank-job-cv",
     "sample": "bank",
+    "published": "2026-11-05",
     "updated": "2026-11-05",
     "ctaHref": "/try",
+    "tools": ["photo-signature-resizer"],
     "related": [
       "cv-format-bangladesh",
       "government-job-cv",
@@ -216,6 +234,7 @@ export const GUIDE_META: GuideMeta[] = [
   {
     "slug": "bdjobs-cv-format",
     "sample": "experienced",
+    "published": "2026-10-19",
     "updated": "2026-12-27",
     "ctaHref": "/try",
     "related": [
@@ -240,6 +259,7 @@ export const GUIDE_META: GuideMeta[] = [
   {
     "slug": "cv-writing-tips",
     "sample": "experienced",
+    "published": "2026-10-19",
     "updated": "2026-12-27",
     "ctaHref": "/try",
     "related": [
@@ -267,6 +287,7 @@ export const GUIDE_META: GuideMeta[] = [
   {
     "slug": "ats-friendly-cv",
     "sample": "experienced",
+    "published": "2026-11-05",
     "updated": "2026-12-27",
     "ctaHref": "/try",
     "related": [
@@ -291,6 +312,7 @@ export const GUIDE_META: GuideMeta[] = [
   },
   {
     "slug": "cover-letter-bangladesh",
+    "published": "2026-10-19",
     "updated": "2026-10-19",
     "ctaHref": "/register?trial=1&next=%2Fdashboard%2Fcover-letters",
     "related": [
@@ -317,6 +339,7 @@ export const GUIDE_META: GuideMeta[] = [
   },
   {
     "slug": "abroad-job-cv",
+    "published": "2026-11-05",
     "updated": "2026-11-05",
     "ctaHref": "/try",
     "related": [
@@ -341,6 +364,7 @@ export const GUIDE_META: GuideMeta[] = [
   {
     "slug": "career-objective-for-cv",
     "sample": "fresher",
+    "published": "2026-12-13",
     "updated": "2026-12-13",
     "ctaHref": "/try",
     "related": [
@@ -366,6 +390,7 @@ export const GUIDE_META: GuideMeta[] = [
   {
     "slug": "ngo-job-cv",
     "sample": "experienced",
+    "published": "2026-12-13",
     "updated": "2026-12-13",
     "ctaHref": "/try",
     "related": [
@@ -389,6 +414,7 @@ export const GUIDE_META: GuideMeta[] = [
   },
   {
     "slug": "job-interview-questions",
+    "published": "2026-12-13",
     "updated": "2026-12-13",
     "ctaHref": "/try",
     "related": [
@@ -414,6 +440,7 @@ export const GUIDE_META: GuideMeta[] = [
   {
     "slug": "teacher-job-cv",
     "sample": "experienced",
+    "published": "2026-12-13",
     "updated": "2026-12-13",
     "ctaHref": "/try",
     "related": [
@@ -437,6 +464,7 @@ export const GUIDE_META: GuideMeta[] = [
   },
   {
     "slug": "job-application-letter",
+    "published": "2026-12-14",
     "updated": "2026-12-14",
     "ctaHref": "/try",
     "related": [
@@ -462,6 +490,7 @@ export const GUIDE_META: GuideMeta[] = [
   {
     "slug": "skills-for-cv",
     "sample": "experienced",
+    "published": "2026-12-14",
     "updated": "2026-12-14",
     "ctaHref": "/try",
     "related": [
@@ -486,6 +515,7 @@ export const GUIDE_META: GuideMeta[] = [
   {
     "slug": "garments-job-cv",
     "sample": "experienced",
+    "published": "2026-12-14",
     "updated": "2026-12-14",
     "ctaHref": "/try",
     "related": [
@@ -510,6 +540,7 @@ export const GUIDE_META: GuideMeta[] = [
   {
     "slug": "reference-in-cv",
     "sample": "fresher",
+    "published": "2026-12-14",
     "updated": "2026-12-14",
     "ctaHref": "/try",
     "related": [
@@ -533,6 +564,7 @@ export const GUIDE_META: GuideMeta[] = [
   },
   {
     "slug": "cv-maker-without-watermark",
+    "published": "2026-12-23",
     "updated": "2026-12-27",
     "ctaHref": "/try",
     "related": [
@@ -557,6 +589,7 @@ export const GUIDE_META: GuideMeta[] = [
   {
     "slug": "cv-writing-service-bangladesh",
     "sample": "experienced",
+    "published": "2026-12-23",
     "updated": "2026-12-27",
     "ctaHref": "/try",
     "related": [
@@ -581,6 +614,7 @@ export const GUIDE_META: GuideMeta[] = [
   },
   {
     "slug": "ai-cover-letter-generator",
+    "published": "2026-12-23",
     "updated": "2026-12-27",
     "ctaHref": "/register?trial=1&next=%2Fdashboard%2Fcover-letters",
     "related": [
@@ -604,6 +638,7 @@ export const GUIDE_META: GuideMeta[] = [
   },
   {
     "slug": "ai-interview-practice",
+    "published": "2026-12-23",
     "updated": "2026-12-27",
     "ctaHref": "/register?next=%2Fdashboard%2Finterview",
     "related": [
@@ -627,6 +662,7 @@ export const GUIDE_META: GuideMeta[] = [
   },
   {
     "slug": "cv-screening-for-employers",
+    "published": "2026-12-23",
     "updated": "2026-12-27",
     "ctaHref": "/register?next=%2Fdashboard%2Fscreening",
     "related": [

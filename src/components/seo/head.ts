@@ -15,6 +15,8 @@ export interface SEOProps {
   description?: string;
   /** Absolute or root-relative image; defaults to the OG image. */
   image?: string;
+  /** Pixel size of `image`, when known; lets Facebook show the preview the first time a link is shared. */
+  imageSize?: { width: number; height: number };
   /** Alt text for the share image; defaults to the page title. */
   imageAlt?: string;
   type?: "website" | "article";
@@ -114,13 +116,14 @@ export function buildHead(props: SEOProps, pathname: string): HeadData {
     { tag: "meta", attrs: { name: "twitter:image", content: image } },
     { tag: "meta", attrs: { name: "twitter:image:alt", content: imageAlt } }
   );
-  // Dimensions are known only for the default share image (public/og-image.jpg is 1200x630)
-  if (!props.image) {
+  // public/og-image.jpg is 1200x630; the size of a blog post's cover image isn't known
+  const imageSize = props.image ? props.imageSize : { width: 1200, height: 630 };
+  if (imageSize) {
     tags.push(
-      { tag: "meta", attrs: { property: "og:image:width", content: "1200" } },
-      { tag: "meta", attrs: { property: "og:image:height", content: "630" } },
-      { tag: "meta", attrs: { property: "og:image:type", content: "image/jpeg" } }
+      { tag: "meta", attrs: { property: "og:image:width", content: String(imageSize.width) } },
+      { tag: "meta", attrs: { property: "og:image:height", content: String(imageSize.height) } }
     );
+    if (/\.jpe?g$/i.test(image)) tags.push({ tag: "meta", attrs: { property: "og:image:type", content: "image/jpeg" } });
   }
   if (!noIndex && props.alternates !== false && alternatePath(stripLangPrefix(props.canonicalPath ?? pathname), lang === "en" ? "bn" : "en")) {
     tags.push({ tag: "meta", attrs: { property: "og:locale:alternate", content: OG_LOCALE[lang === "en" ? "bn" : "en"] } });
