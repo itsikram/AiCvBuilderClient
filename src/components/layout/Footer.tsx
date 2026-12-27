@@ -1,9 +1,12 @@
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { GUIDES, getGuide } from "@/content/guides";
-import { useLang } from "@/lib/useLang";
+import { walletList } from "@/lib/productText";
+import { usePublicConfig } from "@/lib/publicConfig";
 import { SUPPORT_EMAIL, siteName } from "@/lib/site";
+import { useLang } from "@/lib/useLang";
 import { usePageContent } from "@/context/PageContentContext";
+import { WhatsAppLink } from "@/components/support/WhatsAppLink";
 import { Globe } from "lucide-react";
 
 const socialIcons: Record<string, React.ElementType> = {
@@ -24,15 +27,25 @@ const socialIcons: Record<string, React.ElementType> = {
   ),
 };
 
+// What the admin form fills in by itself. It names wallets that may not be open, so it doesn't count
+// as the admin's own text.
+const ADMIN_DEFAULT_PAYMENTS = "bKash, Nagad, Rocket";
+
 export function Footer() {
   const { t } = useTranslation();
   const { lang, lp } = useLang();
   const { headerFooterContent } = usePageContent();
+  const { wallets } = usePublicConfig();
 
   const siteDescription = headerFooterContent.footerDescription || t("footer.description");
   const contactEmail = headerFooterContent.contactEmail || SUPPORT_EMAIL;
   const copyrightText = headerFooterContent.copyrightText || t("footer.copyright", { year: new Date().getFullYear(), name: siteName(lang) });
-  const paymentMethods = headerFooterContent.paymentMethods || "bKash, Nagad, Rocket";
+  const savedPayments = headerFooterContent.paymentMethods?.trim();
+  // The open wallets come with the settings, after hydration. Until then, and in the static page, the
+  // text names no fixed list. "" when no wallet is open.
+  const openWallets = wallets?.length ? walletList(t, wallets) : "";
+  const defaultPayments = wallets ? openWallets : t("footer.paymentsAny");
+  const paymentMethods = savedPayments && savedPayments !== ADMIN_DEFAULT_PAYMENTS ? savedPayments : defaultPayments;
 
   const companyLinks = (headerFooterContent.footerLinks || [
     { label: t("nav.about"), href: "/about" },
@@ -46,7 +59,8 @@ export function Footer() {
     return guide ? [{ label: guide[lang].label, href: lp(`/${guide.slug}`) }] : [];
   });
   const productLinks = [
-    { label: t("footer.createCv"), href: "/register" },
+    { label: t("footer.createCv"), href: lp("/try") },
+    { label: t("footer.cvChecker"), href: lp("/cv-checker") },
     { label: t("footer.atsChecker"), href: lp("/ai-ats-checker") },
     ...toolLinks,
     { label: t("nav.templates"), href: lp("/templates") },
@@ -92,8 +106,12 @@ export function Footer() {
               <span className="text-xl font-bold gradient-text">{siteName(lang)}</span>
             )}
             <p className="mt-2 max-w-sm text-sm text-muted">{siteDescription}</p>
-            <p className="mt-3 text-sm">
-              <a href={`mailto:${contactEmail}`} className="text-muted transition-colors hover:text-primary">{contactEmail}</a>
+            {/* WhatsApp loads after the page: the row is already as tall as the link, so nothing moves */}
+            <p className="mt-1 flex min-h-11 flex-wrap items-center gap-x-4 text-sm">
+              <a href={`mailto:${contactEmail}`} className="break-all text-muted transition-colors hover:text-primary">{contactEmail}</a>
+              <WhatsAppLink className="font-normal text-muted transition-colors hover:text-primary hover:no-underline dark:text-muted dark:hover:text-primary">
+                {t("support.whatsappShort")}
+              </WhatsAppLink>
             </p>
             {socialLinks.length > 0 && (
               <div className="mt-4 flex gap-3">
@@ -131,7 +149,7 @@ export function Footer() {
               </Link>
             ))}
           </nav>
-          <p>{t("footer.payments")}: {paymentMethods}</p>
+          {paymentMethods && <p>{t("footer.payments")}: {paymentMethods}</p>}
         </div>
       </div>
     </footer>

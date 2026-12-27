@@ -3,15 +3,15 @@ import type { GuideBody } from "./types";
 const body: GuideBody = {
   en: {
     lead:
-      "An AI ATS checker reads your CV the way an applicant tracking system does and gives it a score out of 100. Our checker also lists the keywords you have and the ones you're missing for a job post, plus your CV's strengths and weaknesses and the fixes to make first. Upload a PDF or DOCX, paste your CV text or pick a CV you built here, add the job circular if you have one, and get your results in under a minute.",
+      "An AI ATS checker reads the text of your CV, compares it with the job post and gives it a score out of 100. The score is an AI estimate, because each employer's applicant tracking system (ATS) works in its own way. Our checker also lists the keywords you have and the ones you're missing for a job post, plus your CV's strengths and weaknesses and the fixes to make first. Upload a PDF or DOCX, paste your CV text or pick a CV you built here, add the job circular if you have one, and see your results on the same page.",
     sections: [
       {
         heading: "What the AI ATS checker shows you",
         bullets: [
-          "An ATS score out of 100 and a grade, so you can see at a glance whether your CV is ready to send.",
+          "An ATS score out of 100 and a grade, so you can see at a glance how much there is to fix.",
           "Keywords found and keywords missing, compared with the job circular you paste in.",
           "Strengths: what your CV already does well, so you keep it when you edit.",
-          "Weaknesses: unclear headings, missing sections, vague bullet points or a layout that software may misread.",
+          "Weaknesses: missing sections, vague bullet points and wording that a keyword search may miss.",
           "A short, ordered list of recommendations, so you know what to fix first.",
           "Results in English or Bangla, matching the language you use the app in.",
         ],
@@ -21,7 +21,7 @@ const body: GuideBody = {
         steps: [
           { name: "Add your CV", text: "Pick a CV you made in AI CV Builder BD, upload your existing CV as a PDF or DOCX, or paste its text." },
           { name: "Paste the job circular (optional)", text: "Add the job post from bdjobs, a company site or a newspaper circular. The checker then compares your CV with that exact job and finds the missing keywords." },
-          { name: "Run the check", text: "The AI reads your CV as plain text, the way an applicant tracking system would, and scores it in under a minute." },
+          { name: "Run the check", text: "The AI reads your CV as plain text and gives it a score." },
           { name: "Fix and check again", text: "Add the missing keywords where they are true for you, fix the weak points and run the check again until your score improves." },
         ],
       },
@@ -29,7 +29,7 @@ const body: GuideBody = {
         heading: "Why an ATS score matters for jobs in Bangladesh",
         paragraphs: [
           "Multinationals, banks, large local companies and job portals in Bangladesh increasingly use software to sort applications. When hundreds of people apply for one post, recruiters search the system for the skills, tools and degrees in the circular. A CV the software can't read, or one without those words, may never be opened by a person.",
-          "An ATS checker can't promise you an interview, and no honest tool should. What it does is catch the problems you can fix in a few minutes: a missing skills section, a job title that doesn't match the post, or experience written so vaguely that a keyword search skips it.",
+          "An ATS checker can't promise you an interview, and no honest tool should. What it does is catch problems you can fix yourself: a missing skills section, a job title that doesn't match the post, or experience written so vaguely that a keyword search skips it.",
         ],
       },
       {
@@ -44,7 +44,7 @@ const body: GuideBody = {
         ],
       },
       {
-        heading: "Free AI CV builder and ATS checker in one place",
+        heading: "AI CV builder and ATS checker in one place",
         paragraphs: [
           "Because the checker sits inside AI CV Builder BD, you can fix problems straight away: open the CV, use AI writing help to rewrite a weak bullet, switch to an ATS template and download a new PDF. You don't need to copy text between different websites.",
           "The ATS checker is part of Premium. New accounts can try Premium free for a few days without entering any payment details, so you can check your CV before you decide. The CV builder itself stays free on the Free plan.",
@@ -54,7 +54,7 @@ const body: GuideBody = {
     faqs: [
       {
         q: "What is an AI ATS checker?",
-        a: "It is a tool that reads your CV the way an applicant tracking system does, gives it a score, and shows which keywords and sections are missing for a particular job. AI CV Builder BD's checker also lists strengths, weaknesses and fixes in order of priority.",
+        a: "It is a tool that reads your CV as plain text, gives it a score, and shows which keywords and sections are missing for a particular job. AI CV Builder BD's checker also lists strengths, weaknesses and fixes in order of priority.",
       },
       {
         q: "Is the ATS checker free?",
@@ -70,7 +70,7 @@ const body: GuideBody = {
       },
       {
         q: "Does a high ATS score guarantee an interview?",
-        a: "No. It means software can read your CV and finds the right keywords. Recruiters still judge your experience, education and how well you fit the role.",
+        a: "No. The score is an AI estimate based on the text of your CV and the job post. Recruiters still judge your experience, education and how well you fit the role.",
       },
       {
         q: "Can I check a Bangla CV?",
@@ -79,7 +79,7 @@ const body: GuideBody = {
     ],
     cta: {
       title: "Check your CV's ATS score now",
-      text: "Create a free account, start your Premium trial and get your score, missing keywords and fixes in under a minute.",
+      text: "Create a free account, start your Premium trial and get your score, missing keywords and fixes.",
       button: "Check my CV",
     },
     app: {
@@ -96,15 +96,15 @@ const body: GuideBody = {
   },
   bn: {
     lead:
-      "এআই ATS চেকার আপনার সিভি ঠিক সেভাবেই পড়ে, যেভাবে অ্যাপ্লিকেন্ট ট্র্যাকিং সিস্টেম (ATS) পড়ে, আর ১০০-এর মধ্যে একটি স্কোর দেয়। আমাদের চেকার চাকরির বিজ্ঞপ্তির সাথে মিলিয়ে কোন কিওয়ার্ড আছে আর কোনটি নেই তা দেখায়, সাথে সিভির শক্তি, দুর্বলতা ও আগে কী ঠিক করবেন তার তালিকা। পিডিএফ বা DOCX আপলোড করুন, সিভির লেখা পেস্ট করুন অথবা এখানে বানানো সিভি বেছে নিন, চাইলে বিজ্ঞপ্তি যোগ করুন, আর এক মিনিটের মধ্যে ফলাফল পান।",
+      "এআই ATS চেকার আপনার সিভির লেখা পড়ে, চাকরির বিজ্ঞপ্তির সাথে মেলায় আর ১০০-এর মধ্যে একটি স্কোর দেয়। স্কোরটি এআই-এর একটি অনুমান, কারণ একেক প্রতিষ্ঠানের অ্যাপ্লিকেন্ট ট্র্যাকিং সিস্টেম (ATS) একেকভাবে কাজ করে। আমাদের চেকার চাকরির বিজ্ঞপ্তির সাথে মিলিয়ে কোন কিওয়ার্ড আছে আর কোনটি নেই তা দেখায়, সাথে সিভির শক্তি, দুর্বলতা ও আগে কী ঠিক করবেন তার তালিকা। পিডিএফ বা DOCX আপলোড করুন, সিভির লেখা পেস্ট করুন অথবা এখানে বানানো সিভি বেছে নিন, চাইলে বিজ্ঞপ্তি যোগ করুন, আর একই পাতায় ফলাফল দেখুন।",
     sections: [
       {
         heading: "এআই ATS চেকার যা দেখায়",
         bullets: [
-          "১০০-এর মধ্যে ATS স্কোর ও গ্রেড, যাতে এক নজরে বোঝেন সিভি পাঠানোর মতো হয়েছে কি না।",
+          "১০০-এর মধ্যে ATS স্কোর ও গ্রেড, যাতে এক নজরে বোঝেন কতটা ঠিক করা বাকি।",
           "চাকরির বিজ্ঞপ্তির সাথে মিলিয়ে পাওয়া কিওয়ার্ড ও অনুপস্থিত কিওয়ার্ড।",
           "শক্তির দিক: সিভিতে যা ইতিমধ্যে ভালো আছে, যাতে সম্পাদনার সময় তা না হারান।",
-          "দুর্বলতা: অস্পষ্ট হেডিং, বাদ পড়া অংশ, অস্পষ্ট বুলেট পয়েন্ট বা এমন লেআউট যা সফটওয়্যার ভুল পড়তে পারে।",
+          "দুর্বলতা: বাদ পড়া অংশ, অস্পষ্ট বুলেট পয়েন্ট বা এমন শব্দ, যা কিওয়ার্ড সার্চে ধরা না-ও পড়তে পারে।",
           "অগ্রাধিকার অনুযায়ী সাজানো পরামর্শ, যাতে জানেন আগে কোনটি ঠিক করবেন।",
           "অ্যাপের ভাষা অনুযায়ী বাংলা বা ইংরেজিতে ফলাফল।",
         ],
@@ -114,7 +114,7 @@ const body: GuideBody = {
         steps: [
           { name: "সিভি দিন", text: "এআই সিভি বিল্ডার বিডিতে বানানো সিভি বেছে নিন, আগের সিভি পিডিএফ বা DOCX হিসেবে আপলোড করুন, অথবা লেখা পেস্ট করুন।" },
           { name: "চাকরির বিজ্ঞপ্তি পেস্ট করুন (ঐচ্ছিক)", text: "বিডিজবস, কোম্পানির ওয়েবসাইট বা পত্রিকার বিজ্ঞপ্তি যোগ করুন। তখন চেকার ঠিক সেই চাকরির সাথে সিভি মিলিয়ে অনুপস্থিত কিওয়ার্ড খুঁজে দেবে।" },
-          { name: "চেক চালান", text: "এআই আপনার সিভিকে সাধারণ লেখা হিসেবে পড়ে, যেমন ATS পড়ে, আর এক মিনিটের মধ্যে স্কোর দেয়।" },
+          { name: "চেক চালান", text: "এআই আপনার সিভি সাধারণ লেখা হিসেবে পড়ে স্কোর দেয়।" },
           { name: "ঠিক করে আবার চেক করুন", text: "যেসব কিওয়ার্ড আপনার ক্ষেত্রে সত্যি সেগুলো যোগ করুন, দুর্বল জায়গা ঠিক করুন এবং স্কোর না বাড়া পর্যন্ত আবার চেক করুন।" },
         ],
       },
@@ -122,7 +122,7 @@ const body: GuideBody = {
         heading: "বাংলাদেশে চাকরির জন্য ATS স্কোর কেন জরুরি",
         paragraphs: [
           "বাংলাদেশের মাল্টিন্যাশনাল কোম্পানি, ব্যাংক, বড় দেশীয় প্রতিষ্ঠান ও জব পোর্টাল এখন আবেদন বাছাইয়ে সফটওয়্যার ব্যবহার করছে। একটি পদে শত শত আবেদন পড়লে রিক্রুটাররা বিজ্ঞপ্তির দক্ষতা, টুল ও ডিগ্রি দিয়ে সিস্টেমে খোঁজেন। যে সিভি সফটওয়্যার পড়তে পারে না বা যাতে সেই শব্দগুলো নেই, তা হয়তো কোনো মানুষ খুলেই দেখবেন না।",
-          "কোনো ATS চেকার ইন্টারভিউয়ের নিশ্চয়তা দিতে পারে না, আর সৎ কোনো টুল তা দাবিও করবে না। এটি এমন সমস্যা ধরিয়ে দেয় যা কয়েক মিনিটেই ঠিক করা যায়: স্কিলস অংশ না থাকা, পদের নামের সাথে না মেলা, বা এত অস্পষ্টভাবে লেখা অভিজ্ঞতা যে কিওয়ার্ড সার্চে তা আসে না।",
+          "কোনো ATS চেকার ইন্টারভিউয়ের নিশ্চয়তা দিতে পারে না, আর সৎ কোনো টুল তা দাবিও করবে না। এটি এমন সমস্যা ধরিয়ে দেয় যা আপনি নিজেই ঠিক করতে পারেন: স্কিলস অংশ না থাকা, পদের নামের সাথে না মেলা, বা এত অস্পষ্টভাবে লেখা অভিজ্ঞতা যে কিওয়ার্ড সার্চে তা আসে না।",
         ],
       },
       {
@@ -147,7 +147,7 @@ const body: GuideBody = {
     faqs: [
       {
         q: "এআই ATS চেকার কী?",
-        a: "এটি এমন একটি টুল যা অ্যাপ্লিকেন্ট ট্র্যাকিং সিস্টেমের মতো করে আপনার সিভি পড়ে, স্কোর দেয় এবং নির্দিষ্ট চাকরির জন্য কোন কিওয়ার্ড ও অংশ নেই তা দেখায়। এআই সিভি বিল্ডার বিডির চেকার শক্তি, দুর্বলতা ও অগ্রাধিকার অনুযায়ী সমাধানও দেখায়।",
+        a: "এটি এমন একটি টুল যা আপনার সিভি সাধারণ লেখা হিসেবে পড়ে, স্কোর দেয় এবং নির্দিষ্ট চাকরির জন্য কোন কিওয়ার্ড ও অংশ নেই তা দেখায়। এআই সিভি বিল্ডার বিডির চেকার শক্তি, দুর্বলতা ও অগ্রাধিকার অনুযায়ী সমাধানও দেখায়।",
       },
       {
         q: "ATS চেকার কি ফ্রি?",
@@ -163,7 +163,7 @@ const body: GuideBody = {
       },
       {
         q: "বেশি ATS স্কোর মানেই কি ইন্টারভিউ নিশ্চিত?",
-        a: "না। এর মানে সফটওয়্যার আপনার সিভি পড়তে পারছে এবং সঠিক কিওয়ার্ড পাচ্ছে। রিক্রুটার এরপরও আপনার অভিজ্ঞতা, শিক্ষা ও পদের সাথে মিল যাচাই করবেন।",
+        a: "না। স্কোরটি আপনার সিভির লেখা ও বিজ্ঞপ্তি দেখে করা এআই-এর একটি অনুমান। রিক্রুটার এরপরও আপনার অভিজ্ঞতা, শিক্ষা ও পদের সাথে মিল যাচাই করবেন।",
       },
       {
         q: "বাংলা সিভি কি চেক করা যায়?",
@@ -172,7 +172,7 @@ const body: GuideBody = {
     ],
     cta: {
       title: "এখনই সিভির ATS স্কোর দেখুন",
-      text: "ফ্রি অ্যাকাউন্ট খুলুন, প্রিমিয়াম ট্রায়াল শুরু করুন এবং এক মিনিটের মধ্যে স্কোর, অনুপস্থিত কিওয়ার্ড ও সমাধান পান।",
+      text: "ফ্রি অ্যাকাউন্ট খুলুন, প্রিমিয়াম ট্রায়াল শুরু করুন এবং স্কোর, অনুপস্থিত কিওয়ার্ড ও সমাধান পান।",
       button: "সিভি চেক করুন",
     },
     app: {

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import { isAxiosError } from "axios";
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Check, Search, X } from "lucide-react";
 import { PaymentMethodSettings } from "@/components/admin/PaymentMethodSettings";
@@ -30,7 +31,8 @@ interface AdminPayment {
   transactionId: string;
   senderNumber?: string | null;
   createdAt: string;
-  providerData?: { reviewNotes?: string; declineReason?: string; reviewedAt?: string; reviewedByEmail?: string; sentTo?: string };
+  updatedAt: string;
+  providerData?: { reviewNotes?: string; declineReason?: string; reviewedAt?: string; reviewedByEmail?: string; sentTo?: string; shownAmount?: number; previousDecline?: string };
 }
 
 interface PaymentsResponse {
@@ -44,7 +46,7 @@ interface PaymentsResponse {
 }
 
 const VIEWS: Array<{ value: View; label: string; empty: string }> = [
-  { value: "review", label: "To review", empty: "Nothing to review. New payments appear here and you get an email about each one." },
+  { value: "review", label: "To review", empty: "Nothing to review. New payments appear here, so check this page often." },
   { value: "completed", label: "Approved", empty: "No approved payments here yet." },
   { value: "failed", label: "Declined", empty: "No declined payments." },
   { value: "unfinished", label: "Not paid", empty: "No abandoned checkouts." },
@@ -86,6 +88,10 @@ export default function AdminPaymentsPage() {
   const [page, setPage] = useState(1);
   const [reviewing, setReviewing] = useState<{ payment: AdminPayment; approve: boolean } | null>(null);
   const [note, setNote] = useState("");
+  /** When the checkout showed another amount than the price: whether that amount arrived. Null until the admin says. */
+  const [receivedShown, setReceivedShown] = useState<boolean | null>(null);
+  const shownAmount = reviewing?.payment.providerData?.shownAmount;
+  const askArrived = Boolean(reviewing?.approve && shownAmount);
 
   const { data, isLoading, isFetching, isError, error } = useQuery({
     queryKey: ["admin-payments", view, provider, period, search, page],
@@ -99,12 +105,16 @@ export default function AdminPaymentsPage() {
 
   const review = useMutation({
     mutationFn: async ({ payment, approve }: { payment: AdminPayment; approve: boolean }) =>
-      api.patch(`/admin/payments/${payment._id}`, { status: approve ? "completed" : "failed", note: note.trim() }),
-    onSuccess: (_data, { payment, approve }) => {
-      toast.add(approve ? `Approved ${formatCurrency(payment.amount)} from ${payment.userId?.name ?? "a deleted user"}` : "Declined; the customer has been emailed", "success");
+      api.patch(`/admin/payments/${payment._id}`, { status: approve ? "completed" : "failed", note: note.trim(), seenAt: payment.updatedAt, receivedShown: receivedShown ?? undefined }),
+    onSuccess: (response, { payment, approve }) => {
+      toast.add(approve ? `Approved ${formatCurrency(response.data.data.amount)} from ${payment.userId?.name ?? "a deleted user"}` : "Declined; the customer sees it on their dashboard", "success");
       setReviewing(null);
     },
-    onError: (err) => toast.add(getErrorMessage(err, "Couldn't save the review"), "error"),
+    onError: (err) => {
+      toast.add(getErrorMessage(err, "Couldn't save the review"), "error");
+      // It was decided or corrected meanwhile, so what this dialog shows is out of date
+      if (isAxiosError(err) && err.response?.status === 409) setReviewing(null);
+    },
     // Also after an error: another admin may have reviewed it first
     onSettled: () => {
       for (const key of ["admin-payments", "admin-orders", "admin-dashboard"]) queryClient.invalidateQueries({ queryKey: [key] });
@@ -117,6 +127,7 @@ export default function AdminPaymentsPage() {
   };
   const openReview = (payment: AdminPayment, approve: boolean) => {
     setNote("");
+    setReceivedShown(null);
     setReviewing({ payment, approve });
   };
   const filtered = Boolean(provider || search || period !== "all");
@@ -260,14 +271,14 @@ export default function AdminPaymentsPage() {
         description={
           reviewing?.approve
             ? `This confirms "${reviewing.payment.item}" for the customer and can't be undone here.`
-            : "The customer is emailed that the payment couldn't be confirmed. You can still approve it later."
+            : "The customer sees \"Not confirmed\" and your reason on their dashboard, and can ask you to check again. You can still approve it later."
         }
         footer={
           <>
             <Button variant="outline" onClick={() => setReviewing(null)} disabled={review.isPending}>
               Cancel
             </Button>
-            <Button variant={reviewing?.approve ? "default" : "destructive"} disabled={review.isPending} onClick={() => reviewing && review.mutate(reviewing)}>
+            <Button variant={reviewing?.approve ? "default" : "destructive"} disabled={review.isPending || (askArrived && receivedShown === null)} onClick={() => reviewing && review.mutate(reviewing)}>
               {review.isPending ? "Saving" : reviewing?.approve ? "Approve payment" : "Decline payment"}
             </Button>
           </>
@@ -280,6 +291,12 @@ export default function AdminPaymentsPage() {
               <dd>{reviewing.payment.userId?.name ?? "Deleted user"}</dd>
               <dt className="text-muted">Amount</dt>
               <dd className="font-semibold">{formatCurrency(reviewing.payment.amount)}</dd>
+              {reviewing.payment.providerData?.shownAmount && (
+                <>
+                  <dt className="text-muted">Checkout showed</dt>
+                  <dd>{formatCurrency(reviewing.payment.providerData.shownAmount)}, according to the customer's browser (not verified)</dd>
+                </>
+              )}
               <dt className="text-muted">Paid from</dt>
               <dd>
                 {PROVIDER_NAMES[reviewing.payment.provider]} {reviewing.payment.senderNumber ?? "(number not recorded)"}
@@ -287,6 +304,23 @@ export default function AdminPaymentsPage() {
               <dt className="text-muted">Transaction ID</dt>
               <dd className="break-all font-mono">{reviewing.payment.transactionId}</dd>
             </dl>
+            {askArrived && shownAmount && (
+              <fieldset className="space-y-2 rounded-lg border border-border p-3 text-sm">
+                <legend className="px-1 font-medium">Which amount arrived in your wallet?</legend>
+                {[
+                  { value: true, amount: shownAmount, hint: "what the checkout showed" },
+                  { value: false, amount: reviewing.payment.amount, hint: "the price" },
+                ].map((option) => (
+                  <label key={String(option.value)} className="flex min-h-8 items-center gap-2">
+                    <input type="radio" name="received-amount" checked={receivedShown === option.value} onChange={() => setReceivedShown(option.value)} />
+                    <span>
+                      <strong>{formatCurrency(option.amount)}</strong>, {option.hint}
+                    </span>
+                  </label>
+                ))}
+                <p className="text-muted">The receipt and your totals will show this amount.</p>
+              </fieldset>
+            )}
             <div className="space-y-1.5">
               <label htmlFor="review-note" className="text-sm font-medium">
                 {reviewing.approve ? "Note for admins (optional)" : "Reason, shown to the customer (optional)"}
@@ -371,6 +405,18 @@ function PaymentRow({ payment, onReview }: { payment: AdminPayment; onReview: (p
           </p>
         )}
       </div>
+
+      {needsReview(payment) && (review?.shownAmount || review?.previousDecline) && (
+        <div className="space-y-1 rounded-lg bg-amber-50 p-3 text-sm text-amber-950 dark:bg-amber-950/30 dark:text-amber-100 sm:col-span-2 xl:col-span-4 xl:row-start-2">
+          {review.shownAmount && (
+            <p>
+              The customer's browser reported {formatCurrency(review.shownAmount)} at checkout, but the price is {formatCurrency(payment.amount)}. This is not verified. Check what
+              really arrived, and accept a different amount only if you changed this price, or the coupon ended, around {dateTime(payment.createdAt)}.
+            </p>
+          )}
+          {review.previousDecline && <p>Sent again after a decline: {review.previousDecline}</p>}
+        </div>
+      )}
 
       <div className="flex flex-wrap items-center gap-2 xl:justify-end">
         {needsReview(payment) ? (

@@ -12,14 +12,20 @@ import {
   ArrowRight,
   ArrowUpRight,
   ChevronRight,
+  CalendarX2,
+  Eye,
+  RotateCcw,
+  UserCheck,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { CustomerReviews } from "@/components/reviews/CustomerReviews";
 import { SEO } from "@/components/seo/SEO";
 import { usePageContent } from "@/context/PageContentContext";
 import { GUIDES, GUIDE_SAMPLES, getGuide, type GuideMeta } from "@/content/guides";
 import { useLang } from "@/lib/useLang";
 import api from "@/lib/api";
 import { localNumber } from "@/lib/trial";
+import { taka } from "@/lib/utils";
 import type { BlogPost, SubscriptionPlan } from "@/types";
 import { faqLd, organizationLd, webApplicationLd, webPageLd, websiteLd } from "@/lib/jsonld";
 
@@ -62,6 +68,13 @@ const GUIDE_GROUPS = (["format", "jobs", "writing"] as const).map((key) => ({
   key,
   guides: GUIDES.filter((guide) => !TOOL_SLUGS.has(guide.slug) && guideGroup(guide) === key),
 }));
+
+const TRUST = [
+  { key: "free", Icon: Eye },
+  { key: "once", Icon: CalendarX2 },
+  { key: "check", Icon: UserCheck },
+  { key: "refund", Icon: RotateCcw },
+] as const;
 
 // Stock text older admin screens saved into the CMS without anyone choosing it. It replaced the
 // keyworded H1 ("Free AI CV Builder for Jobs in Bangladesh") on the live site, so it is ignored.
@@ -154,7 +167,6 @@ export default function LandingPage() {
   const points = t("landing.bdPoints", { returnObjects: true }) as string[];
   const facts = stats.length ? stats : (t("landing.facts", { returnObjects: true }) as Array<{ value: string; label: string }>);
 
-  const taka = (amount: number) => `৳${localNumber(amount, lang)}`;
   const count = (value: number) => (value < 0 ? t("pricing.compare.unlimited") : localNumber(value, lang));
   const planLines = (plan: SubscriptionPlan) => [
     `${t("pricing.compare.resumes")}: ${count(plan.limits.maxResumes)}`,
@@ -170,12 +182,12 @@ export default function LandingPage() {
   const planCards =
     freePlan && premiumPlan && passPrices.length
       ? [
-          { plan: freePlan, name: t("pricing.free"), text: t("landing.pricingFreeText"), price: taka(0), featured: false },
+          { plan: freePlan, name: t("pricing.free"), text: t("landing.pricingFreeText"), price: taka(0, lang), featured: false },
           {
             plan: premiumPlan,
             name: t("pricing.premium"),
             text: t("landing.pricingPremiumText"),
-            price: t("landing.pricingFrom", { price: taka(Math.min(...passPrices)) }),
+            price: t("landing.pricingFrom", { price: taka(Math.min(...passPrices), lang) }),
             featured: true,
           },
         ]
@@ -220,9 +232,15 @@ export default function LandingPage() {
                 </Link>
               </Button>
               <Button variant="outline" size="lg" className="bg-background" asChild>
-                <Link to={lp("/templates")}>{heroCTASecondary}</Link>
+                <Link to={lp("/try")}>{t("landing.tryCta")}</Link>
               </Button>
             </div>
+            <p className="mt-3 max-w-xl text-sm text-muted">
+              {t("landing.tryNote")}{" "}
+              <Link to={lp("/templates")} className={linkClass}>
+                {heroCTASecondary}
+              </Link>
+            </p>
             <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted">
               {(t("landing.heroTrust", { returnObjects: true }) as string[]).map((item) => (
                 <li key={item} className="flex items-center gap-1.5">
@@ -344,8 +362,8 @@ export default function LandingPage() {
           </ol>
           <p className="mt-10 text-center">
             <Button size="lg" asChild>
-              <Link to="/register">
-                {heroCTA}
+              <Link to={lp("/try")}>
+                {t("landing.tryCta")}
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </Button>
@@ -435,6 +453,12 @@ export default function LandingPage() {
           {moreTools.length > 0 && (
             <div className="mt-8 flex flex-wrap items-center justify-center gap-x-2 gap-y-3 text-sm">
               <span className="text-muted">{t("landing.moreTools.label")}</span>
+              <Link
+                to={lp("/cv-checker")}
+                className="rounded-full border border-border px-4 py-1.5 font-medium transition-colors hover:border-primary! hover:text-primary dark:hover:text-blue-400"
+              >
+                {t("landing.moreTools.checker")}
+              </Link>
               {moreTools.map((tool) => (
                 <Link
                   key={tool.slug}
@@ -504,6 +528,33 @@ export default function LandingPage() {
           )}
         </div>
       </section>
+
+      {/* What people ask themselves before sending money by hand. Every line is a rule the site follows. */}
+      <section className="border-t border-border py-16 md:py-20" aria-labelledby="trust-heading">
+        <div className="container mx-auto max-w-7xl px-4">
+          <SectionHeading id="trust-heading" title={t("landing.trustTitle")} text={t("landing.trustText")} center />
+          <ul className="mt-12 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+            {TRUST.map(({ key, Icon }) => (
+              <li key={key}>
+                <Icon className={`h-6 w-6 ${iconClass}`} aria-hidden="true" />
+                <h3 className="mt-3 text-lg font-semibold">{t(`landing.trust.${key}Title`)}</h3>
+                <p className="mt-1.5 text-muted">{t(`landing.trust.${key}Text`)}</p>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-10 flex flex-wrap justify-center gap-x-6 gap-y-3 text-center">
+            <Link to={lp("/pricing")} className={linkClass}>
+              {t("landing.trustPricing")}
+            </Link>
+            <Link to={lp("/refund-policy")} className={linkClass}>
+              {t("landing.trustRefund")}
+            </Link>
+          </p>
+        </div>
+      </section>
+
+      {/* Nothing at all until customers have written published reviews */}
+      <CustomerReviews />
 
       <section className="border-y border-border bg-secondary/40 py-16 md:py-20" aria-labelledby="faq-heading">
         <div className="container mx-auto max-w-3xl px-4">

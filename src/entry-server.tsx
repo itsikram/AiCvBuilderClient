@@ -18,6 +18,8 @@ export const PRERENDER_ROUTES: string[] = (() => {
     "/blog",
     "/contact",
     "/jobs",
+    "/try",
+    "/cv-checker",
     "/photo-signature-resizer",
     "/marriage-biodata-maker",
     "/privacy",

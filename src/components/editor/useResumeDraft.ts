@@ -136,9 +136,9 @@ export function useResumeDraft(resume: Resume) {
   }, []);
 
   // Warn before leaving with unsaved changes, and send them on in-app navigation
-  const latest = useRef({ snapshot, dirty });
+  const latest = useRef({ snapshot, dirty, token: null as string | null });
   useEffect(() => {
-    latest.current = { snapshot, dirty };
+    latest.current = { snapshot, dirty, token: localStorage.getItem("accessToken") };
   }, [snapshot, dirty]);
   useEffect(() => {
     const beforeUnload = (event: BeforeUnloadEvent) => {
@@ -150,7 +150,12 @@ export function useResumeDraft(resume: Resume) {
     window.addEventListener("beforeunload", beforeUnload);
     return () => {
       window.removeEventListener("beforeunload", beforeUnload);
-      if (latest.current.dirty) void api.patch(`/resumes/${id}`, JSON.parse(latest.current.snapshot)).catch(() => undefined);
+      const { snapshot: unsaved, dirty: isUnsaved, token } = latest.current;
+      if (!isUnsaved) return;
+      // Log out has already removed the token when this runs, and its request clears the cookie that could renew it
+      void api
+        .patch(`/resumes/${id}`, JSON.parse(unsaved), { headers: { Authorization: `Bearer ${token}` } })
+        .catch(() => writeDraft(id, unsaved));
     };
   }, [id]);
 

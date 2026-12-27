@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { Download, Loader2, Printer } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -10,6 +11,8 @@ import { downloadResumePdf } from "@/lib/resume/pdf";
 import { printResume } from "@/lib/resume/print";
 import { getErrorMessage } from "@/lib/api";
 import { trackEvent } from "@/lib/analytics";
+import { taka } from "@/lib/utils";
+import type { Product } from "@/types";
 
 interface Props {
   open: boolean;
@@ -40,9 +43,17 @@ const nextPaint = () => new Promise((resolve) => requestAnimationFrame(() => req
  * Bangla is shaped correctly. Printing stays available for paper copies.
  */
 export function DownloadDialog({ open, onOpenChange, resumeId, title, watermark, saveNow, freePlan, credits = 0, unlocked, onUnlock, onRelock }: Props) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const toast = useToast();
   const [busy, setBusy] = useState(false);
+  const { data: products } = useQuery({
+    queryKey: ["products"],
+    queryFn: async () => (await api.get("/payments/products")).data.data as Product[],
+    enabled: open && watermark,
+    staleTime: 5 * 60_000,
+  });
+  // The cheapest way to get one clean PDF, at its current price
+  const pdfCredit = products?.filter((product) => product.kind === "pdf_credits").sort((a, b) => a.price - b.price)[0];
   const canGoClean = Boolean(freePlan && onUnlock && (unlocked || credits > 0));
 
   const download = async (clean: boolean) => {
@@ -98,8 +109,16 @@ export function DownloadDialog({ open, onOpenChange, resumeId, title, watermark,
             {watermark && (
               <p className="text-xs text-muted">
                 {t("editor.download.watermarkNote")}{" "}
-                <Link to="/dashboard/shop" className="text-primary underline underline-offset-2" onClick={() => onOpenChange(false)}>
-                  {t("editor.download.buyCredit")}
+                {pdfCredit && (
+                  <>
+                    <Link to={`/dashboard/shop?item=${pdfCredit.slug}`} className="text-primary underline underline-offset-2" onClick={() => onOpenChange(false)}>
+                      {t("editor.download.buyCredit", { price: taka(pdfCredit.price, i18n.language) })}
+                    </Link>{" "}
+                    ·{" "}
+                  </>
+                )}
+                <Link to="/dashboard/billing" className="text-primary underline underline-offset-2" onClick={() => onOpenChange(false)}>
+                  {t("editor.download.getPremium")}
                 </Link>
               </p>
             )}

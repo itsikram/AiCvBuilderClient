@@ -30,8 +30,8 @@ const body: GuideBody = {
         steps: [
           { name: "Finish your CV first", text: "Fill in every section, choose your template and check the live preview. A ৳39 credit covers one download, so download when the CV is final." },
           { name: "Open the download dialog", text: "Click Download in the CV editor. The dialog shows whether your PDF will carry the watermark line." },
-          { name: "Choose how to remove it", text: "Start the free Premium trial, buy a Premium pass, or buy one watermark-free PDF from Extras. Pay with bKash, Nagad or Rocket." },
-          { name: "Download the clean PDF", text: "Choose \"Download without watermark\". The file looks exactly like the preview, with no footer line." },
+          { name: "Choose how to remove it", text: "Start the free Premium trial, buy a Premium pass, or buy one watermark-free PDF from Extras. Pay from a mobile wallet such as bKash." },
+          { name: "Download the clean PDF", text: "Choose \"Download without watermark\", or \"Download PDF\" if you are on Premium or the trial. The file looks exactly like the preview, with no footer line." },
         ],
       },
       {
@@ -55,7 +55,7 @@ const body: GuideBody = {
         heading: "Be careful with \"free, no watermark\" promises",
         bullets: [
           "Check the download step before you type your whole CV. Some builders ask for payment only at the end.",
-          "Check that the PDF contains real text you can select, not an image. Image PDFs cannot be read by job portals.",
+          "Check that the PDF contains real text you can select, not an image. Image PDFs cannot be read by job portals. Here, the PDF of an English CV has selectable text; for a Bangla CV, choose Print in the download window and save as PDF.",
           "Do not use tools that claim to remove a watermark from another company's PDF. They often lower the quality or break the text.",
           "Check that Bangla prints correctly. Many foreign builders break Bangla conjunct letters in the PDF.",
           "Read what happens to your data: your CV contains your phone number, address and sometimes your NID.",
@@ -77,7 +77,7 @@ const body: GuideBody = {
       },
       {
         q: "Can I pay with bKash?",
-        a: "Yes. You can pay with bKash, Nagad or Rocket.",
+        a: "Yes. You pay from a mobile wallet such as bKash. Checkout shows which wallets you can use and the number to send the money to.",
       },
       {
         q: "Does the ৳39 credit expire?",
@@ -101,7 +101,7 @@ const body: GuideBody = {
         "Premium passes for 7 days, 30 days or 1 year",
         "Free Premium trial with no payment details",
         "PDF that matches the live preview, with correct Bangla text",
-        "Pay with bKash, Nagad or Rocket",
+        "Pay from a mobile wallet such as bKash",
       ],
       offers: [
         { name: "1 watermark-free PDF", price: 39 },
@@ -138,8 +138,8 @@ const body: GuideBody = {
         steps: [
           { name: "আগে সিভি শেষ করুন", text: "সব অংশ পূরণ করুন, টেমপ্লেট বেছে নিন এবং লাইভ প্রিভিউ মিলিয়ে দেখুন। ৩৯ টাকার একটি ক্রেডিটে একটি ডাউনলোড হয়, তাই সিভি চূড়ান্ত হলে তবেই ডাউনলোড করুন।" },
           { name: "ডাউনলোড ডায়ালগ খুলুন", text: "সিভি এডিটরে ডাউনলোড বাটনে ক্লিক করুন। পিডিএফে ওয়াটারমার্ক লাইন থাকবে কি না তা ডায়ালগেই দেখা যায়।" },
-          { name: "সরানোর উপায় বেছে নিন", text: "প্রিমিয়ামের ফ্রি ট্রায়াল শুরু করুন, প্রিমিয়াম পাস কিনুন, অথবা \"এক্সট্রা\" থেকে একটি ওয়াটারমার্ক ছাড়া পিডিএফ কিনুন। বিকাশ, নগদ বা রকেটে পেমেন্ট করুন।" },
-          { name: "পরিষ্কার পিডিএফ ডাউনলোড করুন", text: "\"ওয়াটারমার্ক ছাড়া ডাউনলোড\" বেছে নিন। ফাইল হুবহু প্রিভিউয়ের মতো হবে, ফুটার লাইন ছাড়া।" },
+          { name: "সরানোর উপায় বেছে নিন", text: "প্রিমিয়ামের ফ্রি ট্রায়াল শুরু করুন, প্রিমিয়াম পাস কিনুন, অথবা \"এক্সট্রা\" থেকে একটি ওয়াটারমার্ক ছাড়া পিডিএফ কিনুন। বিকাশের মতো মোবাইল ওয়ালেট থেকে পেমেন্ট করুন।" },
+          { name: "পরিষ্কার পিডিএফ ডাউনলোড করুন", text: "\"ওয়াটারমার্ক ছাড়া ডাউনলোড\" বেছে নিন, আর প্রিমিয়াম বা ট্রায়াল চালু থাকলে \"পিডিএফ ডাউনলোড\"। ফাইল হুবহু প্রিভিউয়ের মতো হবে, ফুটার লাইন ছাড়া।" },
         ],
       },
       {
@@ -163,7 +163,7 @@ const body: GuideBody = {
         heading: "\"ফ্রি, ওয়াটারমার্ক নেই\" প্রতিশ্রুতিতে সাবধান",
         bullets: [
           "পুরো সিভি টাইপ করার আগে ডাউনলোডের ধাপটি দেখে নিন। কিছু বিল্ডার একদম শেষে গিয়ে টাকা চায়।",
-          "পিডিএফে সিলেক্ট করা যায় এমন আসল লেখা আছে কি না দেখুন, ছবি নয়। ছবির পিডিএফ জব পোর্টাল পড়তে পারে না।",
+          "পিডিএফে সিলেক্ট করা যায় এমন আসল লেখা আছে কি না দেখুন, ছবি নয়। ছবির পিডিএফ জব পোর্টাল পড়তে পারে না। আমাদের এখানে ইংরেজি সিভির পিডিএফে লেখা সিলেক্ট করা যায়; বাংলা সিভির জন্য ডাউনলোডের জানালায় প্রিন্ট বেছে নিয়ে পিডিএফ হিসেবে সেভ করুন।",
           "অন্য কোম্পানির পিডিএফ থেকে ওয়াটারমার্ক সরানোর টুল ব্যবহার করবেন না। এগুলো প্রায়ই মান কমায় বা লেখা নষ্ট করে।",
           "বাংলা ঠিকমতো ছাপা হচ্ছে কি না দেখুন। অনেক বিদেশি বিল্ডারে পিডিএফে যুক্তাক্ষর ভেঙে যায়।",
           "আপনার তথ্যের কী হয় তা পড়ে নিন: সিভিতে ফোন নম্বর, ঠিকানা এবং কখনো এনআইডি নম্বরও থাকে।",
@@ -185,7 +185,7 @@ const body: GuideBody = {
       },
       {
         q: "বিকাশে পেমেন্ট করা যাবে?",
-        a: "হ্যাঁ। বিকাশ, নগদ বা রকেটে পেমেন্ট করতে পারবেন।",
+        a: "হ্যাঁ। বিকাশের মতো মোবাইল ওয়ালেট থেকে পেমেন্ট করবেন। কোন কোন ওয়ালেট চলবে আর কোন নম্বরে টাকা পাঠাবেন, তা চেকআউটেই দেখানো হয়।",
       },
       {
         q: "৩৯ টাকার ক্রেডিটের কি মেয়াদ আছে?",
@@ -209,7 +209,7 @@ const body: GuideBody = {
         "৭ দিন, ৩০ দিন বা ১ বছরের প্রিমিয়াম পাস",
         "পেমেন্টের তথ্য ছাড়াই প্রিমিয়ামের ফ্রি ট্রায়াল",
         "লাইভ প্রিভিউয়ের মতো পিডিএফ, নির্ভুল বাংলা লেখাসহ",
-        "বিকাশ, নগদ বা রকেটে পেমেন্ট",
+        "বিকাশের মতো মোবাইল ওয়ালেট থেকে পেমেন্ট",
       ],
       offers: [
         { name: "১টি ওয়াটারমার্ক ছাড়া পিডিএফ", price: 39 },

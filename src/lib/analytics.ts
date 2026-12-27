@@ -4,7 +4,7 @@
  * only with VITE_GA_MEASUREMENT_ID set.
  *
  * GA4 events: sign_up, trial_start, begin_checkout, purchase_request, code_redeem, file_download,
- * tool_use (photo resizer, biodata maker). Mark sign_up, trial_start and purchase_request as key
+ * tool_use (photo resizer, biodata maker, /try, /cv-checker). Mark sign_up, trial_start and purchase_request as key
  * events in GA4 (Admin -> Events) to see conversions.
  *
  * Google Ads conversions: "Purchase" (trackPurchase) and "Quote request (website, all forms)"
@@ -27,8 +27,8 @@ const gtag = (...args: unknown[]) => {
 export const trackEvent = (name: string, params: Record<string, unknown> = {}) => gtag("event", name, params);
 
 /**
- * Google Ads "Purchase" conversion. The transaction ID stops Google counting the same payment twice
- * (a reloaded success page, a second tab).
+ * Google Ads "Purchase" conversion. The ID stops Google counting the same payment twice (a reloaded
+ * success page, a second tab). It is our own payment ID, never the customer's wallet transaction ID.
  */
 export const trackPurchase = ({ value, transactionId, currency = "BDT" }: { value: number; transactionId: string; currency?: string }) =>
   gtag("event", "conversion", { send_to: ADS_CONVERSIONS.purchase, value, currency, transaction_id: transactionId });

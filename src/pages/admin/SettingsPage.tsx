@@ -245,6 +245,8 @@ export default function AdminSettingsPage() {
     onSuccess: (data) => {
       queryClient.invalidateQueries({ queryKey: ["admin-settings"] });
       queryClient.invalidateQueries({ queryKey: ["admin-gemini-keys"] });
+      // The WhatsApp number and support hours on the site's own pages
+      queryClient.invalidateQueries({ queryKey: ["public-config"] });
       setEdits({});
       setRevealed(new Set());
       toast.add(data?.message || "Settings saved", "success");
@@ -257,6 +259,7 @@ export default function AdminSettingsPage() {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["admin-settings"] });
       queryClient.invalidateQueries({ queryKey: ["admin-gemini-keys"] });
+      queryClient.invalidateQueries({ queryKey: ["public-config"] });
       toast.add("Setting cleared", "success");
     },
     onError: (error) => toast.add(errorMessage(error) || "Failed to clear setting", "error"),

@@ -22,6 +22,8 @@ const NotFoundPage = lazyPage(() => import("@/pages/NotFoundPage"));
 const JobsPage = lazyPage(() => import("@/pages/JobsPage"));
 const JobPage = lazyPage(() => import("@/pages/JobPage"));
 const PhotoResizerPage = lazyPage(() => import("@/pages/PhotoResizerPage"));
+const TryCvPage = lazyPage(() => import("@/pages/TryCvPage"));
+const CvCheckerPage = lazyPage(() => import("@/pages/CvCheckerPage"));
 const BiodataMakerPage = lazyPage(() => import("@/pages/BiodataMakerPage"));
 const LegalPage = lazyPage(() => import("@/pages/LegalPage"));
 // Prerendered (English only) so search engines can index the sign-in and sign-up pages
@@ -37,6 +39,8 @@ registerRoutePreloads({
     "/blog": BlogPage.preload,
     "/contact": ContactPage.preload,
     "/jobs": JobsPage.preload,
+    "/try": TryCvPage.preload,
+    "/cv-checker": CvCheckerPage.preload,
     "/photo-signature-resizer": PhotoResizerPage.preload,
     "/marriage-biodata-maker": BiodataMakerPage.preload,
     "/privacy": LegalPage.preload,
@@ -67,6 +71,8 @@ const BillingPage = lazy(() => import("@/pages/dashboard/BillingPage"));
 const SettingsPage = lazy(() => import("@/pages/dashboard/SettingsPage"));
 const ShopPage = lazy(() => import("@/pages/dashboard/ShopPage"));
 const OrdersPage = lazy(() => import("@/pages/dashboard/OrdersPage"));
+const ReviewPage = lazy(() => import("@/pages/dashboard/ReviewPage"));
+const AdminReviewsPage = lazy(() => import("@/pages/admin/ReviewsPage"));
 const ScreeningPage = lazy(() => import("@/pages/dashboard/ScreeningPage"));
 const AdminOrdersPage = lazy(() => import("@/pages/admin/OrdersPage"));
 const AdminProductsPage = lazy(() => import("@/pages/admin/ProductsPage"));
@@ -138,6 +144,8 @@ function publicPages() {
       <Route path="contact" element={page(<ContactPage />)} />
       <Route path="jobs" element={page(<JobsPage />)} />
       <Route path="jobs/:slug" element={page(<JobPage />)} />
+      <Route path="try" element={page(<TryCvPage />)} />
+      <Route path="cv-checker" element={page(<CvCheckerPage />)} />
       <Route path="photo-signature-resizer" element={page(<PhotoResizerPage />)} />
       <Route path="marriage-biodata-maker" element={page(<BiodataMakerPage />)} />
       <Route path="privacy" element={page(<LegalPage slug="privacy" />)} />
@@ -188,6 +196,7 @@ export function AppRoutes() {
           <Route path="shop" element={page(<ShopPage />)} />
           <Route path="orders" element={page(<OrdersPage />)} />
           <Route path="screening" element={page(<ScreeningPage />)} />
+          <Route path="review" element={page(<ReviewPage />)} />
         </Route>
 
         <Route path="admin" element={page(<ProtectedRoute adminOnly><AdminLayout /></ProtectedRoute>)}>
@@ -196,6 +205,7 @@ export function AppRoutes() {
           <Route path="resumes" element={page(<AdminResumesPage />)} />
           <Route path="activity" element={page(<ActivityPage />)} />
           <Route path="contact-messages" element={page(<AdminContactMessagesPage />)} />
+          <Route path="reviews" element={page(<AdminReviewsPage />)} />
           <Route path="analytics" element={page(<AnalyticsPage />)} />
           <Route path="seo" element={page(<SeoPage />)} />
           <Route path="orders" element={page(<AdminOrdersPage />)} />

@@ -84,7 +84,7 @@ export function ItemList<T extends { id: string }>({ items, onChange, create, ad
                 onClick={() => toggle(item.id)}
               >
                 <ChevronDown className={cn("h-4 w-4 shrink-0 transition-transform", !isOpen && "-rotate-90")} aria-hidden />
-                <span className="truncate">{name}</span>
+                <span className="truncate" translate="no">{name}</span>
               </button>
               <Button type="button" variant="ghost" size="icon" className="h-9 w-9" disabled={index === 0} onClick={() => move(index, -1)} aria-label={`${t("editor.moveUp")}: ${name}`}>
                 <ArrowUp className="h-4 w-4" />

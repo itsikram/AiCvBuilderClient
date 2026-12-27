@@ -5,7 +5,7 @@ import { SUPPORT_EMAIL } from "@/lib/site";
 // whenever a feature changes) and are a reasonable starting point, not legal advice: have a
 // lawyer in Bangladesh review them, and update LEGAL_UPDATED when you change the text.
 
-export const LEGAL_UPDATED = "2026-12-26";
+export const LEGAL_UPDATED = "2026-12-27";
 
 export interface LegalSection {
   heading: string;
@@ -40,8 +40,9 @@ export const LEGAL: Record<LegalSlug, Record<Lang, LegalDoc>> = {
           heading: "What we collect",
           bullets: [
             "Account details: your name, email address and password (stored only as a secure hash). If you sign in with Google, we receive your name, email and profile photo from Google.",
-            "What you write in your CVs, cover letters and biodata, including personal details you choose to add, such as date of birth, address, NID, religion or a photo.",
-            "Payments: the plan or product, amount, payment method and transaction ID. We also keep the bKash, Nagad or Rocket number you paid from, to check the payment. We never ask for your PIN or OTP.",
+            "What you write in the CVs and cover letters in your account, including personal details you choose to add, such as date of birth, address, NID, religion or a photo.",
+            "Payments: the plan or product, amount, payment method and transaction ID. We also keep the bKash, Nagad or Rocket number you paid from. A person uses that number and the transaction ID to check that the money arrived. We never ask for your PIN or OTP.",
+            "Your review, if you write one: the stars, your words, the name you choose to show and, if you add it, a short detail such as \"Fresher, Rajshahi\".",
             "Activity: actions such as signing in, creating or downloading a CV and using AI tools, with the IP address and browser used. We use this for security, support and improving the service.",
             "Cookies and browser storage: a cookie that keeps you signed in, and local storage for your settings and drafts. Google Analytics loads only if you accept analytics cookies. The Google tag measures visits and sign-ups or purchases that come from our Google Ads; it uses cookies only if you accept them (in the EU, UK and Switzerland) or don't decline them (elsewhere).",
             "Meta Pixel, for our Facebook and Instagram ads: it loads only if you accept cookies. It tells Meta which pages you visit and when you create an account, with your IP address, browser details and a cookie ID, so we can measure our ads and show them to people likely to sign up. We never send Meta your name, email, phone number or CV.",
@@ -52,27 +53,42 @@ export const LEGAL: Record<LegalSlug, Record<Lang, LegalDoc>> = {
           bullets: [
             "To provide the service: save your CVs, make PDFs, run the AI tools, process payments and deliver orders.",
             "AI tools send the text they work on to Google's Gemini API to generate suggestions. We don't use your CV to train AI models.",
-            "To email you about your account: verification, password resets, payments, orders, and when your Premium is about to end.",
+            "To contact you about your account, for example about verification, a password reset, a payment or an order. We can't always send email, so payment results and the end date of your Premium are also on your Billing page.",
             "To keep the service safe and to fix problems.",
+          ],
+        },
+        {
+          heading: "Tools that work without an account",
+          paragraphs: [
+            "What you type on the try-it page, the CV checklist and the biodata maker, and the photos you use in the photo resizer, stay on your device. Those pages don't send them to us. The try-it page keeps your draft in your browser. We save it as a CV in your account only after you sign in to save it.",
+            "On a shared computer or phone, clear the draft when you finish.",
+          ],
+        },
+        {
+          heading: "Reviews",
+          paragraphs: [
+            "Reviews are public. We show the stars, your words, the name and detail you chose, the date, a note if you are a paying customer, and our reply if there is one. We don't show your email address or phone number.",
+            "A person checks each review before it appears. We hide one only if it is spam, abusive, shares private information or isn't genuine, never because it is critical. You can change or delete your review at any time in your dashboard. A changed review is checked again before it is shown.",
           ],
         },
         {
           heading: "Who else processes your data",
           paragraphs: [
-            "We don't sell your personal information. We share it only with services that help us run the site, for the purposes above: Google (Gemini AI, Sign-In, Ads conversion measurement and, with your consent, Analytics), Meta (only with your consent, to measure and target our ads), Cloudinary (photos and uploaded files), bKash, Nagad and Rocket (payments), our email provider and our hosting providers.",
-            "Your CV is public only if you create a share link. Anyone with that link can see it until you turn sharing off.",
+            "We don't sell your personal information. We share it only with services that help us run the site, for the purposes above: Google (Gemini AI, Sign-In, Ads conversion measurement and, with your consent, Analytics), Meta (only with your consent, to measure and target our ads), Cloudinary (photos and uploaded files), bKash, Nagad and Rocket (payments), our email provider and our hosting providers. If our own server can't read a PDF you upload, a text-reading service (pdftxt.dev) may read it for us.",
+            "Your CV is public only if you create a share link. Anyone with that link can see it until you turn sharing off. The people who run this site can open saved CVs, for example when you ask us for help.",
           ],
         },
         {
           heading: "CV screening for employers",
           paragraphs: [
-            "Employers who upload candidates' CVs for screening must have a lawful reason and the candidates' consent. We use uploaded CVs only to calculate a match score, keep only the score and short notes (never the CV itself), and delete each screening after 30 days.",
+            "Employers who upload candidates' CVs for screening must have a lawful reason and the candidates' consent. We use uploaded CVs only to calculate a match score, keep only the candidate's name, the file name, the score and short notes (never the CV itself), and delete each screening after 30 days.",
           ],
         },
         {
           heading: "How long we keep data",
           bullets: [
-            "Your account, CVs and orders: until you delete them or ask us to delete your account.",
+            "Your CVs, cover letters and review: until you delete them or ask us to delete your account. A CV file or profile picture you uploaded can stay with Cloudinary, our file storage, after that. Write to us with the file name and we'll delete it too.",
+            "Your account and orders: until you ask us to delete your account.",
             "Activity records: 180 days.",
             "Payment records: as long as the law requires for accounting.",
             "CV screenings: 30 days.",
@@ -103,8 +119,9 @@ export const LEGAL: Record<LegalSlug, Record<Lang, LegalDoc>> = {
           heading: "আমরা যা সংগ্রহ করি",
           bullets: [
             "অ্যাকাউন্টের তথ্য: আপনার নাম, ইমেইল ঠিকানা ও পাসওয়ার্ড (শুধু নিরাপদ হ্যাশ হিসেবে রাখা হয়)। গুগল দিয়ে সাইন ইন করলে গুগল থেকে আপনার নাম, ইমেইল ও প্রোফাইল ছবি পাই।",
-            "সিভি, কভার লেটার ও বায়োডাটায় আপনি যা লেখেন, আপনার দেওয়া ব্যক্তিগত তথ্যসহ, যেমন জন্ম তারিখ, ঠিকানা, এনআইডি, ধর্ম বা ছবি।",
-            "পেমেন্ট: প্ল্যান বা পণ্য, পরিমাণ, পেমেন্টের মাধ্যম ও ট্রানজেকশন আইডি। পেমেন্ট যাচাইয়ের জন্য আপনি যে বিকাশ, নগদ বা রকেট নম্বর থেকে টাকা পাঠান সেটিও রাখি। আমরা কখনো আপনার পিন বা ওটিপি চাই না।",
+            "অ্যাকাউন্টের সিভি ও কভার লেটারে আপনি যা লেখেন, আপনার দেওয়া ব্যক্তিগত তথ্যসহ, যেমন জন্ম তারিখ, ঠিকানা, এনআইডি, ধর্ম বা ছবি।",
+            "পেমেন্ট: প্ল্যান বা পণ্য, পরিমাণ, পেমেন্টের মাধ্যম ও ট্রানজেকশন আইডি। আপনি যে বিকাশ, নগদ বা রকেট নম্বর থেকে টাকা পাঠান সেটিও রাখি। টাকা পৌঁছেছে কি না, তা একজন মানুষ ওই নম্বর ও ট্রানজেকশন আইডি মিলিয়ে দেখেন। আমরা কখনো আপনার পিন বা ওটিপি চাই না।",
+            "রিভিউ, যদি আপনি লেখেন: তারকা, আপনার লেখা, যে নাম দেখাতে চান এবং চাইলে ছোট একটি পরিচয়, যেমন “ফ্রেশার, রাজশাহী”।",
             "কার্যকলাপ: সাইন ইন, সিভি তৈরি বা ডাউনলোড, এআই টুল ব্যবহারের মতো কাজ, ব্যবহৃত আইপি ঠিকানা ও ব্রাউজারসহ। নিরাপত্তা, সহায়তা ও সেবা উন্নত করতে এগুলো ব্যবহার করি।",
             "কুকি ও ব্রাউজার স্টোরেজ: সাইন ইন রাখতে একটি কুকি, আর আপনার সেটিংস ও খসড়ার জন্য লোকাল স্টোরেজ। অ্যানালিটিক্স কুকি মেনে নিলে তবেই গুগল অ্যানালিটিক্স চালু হয়। গুগল ট্যাগ আমাদের গুগল বিজ্ঞাপন থেকে আসা ভিজিট, সাইন-আপ ও কেনাকাটা মাপে; কুকি ব্যবহার করে শুধু আপনি মেনে নিলে (ইইউ, যুক্তরাজ্য ও সুইজারল্যান্ডে) বা বাতিল না করলে (অন্য সব জায়গায়)।",
             "মেটা পিক্সেল, আমাদের ফেসবুক ও ইনস্টাগ্রাম বিজ্ঞাপনের জন্য: শুধু আপনি কুকি মেনে নিলে চালু হয়। আপনি কোন কোন পেজ দেখেন ও কখন অ্যাকাউন্ট খোলেন তা এটি মেটাকে জানায়, সাথে আপনার আইপি ঠিকানা, ব্রাউজারের তথ্য ও একটি কুকি আইডি, যাতে আমরা বিজ্ঞাপনের ফল মাপতে পারি এবং যাদের সাইন আপ করার সম্ভাবনা বেশি তাদের বিজ্ঞাপন দেখাতে পারি। আপনার নাম, ইমেইল, ফোন নম্বর বা সিভি আমরা কখনো মেটাকে পাঠাই না।",
@@ -115,27 +132,42 @@ export const LEGAL: Record<LegalSlug, Record<Lang, LegalDoc>> = {
           bullets: [
             "সেবা দিতে: আপনার সিভি সংরক্ষণ, পিডিএফ তৈরি, এআই টুল চালানো, পেমেন্ট প্রক্রিয়া ও অর্ডার ডেলিভারি।",
             "এআই টুলগুলো যে লেখা নিয়ে কাজ করে তা পরামর্শ তৈরির জন্য গুগলের Gemini API-তে পাঠায়। এআই মডেল প্রশিক্ষণে আমরা আপনার সিভি ব্যবহার করি না।",
-            "আপনার অ্যাকাউন্ট নিয়ে ইমেইল পাঠাতে: ভেরিফিকেশন, পাসওয়ার্ড রিসেট, পেমেন্ট, অর্ডার এবং প্রিমিয়াম শেষ হওয়ার আগে মনে করিয়ে দিতে।",
+            "আপনার অ্যাকাউন্ট নিয়ে যোগাযোগ করতে, যেমন ভেরিফিকেশন, পাসওয়ার্ড রিসেট, পেমেন্ট বা অর্ডারের বিষয়ে। সব সময় ইমেইল পাঠানো সম্ভব হয় না, তাই পেমেন্টের ফলাফল ও প্রিমিয়াম শেষ হওয়ার তারিখ বিলিং পাতাতেও দেখানো হয়।",
             "সেবা নিরাপদ রাখতে ও সমস্যা ঠিক করতে।",
+          ],
+        },
+        {
+          heading: "অ্যাকাউন্ট ছাড়া ব্যবহারের টুল",
+          paragraphs: [
+            "অ্যাকাউন্ট ছাড়া সিভি শুরু করার পাতা, সিভি চেকলিস্ট ও বায়োডাটা মেকারে আপনি যা লেখেন এবং ছবি রিসাইজারে যে ছবি নেন, তা আপনার ডিভাইসেই থাকে। এই পাতাগুলো সেসব আমাদের কাছে পাঠায় না। শুরু করা সিভির খসড়া আপনার ব্রাউজারে থাকে। সেভ করার জন্য সাইন ইন করলে তবেই সেটি আপনার অ্যাকাউন্টে সিভি হিসেবে রাখি।",
+            "অন্যের বা সবার ব্যবহারের কম্পিউটার বা ফোন হলে কাজ শেষে খসড়া মুছে দিন।",
+          ],
+        },
+        {
+          heading: "রিভিউ",
+          paragraphs: [
+            "রিভিউ সবাই দেখতে পান। আমরা দেখাই তারকা, আপনার লেখা, আপনার বেছে নেওয়া নাম ও পরিচয়, তারিখ, আপনি টাকা দিয়ে কেনা গ্রাহক হলে তার উল্লেখ এবং আমাদের উত্তর থাকলে সেটি। আপনার ইমেইল ঠিকানা বা ফোন নম্বর দেখাই না।",
+            "প্রকাশের আগে প্রতিটি রিভিউ একজন মানুষ দেখেন। স্প্যাম, গালাগালি, কারও ব্যক্তিগত তথ্য থাকা বা আসল না হওয়া ছাড়া অন্য কারণে, যেমন সমালোচনার জন্য, আমরা রিভিউ লুকাই না। ড্যাশবোর্ড থেকে যেকোনো সময় রিভিউ বদলাতে বা মুছতে পারবেন। বদলানো রিভিউ আবার দেখার পর প্রকাশ করা হয়।",
           ],
         },
         {
           heading: "আর কারা আপনার তথ্য প্রক্রিয়া করে",
           paragraphs: [
-            "আমরা আপনার ব্যক্তিগত তথ্য বিক্রি করি না। শুধু উপরের কাজগুলোর জন্য সাইট চালাতে সাহায্যকারী সেবাগুলোর সাথে শেয়ার করি: গুগল (Gemini এআই, সাইন-ইন, বিজ্ঞাপনের কনভার্সন পরিমাপ এবং আপনার সম্মতিতে অ্যানালিটিক্স), মেটা (শুধু আপনার সম্মতিতে, আমাদের বিজ্ঞাপন মাপতে ও উপযুক্ত মানুষকে দেখাতে), Cloudinary (ছবি ও আপলোড করা ফাইল), বিকাশ, নগদ ও রকেট (পেমেন্ট), আমাদের ইমেইল ও হোস্টিং সেবাদাতা।",
-            "শেয়ার লিংক তৈরি করলে তবেই আপনার সিভি পাবলিক হয়। শেয়ারিং বন্ধ না করা পর্যন্ত লিংকটি যার কাছে আছে সে সিভি দেখতে পারবে।",
+            "আমরা আপনার ব্যক্তিগত তথ্য বিক্রি করি না। শুধু উপরের কাজগুলোর জন্য সাইট চালাতে সাহায্যকারী সেবাগুলোর সাথে শেয়ার করি: গুগল (Gemini এআই, সাইন-ইন, বিজ্ঞাপনের কনভার্সন পরিমাপ এবং আপনার সম্মতিতে অ্যানালিটিক্স), মেটা (শুধু আপনার সম্মতিতে, আমাদের বিজ্ঞাপন মাপতে ও উপযুক্ত মানুষকে দেখাতে), Cloudinary (ছবি ও আপলোড করা ফাইল), বিকাশ, নগদ ও রকেট (পেমেন্ট), আমাদের ইমেইল ও হোস্টিং সেবাদাতা। আপনার আপলোড করা পিডিএফ আমাদের সার্ভার পড়তে না পারলে লেখা পড়ার একটি সেবা (pdftxt.dev) সেটি পড়ে দিতে পারে।",
+            "শেয়ার লিংক তৈরি করলে তবেই আপনার সিভি পাবলিক হয়। শেয়ারিং বন্ধ না করা পর্যন্ত লিংকটি যার কাছে আছে সে সিভি দেখতে পারবে। যারা এই সাইট চালান, তারা সেভ করা সিভি খুলতে পারেন, যেমন আপনি সাহায্য চাইলে।",
           ],
         },
         {
           heading: "নিয়োগকর্তাদের সিভি স্ক্রিনিং",
           paragraphs: [
-            "যেসব নিয়োগকর্তা স্ক্রিনিংয়ের জন্য প্রার্থীদের সিভি আপলোড করেন, তাদের আইনসংগত কারণ ও প্রার্থীদের সম্মতি থাকতে হবে। আপলোড করা সিভি শুধু মিলের নম্বর হিসাবের জন্য ব্যবহার করি, শুধু নম্বর ও ছোট নোট রাখি (সিভি নিজে কখনো নয়) এবং প্রতিটি স্ক্রিনিং ৩০ দিন পর মুছে ফেলি।",
+            "যেসব নিয়োগকর্তা স্ক্রিনিংয়ের জন্য প্রার্থীদের সিভি আপলোড করেন, তাদের আইনসংগত কারণ ও প্রার্থীদের সম্মতি থাকতে হবে। আপলোড করা সিভি শুধু মিলের নম্বর হিসাবের জন্য ব্যবহার করি, শুধু প্রার্থীর নাম, ফাইলের নাম, নম্বর ও ছোট নোট রাখি (মূল সিভি কখনো নয়) এবং প্রতিটি স্ক্রিনিং ৩০ দিন পর মুছে ফেলি।",
           ],
         },
         {
           heading: "কতদিন তথ্য রাখি",
           bullets: [
-            "আপনার অ্যাকাউন্ট, সিভি ও অর্ডার: আপনি মুছে ফেলা বা অ্যাকাউন্ট মুছতে বলা পর্যন্ত।",
+            "আপনার সিভি, কভার লেটার ও রিভিউ: আপনি মুছে ফেলা বা অ্যাকাউন্ট মুছতে বলা পর্যন্ত। তবে আপলোড করা সিভি ফাইল বা প্রোফাইল ছবি এর পরেও আমাদের ফাইল রাখার সেবা Cloudinary-তে থেকে যেতে পারে। ফাইলের নামসহ আমাদের লিখলে সেটিও মুছে দেব।",
+            "আপনার অ্যাকাউন্ট ও অর্ডার: আপনি অ্যাকাউন্ট মুছতে বলা পর্যন্ত।",
             "কার্যকলাপের রেকর্ড: ১৮০ দিন।",
             "পেমেন্টের রেকর্ড: হিসাবের জন্য আইন যতদিন রাখতে বলে।",
             "সিভি স্ক্রিনিং: ৩০ দিন।",
@@ -173,6 +205,7 @@ export const LEGAL: Record<LegalSlug, Record<Lang, LegalDoc>> = {
           heading: "Your content",
           paragraphs: [
             "You own the CVs and other content you create. You let us store and process it only to provide the service to you. Only add information that is true and that you have the right to share.",
+            "If you write a review, it must be about your own experience, one per account, without contact details or links. We show it publicly with the name you choose, and may hide it if it is spam, abusive, shares private information or isn't genuine.",
           ],
         },
         {
@@ -194,7 +227,7 @@ export const LEGAL: Record<LegalSlug, Record<Lang, LegalDoc>> = {
         {
           heading: "Extras and services",
           paragraphs: [
-            "Credit packs (watermark-free PDFs, AI requests, CV screenings) are added when your payment is confirmed. Services done by people, such as CV reviews, are delivered by email and in My orders; delivery times are our target, and we'll tell you if something delays an order.",
+            "Credit packs (watermark-free PDFs, AI requests, CV screenings) are added when your payment is confirmed. When we offer services done by people, such as CV reviews, they are delivered in My orders; delivery times are our target, and we'll tell you if something delays an order.",
           ],
         },
         {
@@ -239,7 +272,10 @@ export const LEGAL: Record<LegalSlug, Record<Lang, LegalDoc>> = {
         },
         {
           heading: "আপনার কনটেন্ট",
-          paragraphs: ["আপনার তৈরি সিভি ও অন্যান্য কনটেন্টের মালিক আপনি। শুধু আপনাকে সেবা দেওয়ার জন্য আমরা তা সংরক্ষণ ও প্রক্রিয়া করি। শুধু সত্য তথ্য দিন, যা শেয়ার করার অধিকার আপনার আছে।"],
+          paragraphs: [
+            "আপনার তৈরি সিভি ও অন্যান্য কনটেন্টের মালিক আপনি। শুধু আপনাকে সেবা দেওয়ার জন্য আমরা তা সংরক্ষণ ও প্রক্রিয়া করি। শুধু সত্য তথ্য দিন, যা শেয়ার করার অধিকার আপনার আছে।",
+            "রিভিউ লিখলে তা আপনার নিজের অভিজ্ঞতা নিয়ে হতে হবে, এক অ্যাকাউন্ট থেকে একটি, যোগাযোগের তথ্য বা লিংক ছাড়া। আপনার বেছে নেওয়া নামসহ আমরা তা সবাইকে দেখাই। স্প্যাম, গালাগালি, কারও ব্যক্তিগত তথ্য থাকলে বা আসল না হলে রিভিউ লুকাতে পারি।",
+          ],
         },
         {
           heading: "এআই পরামর্শ",
@@ -257,7 +293,7 @@ export const LEGAL: Record<LegalSlug, Record<Lang, LegalDoc>> = {
         },
         {
           heading: "এক্সট্রা ও সার্ভিস",
-          paragraphs: ["ক্রেডিট প্যাক (ওয়াটারমার্ক ছাড়া পিডিএফ, এআই রিকোয়েস্ট, সিভি স্ক্রিনিং) পেমেন্ট নিশ্চিত হলে যোগ হয়। মানুষের করা সার্ভিস, যেমন সিভি রিভিউ, ইমেইলে ও আমার অর্ডার পাতায় ডেলিভারি হয়; ডেলিভারির সময় আমাদের লক্ষ্য, দেরি হলে আমরা জানাব।"],
+          paragraphs: ["ক্রেডিট প্যাক (ওয়াটারমার্ক ছাড়া পিডিএফ, এআই রিকোয়েস্ট, সিভি স্ক্রিনিং) পেমেন্ট নিশ্চিত হলে যোগ হয়। মানুষের করা সার্ভিস, যেমন সিভি রিভিউ, যখন চালু থাকে তখন আমার অর্ডার পাতায় ডেলিভারি হয়; ডেলিভারির সময় আমাদের লক্ষ্য, দেরি হলে আমরা জানাব।"],
         },
         {
           heading: "নিয়োগকর্তাদের সিভি স্ক্রিনিং",

@@ -3,13 +3,13 @@ import type { GuideBody } from "./types";
 const body: GuideBody = {
   en: {
     lead:
-      "You don't need to hunt for a CV format PDF or Word file and edit someone else's CV by hand. Copy the free CV sample below, or type your details into a free template on AI CV Builder BD and download your own CV as a PDF in a few minutes, even on your phone. A PDF looks exactly the same on every phone and computer, Bangla text included.",
+      "You don't need to hunt for a CV format PDF or Word file and edit someone else's CV by hand. Copy the free CV sample below, or type your details into a free template on AI CV Builder BD and download your own CV as a PDF, even on your phone. A PDF looks exactly the same on every phone and computer, Bangla text included.",
     sections: [
       {
         heading: "Why a downloaded CV format file is a poor start",
         paragraphs: [
           "Most \"CV format PDF download\" and \"CV format Word file\" pages offer a file filled with someone else's details. A PDF can't be edited easily, and a Word file often breaks its layout when you edit it on a phone. Many of these sites are auto-generated pages with broken Bangla fonts, outdated layouts or ads.",
-          "It is faster and safer to start from a structure you understand, fill in your own details once, and let a builder create a clean PDF. You can then reuse the same details for every job and update them in seconds.",
+          "It is faster and safer to start from a structure you understand, fill in your own details once, and let a builder create a clean PDF. You can then reuse the same details for every job and change only what is different.",
         ],
       },
       {
@@ -64,7 +64,7 @@ const body: GuideBody = {
         heading: "PDF or Word: which file should you send?",
         bullets: [
           "Send a PDF unless the circular or recruiter asks for Word (.doc or .docx). A PDF keeps your layout, fonts and photo exactly as you designed them.",
-          "PDFs from AI CV Builder BD include a hidden text layer, so the text stays searchable for recruiters and job portals.",
+          "PDFs of English CVs from AI CV Builder BD include a hidden text layer, so recruiters and job portals can search the text. For a Bangla CV, choose Print in the download window and save as PDF to get searchable text.",
           "Keep the file small, and check the upload limit on the job portal before you apply.",
           "If an employer insists on Word, copy the text from your CV into a simple Word document. AI CV Builder BD downloads PDF files only.",
           "Never send a phone photo or a scan of a printed CV. It looks unprofessional and software can't read it.",
@@ -79,20 +79,20 @@ const body: GuideBody = {
       { q: "What is a simple CV format for a job?", a: "Contact details, career objective or summary, work experience, education with GPA/CGPA, skills, languages, personal details and references, on 1–2 pages. The sample on this page follows that format." },
     ],
     cta: {
-      title: "Get your CV as a PDF in 10 minutes",
+      title: "Get your own CV as a PDF",
       text: "Pick a free template, fill in your details in Bangla or English, and download a clean PDF that looks the same on every device.",
       button: "Make my CV PDF",
     },
   },
   bn: {
     lead:
-      "সিভি ফরমেট pdf বা Word ফাইল খুঁজে অন্যের সিভি হাতে এডিট করার দরকার নেই। নিচের ফ্রি সিভি নমুনাটি দেখে লিখুন, অথবা এআই সিভি বিল্ডার বিডির ফ্রি টেমপ্লেটে নিজের তথ্য দিয়ে কয়েক মিনিটেই নিজের সিভি পিডিএফ ডাউনলোড করুন, মোবাইল দিয়েও। পিডিএফ যেকোনো ফোন বা কম্পিউটারে হুবহু একই রকম দেখায়, বাংলা লেখাসহ।",
+      "সিভি ফরমেট pdf বা Word ফাইল খুঁজে অন্যের সিভি হাতে এডিট করার দরকার নেই। নিচের ফ্রি সিভি নমুনাটি দেখে লিখুন, অথবা এআই সিভি বিল্ডার বিডির ফ্রি টেমপ্লেটে নিজের তথ্য দিয়ে নিজের সিভি পিডিএফ ডাউনলোড করুন, মোবাইল দিয়েও। পিডিএফ যেকোনো ফোন বা কম্পিউটারে হুবহু একই রকম দেখায়, বাংলা লেখাসহ।",
     sections: [
       {
         heading: "ডাউনলোড করা সিভি ফরমেট ফাইল কেন ভালো শুরু নয়",
         paragraphs: [
           "\"সিভি ফরমেট pdf ডাউনলোড\" বা \"সিভি ফরমেট Word ফাইল\" লিখে খুঁজলে বেশিরভাগ সাইট অন্য কারও তথ্যসহ একটি ফাইল দেয়। পিডিএফ সহজে এডিট করা যায় না, আর মোবাইলে Word ফাইল এডিট করলে প্রায়ই ডিজাইন ভেঙে যায়। এসব সাইটের অনেকগুলোতে বাংলা ফন্ট ভাঙা, পুরনো ডিজাইন বা বিজ্ঞাপনে ভরা থাকে।",
-          "তার চেয়ে সিভির কাঠামোটা বুঝে নিয়ে নিজের তথ্য একবার লিখে রাখা, আর বিল্ডার দিয়ে পরিষ্কার পিডিএফ বানানো দ্রুত ও নিরাপদ। পরে প্রতিটি চাকরির জন্য একই তথ্য কয়েক সেকেন্ডে আপডেট করে নিতে পারবেন।",
+          "তার চেয়ে সিভির কাঠামোটা বুঝে নিয়ে নিজের তথ্য একবার লিখে রাখা, আর বিল্ডার দিয়ে পরিষ্কার পিডিএফ বানানো দ্রুত ও নিরাপদ। পরে প্রতিটি চাকরির জন্য একই তথ্য থেকে শুধু দরকারি জায়গাটুকু বদলে নিতে পারবেন।",
         ],
       },
       {
@@ -147,7 +147,7 @@ const body: GuideBody = {
         heading: "পিডিএফ নাকি Word: কোন ফাইল পাঠাবেন?",
         bullets: [
           "বিজ্ঞপ্তি বা নিয়োগকর্তা Word (.doc বা .docx) না চাইলে পিডিএফ পাঠান। পিডিএফে আপনার ডিজাইন, ফন্ট ও ছবি হুবহু একই থাকে।",
-          "এআই সিভি বিল্ডার বিডির পিডিএফে লুকানো টেক্সট লেয়ার থাকে, তাই নিয়োগকর্তা ও জব পোর্টাল লেখা খুঁজে পড়তে পারে।",
+          "এআই সিভি বিল্ডার বিডিতে ইংরেজি সিভির পিডিএফে লুকানো টেক্সট লেয়ার থাকে, তাই নিয়োগকর্তা ও জব পোর্টাল লেখা খুঁজে পড়তে পারে। বাংলা সিভিতেও এমন লেখা পেতে ডাউনলোডের জানালায় প্রিন্ট বেছে নিয়ে পিডিএফ হিসেবে সেভ করুন।",
           "ফাইলের সাইজ ছোট রাখুন, আর আবেদনের আগে জব পোর্টালের আপলোড সীমা দেখে নিন।",
           "নিয়োগকর্তা Word চাইলেই কেবল সিভির লেখা কপি করে একটি সাধারণ Word ফাইলে বসিয়ে দিন। এআই সিভি বিল্ডার বিডি শুধু পিডিএফ ডাউনলোড দেয়।",
           "প্রিন্ট করা সিভির ছবি বা স্ক্যান কখনো পাঠাবেন না। এটি অপেশাদার দেখায় এবং সফটওয়্যার তা পড়তে পারে না।",
@@ -162,7 +162,7 @@ const body: GuideBody = {
       { q: "চাকরির জন্য সহজ সিভি ফরমেট কোনটি?", a: "যোগাযোগের তথ্য, ক্যারিয়ার অবজেক্টিভ বা সারসংক্ষেপ, কাজের অভিজ্ঞতা, GPA/CGPA-সহ শিক্ষাগত যোগ্যতা, দক্ষতা, ভাষা, ব্যক্তিগত তথ্য ও রেফারেন্স, ১–২ পৃষ্ঠায়। এই পাতার নমুনাটি এই ফরমেটেই।" },
     ],
     cta: {
-      title: "১০ মিনিটে নিজের সিভি পিডিএফ পান",
+      title: "নিজের সিভি পিডিএফ হিসেবে নিন",
       text: "একটি ফ্রি টেমপ্লেট বাছুন, বাংলা বা ইংরেজিতে তথ্য দিন, আর সব ডিভাইসে একই রকম দেখায় এমন পরিষ্কার পিডিএফ ডাউনলোড করুন।",
       button: "সিভি পিডিএফ বানান",
     },

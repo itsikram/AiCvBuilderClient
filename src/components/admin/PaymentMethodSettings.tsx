@@ -74,6 +74,9 @@ function WalletNumber({ saved, onEdit }: { saved: MethodSettings; onEdit: () => 
         <Badge variant={saved.enabled ? "success" : "secondary"}>{saved.enabled ? "At checkout" : saved.number ? "Off" : "Not set up"}</Badge>
       </div>
       <p className={saved.number ? "mt-2 text-lg font-semibold tabular-nums" : "mt-2 text-lg text-muted"}>{saved.number || "No number yet"}</p>
+      {saved.number && (
+        <p className="text-sm">{saved.accountName ? `Name shown: ${saved.accountName}` : <span className="text-amber-700 dark:text-amber-400">No account name yet: customers can't check who they're paying</span>}</p>
+      )}
       <p className="mb-3 text-sm text-muted">{saved.number ? ACCOUNT_LABELS[saved.accountType] : `Customers can't pay with ${saved.name}`}</p>
       <Button
         size="sm"
@@ -97,12 +100,13 @@ function NumberDialog({ saved, onClose }: { saved: MethodSettings; onClose: () =
 
   const save = useMutation({
     mutationFn: async () => {
-      const { number, accountType, instructions, enabled } = draft;
-      return (await api.put(`/admin/payment-methods/${saved.method}`, { number, accountType, instructions, enabled })).data.data as MethodSettings[];
+      const { number, accountType, accountName, instructions, enabled } = draft;
+      return (await api.put(`/admin/payment-methods/${saved.method}`, { number, accountType, accountName, instructions, enabled })).data.data as MethodSettings[];
     },
     onSuccess: (data) => {
       queryClient.setQueryData(PAYMENT_METHODS_KEY, data);
       queryClient.invalidateQueries({ queryKey: ["payment-methods"] });
+      queryClient.invalidateQueries({ queryKey: ["public-config"] });
       toast.add(`${saved.name} ${draft.enabled ? "saved; customers can pay with it now" : "saved; it is off at checkout"}`, "success");
       onClose();
     },
@@ -150,6 +154,22 @@ function NumberDialog({ saved, onClose }: { saved: MethodSettings; onClose: () =
             aria-invalid={save.isError}
             aria-describedby={save.isError ? `${id}-error` : undefined}
           />
+        </div>
+        <div className="space-y-1.5">
+          <label htmlFor={`${id}-name`} className="text-sm font-medium">
+            Account name (optional)
+          </label>
+          <Input
+            id={`${id}-name`}
+            value={draft.accountName ?? ""}
+            onChange={(event) => setDraft({ ...draft, accountName: event.target.value })}
+            maxLength={80}
+            autoComplete="off"
+            aria-describedby={`${id}-name-help`}
+          />
+          <p id={`${id}-name-help`} className="text-xs text-muted">
+            The name this {saved.name} account is registered to. Checkout shows it, so customers can see who they're sending money to.
+          </p>
         </div>
         <div className="space-y-1.5">
           <label htmlFor={`${id}-type`} className="text-sm font-medium">

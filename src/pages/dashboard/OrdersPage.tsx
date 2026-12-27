@@ -6,7 +6,9 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import api from "@/lib/api";
-import { formatCurrency } from "@/lib/utils";
+import { useMyPayments } from "@/lib/myPayments";
+import { productText } from "@/lib/productText";
+import { taka } from "@/lib/utils";
 import type { Order } from "@/types";
 
 const TONE: Record<Order["status"], "secondary" | "success" | "outline" | "default"> = {
@@ -24,7 +26,9 @@ export default function OrdersPage() {
     queryKey: ["my-orders"],
     queryFn: async () => (await api.get("/payments/orders")).data.data as Order[],
   });
-  const date = (iso: string) => new Date(iso).toLocaleDateString(i18n.language === "bn" ? "bn-BD" : undefined);
+  // Follows payments being checked; an approval refreshes this list
+  useMyPayments();
+  const date = (iso: string) => new Date(iso).toLocaleDateString(i18n.language === "bn" ? "bn-BD" : "en-GB", { dateStyle: "medium" });
 
   return (
     <div className="max-w-3xl space-y-6">
@@ -49,14 +53,22 @@ export default function OrdersPage() {
               <CardContent className="space-y-2 pt-6">
                 <div className="flex flex-wrap items-start justify-between gap-2">
                   <div>
-                    <p className="font-semibold">{order.product.name}</p>
+                    <p className="font-semibold">{productText(order.product, i18n.language).name}</p>
                     <p className="text-sm text-muted">
-                      {formatCurrency(order.amount)} · {date(order.createdAt)}
+                      {taka(order.amount, i18n.language)} · {date(order.createdAt)}
                     </p>
                   </div>
                   <Badge variant={TONE[order.status]}>{t(`orders.status.${order.status}`)}</Badge>
                 </div>
                 {order.status === "awaiting_payment" && <p className="text-sm text-muted">{t("orders.awaitingHelp")}</p>}
+                {order.status === "cancelled" && (
+                  <p className="text-sm">
+                    {t("orders.cancelledHelp")}{" "}
+                    <Link to="/dashboard/billing#payments" className="text-primary underline underline-offset-2">
+                      {t("orders.seePayments")}
+                    </Link>
+                  </p>
+                )}
                 {order.notes && <p className="text-sm text-muted">“{order.notes}”</p>}
                 {order.status === "delivered" && order.deliveryMessage && (
                   <div className="rounded-lg bg-secondary/50 p-3">

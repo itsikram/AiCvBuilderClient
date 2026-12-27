@@ -5,7 +5,7 @@ import type { GuideBody } from "./types";
 const body: GuideBody = {
   en: {
     lead:
-      "A CV writing service is worth paying for when your career is complicated, the job is senior or abroad, or you truly have no time. For most fresher and mid-level applications in Bangladesh, you can get the same result yourself in about 30 minutes with an AI CV builder: the Bangladeshi format is built in, AI writes the hard sentences from your own facts, and an ATS check shows what to fix. That costs nothing on the Free plan, or from ৳39 to ৳99 for a clean PDF and the full set of AI tools.",
+      "A CV writing service is worth paying for when your career is complicated, the job is senior or abroad, or you truly have no time. For most fresher and mid-level applications in Bangladesh, you can do it yourself with an AI CV builder: the Bangladeshi format is built in, and AI drafts the hard sentences from your own facts. That costs nothing on the Free plan. A PDF without our small line costs ৳39, and 7 days of Premium, with the ATS checker and AI cover letters, costs ৳99.",
     sections: [
       {
         heading: "What a CV writing service actually does",
@@ -48,8 +48,8 @@ const body: GuideBody = {
       {
         heading: "The do-it-yourself option: an AI CV builder",
         paragraphs: [
-          "An AI CV builder covers most of what you would pay a writer for. In AI CV Builder BD you fill in a form with your education, experience and skills, and the AI turns them into a career objective, a professional summary and results-first bullet points. It works only from the facts you give, so nothing is invented, and you approve every line.",
-          "The Bangladeshi parts are already there: SSC, HSC, Honours and Masters with GPA or CGPA, optional personal details, references and a photo. You choose a Bangladeshi, government-style, ATS or international template, in English or Bangla, and download a PDF that matches the preview. You keep the CV in your account, so the next update takes two minutes and costs nothing.",
+          "An AI CV builder covers most of what you would pay a writer for. In AI CV Builder BD you fill in a form with your education, experience and skills, and the AI turns them into a career objective, a professional summary and results-first bullet points. It is told to work only from the facts you give, and you check and approve every line.",
+          "The Bangladeshi parts are already there: SSC, HSC, Honours and Masters with GPA or CGPA, optional personal details, references and a photo. You choose a Bangladeshi, government-style, ATS or international template, in English or Bangla, and download a PDF that matches the preview. You keep the CV in your account, so you can update it yourself later at no cost.",
         ],
       },
       {
@@ -101,13 +101,13 @@ const body: GuideBody = {
     ],
     cta: {
       title: "Try it yourself before you pay a writer",
-      text: "Build your CV free in about 30 minutes with AI writing help and Bangladeshi formats. If you still want a writer, you will have a solid draft to give them.",
+      text: "Build your CV free with AI writing help and Bangladeshi formats. If you still want a writer, you will have a solid draft to give them.",
       button: "Create my CV free",
     },
   },
   bn: {
     lead:
-      "ক্যারিয়ার জটিল হলে, পদ সিনিয়র বা বিদেশের হলে, অথবা সত্যিই সময় না থাকলে সিভি রাইটিং সার্ভিসে টাকা খরচ করা যুক্তিসঙ্গত। তবে বাংলাদেশে ফ্রেশার ও মাঝারি পর্যায়ের বেশিরভাগ আবেদনের জন্য এআই সিভি বিল্ডার দিয়ে প্রায় ৩০ মিনিটে নিজেই একই ফল পাওয়া যায়: বাংলাদেশি ফরমেট আগে থেকেই আছে, আপনার দেওয়া তথ্য থেকে কঠিন বাক্যগুলো এআই লিখে দেয়, আর ATS চেক দেখায় কী ঠিক করতে হবে। ফ্রি প্ল্যানে এতে কোনো খরচ নেই, আর পরিষ্কার পিডিএফ ও সব এআই টুলের জন্য ৩৯ থেকে ৯৯ টাকা।",
+      "ক্যারিয়ার জটিল হলে, পদ সিনিয়র বা বিদেশের হলে, অথবা সত্যিই সময় না থাকলে সিভি রাইটিং সার্ভিসে টাকা খরচ করা যুক্তিসঙ্গত। তবে বাংলাদেশে ফ্রেশার ও মাঝারি পর্যায়ের বেশিরভাগ আবেদনের জন্য এআই সিভি বিল্ডার দিয়ে কাজটি নিজেই করতে পারেন: বাংলাদেশি ফরমেট আগে থেকেই আছে, আর আপনার দেওয়া তথ্য থেকে কঠিন বাক্যগুলোর খসড়া এআই লিখে দেয়। ফ্রি প্ল্যানে এতে কোনো খরচ নেই। আমাদের ছোট লাইনটি ছাড়া একটি পিডিএফ ৩৯ টাকা, আর ATS চেকার ও এআই কভার লেটারসহ ৭ দিনের প্রিমিয়াম ৯৯ টাকা।",
     sections: [
       {
         heading: "সিভি রাইটিং সার্ভিস আসলে কী করে",
@@ -150,8 +150,8 @@ const body: GuideBody = {
       {
         heading: "নিজে করার উপায়: এআই সিভি বিল্ডার",
         paragraphs: [
-          "যে কাজের জন্য রাইটারকে টাকা দিতেন, তার বেশিরভাগই এআই সিভি বিল্ডারে হয়ে যায়। এআই সিভি বিল্ডার বিডিতে শিক্ষা, অভিজ্ঞতা ও দক্ষতা দিয়ে একটি ফর্ম পূরণ করুন, আর এআই তা থেকে ক্যারিয়ার অবজেক্টিভ, প্রফেশনাল সামারি ও ফলাফলভিত্তিক বুলেট পয়েন্ট লিখে দেবে। এটি শুধু আপনার দেওয়া তথ্য থেকে কাজ করে, তাই বানানো কিছু যোগ হয় না, আর প্রতিটি লাইন আপনিই অনুমোদন করেন।",
-          "বাংলাদেশি অংশগুলো আগে থেকেই আছে: GPA বা CGPA-সহ এসএসসি, এইচএসসি, অনার্স ও মাস্টার্স, ঐচ্ছিক ব্যক্তিগত তথ্য, রেফারেন্স ও ছবি। বাংলাদেশি, সরকারি ধাঁচের, ATS বা আন্তর্জাতিক টেমপ্লেট বেছে নিন, বাংলা বা ইংরেজিতে, আর প্রিভিউয়ের মতোই পিডিএফ ডাউনলোড করুন। সিভি আপনার অ্যাকাউন্টে থেকে যায়, তাই পরের আপডেটে দুই মিনিট লাগে, খরচ লাগে না।",
+          "যে কাজের জন্য রাইটারকে টাকা দিতেন, তার বেশিরভাগই এআই সিভি বিল্ডারে হয়ে যায়। এআই সিভি বিল্ডার বিডিতে শিক্ষা, অভিজ্ঞতা ও দক্ষতা দিয়ে একটি ফর্ম পূরণ করুন, আর এআই তা থেকে ক্যারিয়ার অবজেক্টিভ, প্রফেশনাল সামারি ও ফলাফলভিত্তিক বুলেট পয়েন্ট লিখে দেবে। শুধু আপনার দেওয়া তথ্য থেকে কাজ করতে এআই-কে বলা আছে, আর প্রতিটি লাইন আপনিই দেখে অনুমোদন করেন।",
+          "বাংলাদেশি অংশগুলো আগে থেকেই আছে: GPA বা CGPA-সহ এসএসসি, এইচএসসি, অনার্স ও মাস্টার্স, ঐচ্ছিক ব্যক্তিগত তথ্য, রেফারেন্স ও ছবি। বাংলাদেশি, সরকারি ধাঁচের, ATS বা আন্তর্জাতিক টেমপ্লেট বেছে নিন, বাংলা বা ইংরেজিতে, আর প্রিভিউয়ের মতোই পিডিএফ ডাউনলোড করুন। সিভি আপনার অ্যাকাউন্টে থেকে যায়, তাই পরে নিজেই আপডেট করতে পারবেন, কোনো খরচ ছাড়াই।",
         ],
       },
       {
@@ -203,7 +203,7 @@ const body: GuideBody = {
     ],
     cta: {
       title: "রাইটারকে টাকা দেওয়ার আগে নিজে চেষ্টা করুন",
-      text: "এআই লেখার সাহায্য ও বাংলাদেশি ফরমেটে প্রায় ৩০ মিনিটে ফ্রিতে সিভি তৈরি করুন। এরপরও রাইটার লাগলে তাঁকে দেওয়ার মতো একটি ভালো খসড়া আপনার হাতে থাকবে।",
+      text: "এআই লেখার সাহায্য ও বাংলাদেশি ফরমেটে ফ্রিতে সিভি তৈরি করুন। এরপরও রাইটার লাগলে তাঁকে দেওয়ার মতো একটি ভালো খসড়া আপনার হাতে থাকবে।",
       button: "ফ্রিতে সিভি তৈরি করুন",
     },
   },

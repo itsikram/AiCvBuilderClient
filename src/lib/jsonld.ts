@@ -25,9 +25,9 @@ const FEATURES: Record<Lang, string[]> = {
     "AI CV builder",
     "Free CV builder online",
     "Online CV maker",
-    "AI ATS checker with score and missing keywords",
+    "AI ATS checker with score and missing keywords (Premium)",
     "AI writing help for career objective and experience",
-    "AI cover letter generator",
+    "AI cover letter generator (Premium)",
     "Bangladeshi, ATS and international CV templates",
     "CV in Bangla and English",
     "PDF download",
@@ -36,9 +36,9 @@ const FEATURES: Record<Lang, string[]> = {
     "এআই সিভি বিল্ডার",
     "ফ্রি অনলাইন সিভি বিল্ডার",
     "অনলাইন সিভি মেকার",
-    "স্কোর ও অনুপস্থিত কিওয়ার্ডসহ এআই ATS চেকার",
+    "স্কোর ও অনুপস্থিত কিওয়ার্ডসহ এআই ATS চেকার (প্রিমিয়াম)",
     "ক্যারিয়ার অবজেক্টিভ ও অভিজ্ঞতা লিখতে এআই সাহায্য",
-    "এআই কভার লেটার জেনারেটর",
+    "এআই কভার লেটার জেনারেটর (প্রিমিয়াম)",
     "বাংলাদেশি, ATS ও আন্তর্জাতিক সিভি টেমপ্লেট",
     "বাংলা ও ইংরেজিতে সিভি",
     "পিডিএফ ডাউনলোড",
@@ -46,8 +46,9 @@ const FEATURES: Record<Lang, string[]> = {
 };
 
 /**
- * `socialLinks` are the profiles set in Admin -> Page Content (home page). As `sameAs` they tell
- * Google these profiles (Facebook above all, in Bangladesh) belong to this organisation.
+ * `socialLinks` are the profiles set in Admin -> Page Content (home page), from usePageContent(), which
+ * leaves out the made-up sample profiles older admin screens saved. As `sameAs` they tell Google these
+ * profiles (Facebook above all, in Bangladesh) belong to this organisation.
  */
 export const organizationLd = (socialLinks: Array<{ url: string }> = []) => {
   const sameAs = [...new Set(socialLinks.map((link) => link.url?.trim()).filter((url) => /^https?:\/\//i.test(url ?? "")))];
@@ -119,8 +120,8 @@ export const webApplicationLd = (lang: Lang) => ({
   alternateName: lang === "bn" ? SITE_NAME : SITE_NAME_BN,
   description:
     lang === "bn"
-      ? "বাংলাদেশের চাকরিপ্রার্থীদের জন্য ফ্রি এআই সিভি বিল্ডার, অনলাইন সিভি মেকার ও এআই ATS চেকার।"
-      : "Free AI CV builder online, CV maker and AI ATS checker for job seekers in Bangladesh.",
+      ? "বাংলাদেশের চাকরিপ্রার্থীদের জন্য এআই সিভি বিল্ডার ও অনলাইন সিভি মেকার, ফ্রি প্ল্যানসহ। এআই ATS চেকার প্রিমিয়ামের অংশ।"
+      : "AI CV builder and online CV maker for job seekers in Bangladesh, with a free plan. The AI ATS checker is part of Premium.",
   url: absoluteUrl(lang === "bn" ? "/bn" : "/"),
   image: absoluteUrl("/og-image.jpg"),
   screenshot: absoluteUrl("/samples/experienced-cv-sample.webp"),

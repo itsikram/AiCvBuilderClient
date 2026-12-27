@@ -26,9 +26,11 @@ import {
   PanelLeftOpen,
   Settings,
   Shield,
+  Star,
   Users,
   X,
 } from "lucide-react";
+import { signOut } from "@/lib/signOut";
 import { useAuthStore } from "@/store/authStore";
 import { Button } from "@/components/ui/button";
 import { SEO } from "@/components/seo/SEO";
@@ -45,6 +47,8 @@ interface NavItem {
   waitingOrders?: boolean;
   /** Shows the number of contact-form messages not yet handled */
   openMessages?: boolean;
+  /** Shows the number of customer reviews waiting to be checked */
+  pendingReviews?: boolean;
 }
 
 const navGroups: Array<{ title: string; items: NavItem[] }> = [
@@ -63,6 +67,7 @@ const navGroups: Array<{ title: string; items: NavItem[] }> = [
       { to: "/admin/resumes", label: "All CVs", icon: FileUser },
       { to: "/admin/activity", label: "User activity", icon: Activity },
       { to: "/admin/contact-messages", label: "Contact messages", icon: Mail, openMessages: true },
+      { to: "/admin/reviews", label: "Reviews", icon: Star, pendingReviews: true },
       { to: "/admin/plans", label: "Subscription plans", icon: DollarSign },
     ],
   },
@@ -114,7 +119,7 @@ const initials = (name?: string) =>
 export function AdminLayout() {
   const location = useLocation();
   const navigate = useNavigate();
-  const { user, logout } = useAuthStore();
+  const { user } = useAuthStore();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [collapsed, setCollapsed] = useState(readCollapsed);
   const closeButton = useRef<HTMLButtonElement>(null);
@@ -139,6 +144,12 @@ export function AdminLayout() {
     refetchInterval: 60_000,
   });
   const openMessagesCount = messages.data?.open ?? 0;
+  const reviews = useQuery({
+    queryKey: ["admin-reviews", "pending-count"],
+    queryFn: async () => (await api.get("/admin/reviews?status=pending")).data.data as { pending: number },
+    refetchInterval: 60_000,
+  });
+  const pendingReviewsCount = reviews.data?.pending ?? 0;
 
   const current = allItems.find((item) => isActive(location.pathname, item.to));
 
@@ -229,7 +240,7 @@ export function AdminLayout() {
                 <ul className="space-y-1">
                   {group.items.map((item) => {
                     const active = isActive(location.pathname, item.to);
-                    const badge = item.pendingPayments ? pendingCount : item.waitingOrders ? waitingCount : item.openMessages ? openMessagesCount : 0;
+                    const badge = item.pendingPayments ? pendingCount : item.waitingOrders ? waitingCount : item.openMessages ? openMessagesCount : item.pendingReviews ? pendingReviewsCount : 0;
                     return (
                       <li key={item.to}>
                         <Link
@@ -293,7 +304,7 @@ export function AdminLayout() {
                 size="icon"
                 className={cn("shrink-0 text-slate-400 hover:bg-white/10 hover:text-white", rail && "lg:hidden")}
                 onClick={() => {
-                  logout();
+                  signOut();
                   navigate("/");
                 }}
                 aria-label="Log out"

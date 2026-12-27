@@ -9,7 +9,7 @@ const body: GuideBody = {
         heading: "What the AI cover letter generator does",
         bullets: [
           "Writes a complete cover letter for one specific job, not a generic template with blanks.",
-          "Uses only the facts in the CV you choose, so it does not invent jobs, degrees or numbers.",
+          "Works from the facts in the CV you choose, and is told not to invent jobs, degrees or numbers.",
           "Reads job posts in English or Bangla, including long bdjobs-style circulars.",
           "Writes the letter in English or Bangla, whichever the employer expects.",
           "Lets you edit the draft on the page, then copy or print it.",
@@ -58,7 +58,7 @@ const body: GuideBody = {
         heading: "Cover letter generator price and free trial",
         paragraphs: [
           "AI cover letters are included in Premium, together with unlimited CVs, every template, watermark-free PDFs and the AI ATS checker. New accounts can try Premium free for a few days without entering payment details, which is enough time to write the letters for the jobs you are applying to now.",
-          "After the trial you stay on the Free plan unless you buy a pass. Premium passes do not renew by themselves, and you can pay with bKash, Nagad or Rocket. The pricing page lists the current pass prices.",
+          "After the trial you stay on the Free plan unless you buy a pass. Premium passes do not renew by themselves, and you can pay from a mobile wallet such as bKash. The pricing page lists the current pass prices.",
         ],
       },
     ],
@@ -73,7 +73,7 @@ const body: GuideBody = {
       },
       {
         q: "Will the AI make up experience I don't have?",
-        a: "It is built to use only what is in your CV and the job post. Still, read the letter before sending and fix anything that is not exactly true, because you are responsible for what you sign.",
+        a: "It is told to use only what is in your CV and the job post, but it can make mistakes. Read the letter before sending and fix anything that is not exactly true, because you are responsible for what you sign.",
       },
       {
         q: "Do I need a CV to generate a cover letter?",
@@ -89,8 +89,8 @@ const body: GuideBody = {
       },
     ],
     cta: {
-      title: "Write your cover letter in a minute",
-      text: "Create a free account, start your Premium trial and turn your CV and the job post into a letter you can send today.",
+      title: "Write a cover letter from your CV",
+      text: "Create a free account, start your Premium trial and turn your CV and the job post into a letter you can edit and send.",
       button: "Generate my cover letter",
     },
     app: {
@@ -99,7 +99,7 @@ const body: GuideBody = {
         "Cover letter drafted from your CV and the job post",
         "Letters in English or Bangla",
         "Reads English and Bangla job circulars",
-        "Uses only facts from your CV",
+        "Told to use only facts from your CV and the job post",
         "Edit, copy and print",
         "Saved cover letters",
       ],
@@ -113,7 +113,7 @@ const body: GuideBody = {
         heading: "এআই কভার লেটার জেনারেটর যা করে",
         bullets: [
           "ফাঁকা ঘরওয়ালা গড়পড়তা টেমপ্লেট নয়, নির্দিষ্ট একটি চাকরির জন্য সম্পূর্ণ কভার লেটার লেখে।",
-          "আপনার বেছে নেওয়া সিভির তথ্যই ব্যবহার করে, তাই বানিয়ে চাকরি, ডিগ্রি বা সংখ্যা লেখে না।",
+          "আপনার বেছে নেওয়া সিভির তথ্য থেকে লেখে, আর বানিয়ে চাকরি, ডিগ্রি বা সংখ্যা না লিখতে তাকে বলা আছে।",
           "বাংলা বা ইংরেজি বিজ্ঞপ্তি পড়তে পারে, বিডিজবস ধাঁচের লম্বা বিজ্ঞপ্তিও।",
           "নিয়োগদাতা যে ভাষা চান, বাংলা বা ইংরেজি, সেই ভাষায় চিঠি লেখে।",
           "খসড়া পাতাতেই সম্পাদনা করে কপি বা প্রিন্ট করা যায়।",
@@ -162,7 +162,7 @@ const body: GuideBody = {
         heading: "কভার লেটার জেনারেটরের মূল্য ও ফ্রি ট্রায়াল",
         paragraphs: [
           "এআই কভার লেটার প্রিমিয়ামের অংশ, সাথে থাকে যত খুশি সিভি, সব টেমপ্লেট, ওয়াটারমার্ক ছাড়া পিডিএফ ও এআই ATS চেকার। নতুন অ্যাকাউন্টে পেমেন্টের তথ্য ছাড়াই কয়েক দিন প্রিমিয়াম ফ্রি ব্যবহার করা যায়, এখন যেসব চাকরিতে আবেদন করছেন সেগুলোর চিঠি লেখার জন্য তা যথেষ্ট।",
-          "ট্রায়াল শেষে পাস না কিনলে আপনি ফ্রি প্ল্যানেই থাকবেন। প্রিমিয়াম পাস নিজে থেকে নবায়ন হয় না, আর বিকাশ, নগদ বা রকেটে পেমেন্ট করা যায়। পাসের বর্তমান মূল্য প্রাইসিং পাতায় আছে।",
+          "ট্রায়াল শেষে পাস না কিনলে আপনি ফ্রি প্ল্যানেই থাকবেন। প্রিমিয়াম পাস নিজে থেকে নবায়ন হয় না, আর বিকাশের মতো মোবাইল ওয়ালেট থেকে পেমেন্ট করা যায়। পাসের বর্তমান মূল্য প্রাইসিং পাতায় আছে।",
         ],
       },
     ],
@@ -177,7 +177,7 @@ const body: GuideBody = {
       },
       {
         q: "এআই কি এমন অভিজ্ঞতা লিখে দেবে যা আমার নেই?",
-        a: "এটি এমনভাবে তৈরি যে শুধু আপনার সিভি ও বিজ্ঞপ্তির তথ্যই ব্যবহার করে। তবু পাঠানোর আগে চিঠি পড়ুন এবং যা হুবহু সত্যি নয় তা ঠিক করুন, কারণ স্বাক্ষর আপনার, দায়ও আপনার।",
+        a: "শুধু আপনার সিভি ও বিজ্ঞপ্তির তথ্য ব্যবহার করতে এআই-কে বলা আছে, তবে ভুল হতে পারে। পাঠানোর আগে চিঠি পড়ুন এবং যা হুবহু সত্যি নয় তা ঠিক করুন, কারণ স্বাক্ষর আপনার, দায়ও আপনার।",
       },
       {
         q: "কভার লেটার তৈরি করতে কি সিভি লাগবে?",
@@ -193,8 +193,8 @@ const body: GuideBody = {
       },
     ],
     cta: {
-      title: "এক মিনিটে কভার লেটার লিখুন",
-      text: "ফ্রি অ্যাকাউন্ট খুলুন, প্রিমিয়াম ট্রায়াল শুরু করুন এবং সিভি ও বিজ্ঞপ্তি থেকে আজই পাঠানোর মতো চিঠি তৈরি করুন।",
+      title: "নিজের সিভি থেকে কভার লেটার লিখুন",
+      text: "ফ্রি অ্যাকাউন্ট খুলুন, প্রিমিয়াম ট্রায়াল শুরু করুন এবং সিভি ও বিজ্ঞপ্তি থেকে চিঠি তৈরি করুন। পাঠানোর আগে নিজের মতো করে সম্পাদনা করে নিন।",
       button: "কভার লেটার তৈরি করুন",
     },
     app: {
@@ -203,7 +203,7 @@ const body: GuideBody = {
         "সিভি ও বিজ্ঞপ্তি থেকে কভার লেটারের খসড়া",
         "বাংলা বা ইংরেজিতে চিঠি",
         "বাংলা ও ইংরেজি বিজ্ঞপ্তি পড়তে পারে",
-        "শুধু সিভির তথ্য ব্যবহার করে",
+        "শুধু সিভি ও বিজ্ঞপ্তির তথ্য ব্যবহার করতে এআই-কে বলা আছে",
         "সম্পাদনা, কপি ও প্রিন্ট",
         "সেভ করা কভার লেটার",
       ],

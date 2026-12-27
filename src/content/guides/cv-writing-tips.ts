@@ -32,7 +32,7 @@ const body: GuideBody = {
       {
         heading: "What an ATS-friendly CV means",
         paragraphs: [
-          "Many large employers and job portals use applicant tracking systems (ATS) that read the text of your CV. To be read correctly, use standard section headings (Experience, Education, Skills), avoid putting important text inside images, tables or text boxes, and include the exact skill names from the job post. Our templates marked ATS follow these rules.",
+          "Many large employers and job portals use applicant tracking systems (ATS) that read the text of your CV. To be read correctly, use standard section headings (Experience, Education, Skills), avoid putting important text inside images, tables or text boxes, and include the exact skill names from the job post. Our templates marked ATS use standard headings, and most of them have a single column.",
         ],
       },
     ],
@@ -40,7 +40,7 @@ const body: GuideBody = {
       { q: "How do I write a good career objective?", a: "Name the role, mention your strongest relevant qualification or skill, and say what you'll contribute, in 2–3 lines. Avoid generic phrases such as \"hard-working and sincere\"." },
       { q: "How long should my CV be?", a: "One page for freshers, and up to two pages for experienced professionals." },
       { q: "Should I use numbers in my CV?", a: "Yes, when they are true and you can explain them in an interview, for example team size, targets met or time saved. Never invent numbers." },
-      { q: "Can AI write my CV?", a: "AI can draft and polish wording quickly, but you should check every line for accuracy. Our AI never adds facts you didn't give it, and you approve each suggestion." },
+      { q: "Can AI write my CV?", a: "AI can draft and polish wording quickly, but you should check every line for accuracy. Our AI is told not to add facts you didn't give it, and you approve each suggestion." },
     ],
     cta: {
       title: "Write your CV with an AI assistant",
@@ -79,7 +79,7 @@ const body: GuideBody = {
       {
         heading: "ATS-বান্ধব সিভি মানে কী",
         paragraphs: [
-          "অনেক বড় প্রতিষ্ঠান ও জব পোর্টাল অ্যাপ্লিকেন্ট ট্র্যাকিং সিস্টেম (ATS) ব্যবহার করে, যা আপনার সিভির লেখা পড়ে। ঠিকভাবে পড়ানোর জন্য প্রচলিত শিরোনাম (Experience, Education, Skills) ব্যবহার করুন, জরুরি লেখা ছবি, টেবিল বা টেক্সট বক্সে রাখবেন না, এবং বিজ্ঞপ্তির দক্ষতার নাম হুবহু লিখুন। আমাদের ATS চিহ্নিত টেমপ্লেটগুলো এই নিয়ম মেনে তৈরি।",
+          "অনেক বড় প্রতিষ্ঠান ও জব পোর্টাল অ্যাপ্লিকেন্ট ট্র্যাকিং সিস্টেম (ATS) ব্যবহার করে, যা আপনার সিভির লেখা পড়ে। ঠিকভাবে পড়ানোর জন্য প্রচলিত শিরোনাম (Experience, Education, Skills) ব্যবহার করুন, জরুরি লেখা ছবি, টেবিল বা টেক্সট বক্সে রাখবেন না, এবং বিজ্ঞপ্তির দক্ষতার নাম হুবহু লিখুন। আমাদের ATS চিহ্নিত টেমপ্লেটে প্রচলিত শিরোনাম থাকে, আর বেশিরভাগই এক কলামের।",
         ],
       },
     ],
@@ -87,7 +87,7 @@ const body: GuideBody = {
       { q: "ভালো ক্যারিয়ার অবজেক্টিভ কীভাবে লিখব?", a: "পদের নাম, আপনার সবচেয়ে প্রাসঙ্গিক যোগ্যতা বা দক্ষতা এবং আপনি কী অবদান রাখবেন, ২–৩ লাইনে লিখুন। \"পরিশ্রমী ও আন্তরিক\" ধরনের সাধারণ কথা এড়িয়ে চলুন।" },
       { q: "সিভি কত পৃষ্ঠার হওয়া উচিত?", a: "ফ্রেশারদের এক পৃষ্ঠা, অভিজ্ঞদের সর্বোচ্চ দুই পৃষ্ঠা।" },
       { q: "সিভিতে কি সংখ্যা ব্যবহার করব?", a: "হ্যাঁ, যদি সত্য হয় এবং ইন্টারভিউতে ব্যাখ্যা করতে পারেন, যেমন টিমের আকার, অর্জিত টার্গেট বা বাঁচানো সময়। কখনো বানানো সংখ্যা দেবেন না।" },
-      { q: "এআই কি সিভি লিখে দিতে পারে?", a: "এআই দ্রুত খসড়া ও ভাষা সুন্দর করতে পারে, তবে প্রতিটি লাইন আপনাকে যাচাই করতে হবে। আমাদের এআই আপনার না দেওয়া কোনো তথ্য যোগ করে না, আর প্রতিটি পরামর্শ আপনি অনুমোদন করেন।" },
+      { q: "এআই কি সিভি লিখে দিতে পারে?", a: "এআই দ্রুত খসড়া ও ভাষা সুন্দর করতে পারে, তবে প্রতিটি লাইন আপনাকে যাচাই করতে হবে। আপনার না দেওয়া কোনো তথ্য যোগ না করতে আমাদের এআই-কে বলা আছে, আর প্রতিটি পরামর্শ আপনি অনুমোদন করেন।" },
     ],
     cta: {
       title: "এআই সহকারীর সাথে সিভি লিখুন",

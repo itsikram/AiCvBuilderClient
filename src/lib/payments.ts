@@ -1,3 +1,5 @@
+import { toAsciiDigits } from "@/lib/phone";
+
 /** Wallets paid by hand: the customer sends the money, then submits their number and transaction ID. */
 export type ManualMethod = "bkash" | "nagad" | "rocket";
 export type PaymentProvider = ManualMethod | "sslcommerz";
@@ -18,11 +20,34 @@ export const PROVIDER_NAMES: Record<PaymentProvider, string> = {
   sslcommerz: "Card / SSLCommerz",
 };
 
+/** What is wrong with the details of a sent payment, as a key under billing.problem; undefined when they look right. */
+export const paymentDetailProblem = (method: ManualMethod, sender: string, transactionId: string, ourNumber: string) => {
+  const number = toAsciiDigits(sender).replace(/[\s\-().+]/g, "").replace(/^(?:00)?88(?=01)/, "");
+  const trx = toAsciiDigits(transactionId).replace(/\s+/g, "").toUpperCase();
+  const mobile = /^01[3-9]\d{8}$/;
+  // A Rocket account number may have its 12th check digit
+  if (!mobile.test(number) && !(method === "rocket" && /^01[3-9]\d{9}$/.test(number))) return "sender";
+  if (number.slice(0, 11) === ourNumber.slice(0, 11)) return "senderOurs";
+  if (mobile.test(trx)) return "trxIsNumber";
+  if (!/^[A-Z0-9]{6,20}$/.test(trx)) return "trx";
+  return undefined;
+};
+
 /** GET /payments/methods */
 export interface CheckoutMethods {
-  methods: Array<{ method: ManualMethod; name: string; number: string; accountType: AccountType; instructions: string }>;
+  methods: Array<{
+    method: ManualMethod;
+    name: string;
+    number: string;
+    accountType: AccountType;
+    /** The name the wallet app shows for this number; empty until an admin enters it */
+    accountName?: string;
+    instructions: string;
+  }>;
   /** Card checkout, only once SSLCommerz is set up in Admin -> Settings */
   card: boolean;
+  /** How long payments usually wait to be checked, measured by the server; null until enough have been */
+  reviewMinutes?: number | null;
 }
 
 /** One of the signed-in user's payments, from GET /payments/history. */
@@ -31,12 +56,23 @@ export interface MyPayment {
   item: string;
   /** Set for a Premium pass, null for a product */
   billingCycle: "weekly" | "monthly" | "yearly" | null;
+  productSlug?: string;
   amount: number;
   provider: PaymentProvider;
   status: PaymentStatus;
   transactionId: string;
   createdAt: string;
   declineReason?: string;
+  /** For the receipt */
+  currency?: string;
+  senderNumber?: string;
+  discountAmount?: number;
+  couponCode?: string;
+  /** When an admin approved or declined it */
+  reviewedAt?: string;
+  /** The Premium days an approved pass gave */
+  premiumFrom?: string;
+  premiumUntil?: string;
 }
 
 /** One wallet's settings, from GET /admin/payment-methods. */
@@ -45,6 +81,7 @@ export interface MethodSettings {
   name: string;
   number: string;
   accountType: AccountType;
+  accountName: string;
   instructions: string;
   enabled: boolean;
   updatedAt: string | null;

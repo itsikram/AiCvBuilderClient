@@ -55,7 +55,7 @@ const body: GuideBody = {
     ],
     cta: {
       title: "Create a portal-ready PDF CV",
-      text: "Build a text-based PDF that keyword filters can read, then tailor it to each circular with AI suggestions you approve one by one.",
+      text: "Build an English CV as a PDF with text that keyword filters can read, then tailor it to each circular with AI suggestions you approve one by one.",
       button: "Build my CV",
     },
   },
@@ -113,7 +113,7 @@ const body: GuideBody = {
     ],
     cta: {
       title: "পোর্টালের জন্য প্রস্তুত PDF সিভি তৈরি করুন",
-      text: "কিওয়ার্ড ফিল্টারে পড়া যায় এমন টেক্সট PDF বানান, তারপর এআই-এর পরামর্শ একটা একটা করে অনুমোদন দিয়ে প্রতিটি বিজ্ঞপ্তি অনুযায়ী সাজান।",
+      text: "ইংরেজি সিভি বানান, যার PDF-এর লেখা কিওয়ার্ড ফিল্টারে পড়া যায়, তারপর এআই-এর পরামর্শ একটা একটা করে অনুমোদন দিয়ে প্রতিটি বিজ্ঞপ্তি অনুযায়ী সাজান।",
       button: "সিভি তৈরি করুন",
     },
   },

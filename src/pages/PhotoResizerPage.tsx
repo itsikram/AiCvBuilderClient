@@ -242,7 +242,7 @@ export default function PhotoResizerPage() {
             <p className="mt-2 text-muted">{t("resizer.ctaText")}</p>
             <div className="mt-4 flex flex-wrap gap-3">
               <Button variant="gradient" asChild>
-                <Link to="/register">{t("landing.heroCta")}</Link>
+                <Link to={lp("/try")}>{t("landing.tryCta")}</Link>
               </Button>
               <Button variant="outline" asChild>
                 <Link to={lp("/jobs")}>{t("jobs.browse")}</Link>

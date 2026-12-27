@@ -29,8 +29,8 @@ const body: GuideBody = {
           "A free PDF download that looks exactly like the preview, on one or two A4 pages.",
           "ATS-friendly templates: one column, standard headings and real text, so job portals can read your CV.",
           "Works on a mobile phone and saves your work automatically, because most people in Bangladesh apply from their phone.",
-          "Honest AI help: it improves your wording but never adds jobs, degrees or numbers you didn't give it.",
-          "Privacy: you can delete your data, and your CV is only public if you choose to share a link.",
+          "Honest AI help: it improves your wording, is told not to add jobs, degrees or numbers you didn't give it, and asks you to approve each change.",
+          "Privacy: you can delete a CV yourself, write to us to delete your account, and your CV is only public if you choose to share a link.",
         ],
       },
       {
@@ -70,7 +70,7 @@ const body: GuideBody = {
       { q: "Is there a CV maker that is completely free?", a: "Several let you build a CV for free, but many charge to download it or add a large watermark. AI CV Builder BD's Free plan lets you download your CV as a PDF without paying; Premium removes the small watermark line." },
       { q: "Do I need a CV maker app?", a: "No. A good web CV maker works in your phone's browser, such as Chrome on Android or Safari on iPhone, and you can add it to your home screen like an app from the browser menu." },
       { q: "Can I make a Bangla CV for free?", a: "Yes. Write your whole CV in Bangla on the Free plan and download it as a PDF. Check that the tool you use prints Bangla correctly, including conjunct letters." },
-      { q: "Is a free CV maker safe for my personal details?", a: "Use one that lets you delete your CV and account, and only share a public link when you mean to. Add NID and family details only when the employer asks for them." },
+      { q: "Is a free CV maker safe for my personal details?", a: "Use one that lets you delete your CV and account, and only share a public link when you mean to. Here you can delete a CV yourself at any time, and we delete your account when you write to us. Add NID and family details only when the employer asks for them." },
       { q: "Is there a free trial of Premium?", a: "Yes. New accounts can try Premium free for a few days without any payment details. When the trial ends you go back to the Free plan unless you choose to upgrade." },
     ],
     cta: {
@@ -104,8 +104,8 @@ const body: GuideBody = {
           "ফ্রি পিডিএফ ডাউনলোড, যা প্রিভিউর মতোই দেখায়, এক বা দুই পৃষ্ঠার A4-এ।",
           "ATS-বান্ধব টেমপ্লেট: এক কলাম, প্রচলিত শিরোনাম ও আসল লেখা, যাতে জব পোর্টাল সিভি পড়তে পারে।",
           "মোবাইলে চলে এবং কাজ নিজে থেকে সেভ হয়, কারণ বাংলাদেশে বেশিরভাগ মানুষ ফোন থেকেই আবেদন করেন।",
-          "সৎ এআই সাহায্য: লেখা ভালো করে, কিন্তু আপনি দেননি এমন চাকরি, ডিগ্রি বা সংখ্যা যোগ করে না।",
-          "গোপনীয়তা: তথ্য মুছে ফেলা যায়, আর আপনি লিংক শেয়ার না করলে সিভি কেউ দেখতে পায় না।",
+          "সৎ এআই সাহায্য: লেখা ভালো করে, আপনি দেননি এমন চাকরি, ডিগ্রি বা সংখ্যা যোগ না করতে তাকে বলা আছে, আর প্রতিটি বদলে আপনার অনুমোদন নেয়।",
+          "গোপনীয়তা: সিভি নিজেই মুছতে পারবেন, অ্যাকাউন্ট মুছতে আমাদের লিখবেন, আর আপনি লিংক শেয়ার না করলে সিভি পাবলিক হয় না।",
         ],
       },
       {
@@ -145,7 +145,7 @@ const body: GuideBody = {
       { q: "সম্পূর্ণ ফ্রি সিভি মেকার কি আছে?", a: "অনেক টুলে ফ্রিতে সিভি বানানো যায়, কিন্তু ডাউনলোডে টাকা চায় বা বড় ওয়াটারমার্ক বসায়। এআই সিভি বিল্ডার বিডির ফ্রি প্ল্যানে টাকা ছাড়াই সিভি পিডিএফ ডাউনলোড করা যায়; প্রিমিয়ামে ছোট ওয়াটারমার্ক লাইনটিও থাকে না।" },
       { q: "সিভি বানানোর অ্যাপ কি লাগবে?", a: "না। ভালো ওয়েব সিভি মেকার ফোনের ব্রাউজারেই (অ্যান্ড্রয়েডে Chrome বা আইফোনে Safari) চলে, আর ব্রাউজারের মেনু থেকে অ্যাপের মতো হোম স্ক্রিনে যোগ করে রাখা যায়।" },
       { q: "ফ্রিতে কি বাংলা সিভি বানানো যায়?", a: "হ্যাঁ। ফ্রি প্ল্যানেই পুরো সিভি বাংলায় লিখে পিডিএফ ডাউনলোড করুন। যে টুলই ব্যবহার করুন, যুক্তাক্ষরসহ বাংলা ঠিকভাবে আসে কি না দেখে নিন।" },
-      { q: "ফ্রি সিভি মেকারে ব্যক্তিগত তথ্য দেওয়া কি নিরাপদ?", a: "এমন টুল ব্যবহার করুন যেখানে সিভি ও অ্যাকাউন্ট মুছে ফেলা যায়, আর ইচ্ছা না হলে পাবলিক লিংক শেয়ার করবেন না। নিয়োগকর্তা চাইলে তবেই এনআইডি ও পারিবারিক তথ্য দিন।" },
+      { q: "ফ্রি সিভি মেকারে ব্যক্তিগত তথ্য দেওয়া কি নিরাপদ?", a: "এমন টুল ব্যবহার করুন যেখানে সিভি ও অ্যাকাউন্ট মুছে ফেলা যায়, আর ইচ্ছা না হলে পাবলিক লিংক শেয়ার করবেন না। এখানে যেকোনো সময় নিজেই সিভি মুছতে পারবেন, আর আমাদের লিখলে আমরা অ্যাকাউন্ট মুছে দিই। নিয়োগকর্তা চাইলে তবেই এনআইডি ও পারিবারিক তথ্য দিন।" },
       { q: "প্রিমিয়ামের কি ফ্রি ট্রায়াল আছে?", a: "হ্যাঁ। নতুন অ্যাকাউন্টে কোনো পেমেন্টের তথ্য ছাড়াই কিছুদিন ফ্রিতে প্রিমিয়াম ব্যবহার করা যায়। ট্রায়াল শেষে আপগ্রেড না করলে আপনি ফ্রি প্ল্যানে ফিরে যাবেন।" },
     ],
     cta: {

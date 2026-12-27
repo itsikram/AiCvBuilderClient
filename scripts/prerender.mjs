@@ -170,12 +170,19 @@ if (!apiAvailable) console.warn(`warn  VITE_API_URL (${apiUrl}) is not absolute;
 /** API data for a public page, or undefined (the page then prerenders its loading state). */
 async function fetchPageData(basePath, lang) {
   if (!apiAvailable || !PAGE_DATA[basePath]) return undefined;
-  try {
-    return await Promise.all(PAGE_DATA[basePath](lang).map(async ([key, apiPath]) => [key, await getJson(apiPath)]));
-  } catch (error) {
-    console.warn(`warn  ${lang} ${basePath}: could not fetch API data (${error.message}); prerendering without it`);
-    return undefined;
-  }
+  // Each on its own: one endpoint that fails must not take the prices off the page
+  const entries = await Promise.all(
+    PAGE_DATA[basePath](lang).map(async ([key, apiPath]) => {
+      try {
+        return [key, await getJson(apiPath)];
+      } catch (error) {
+        console.warn(`warn  ${lang} ${basePath}: could not fetch ${apiPath} (${error.message}); prerendering without it`);
+        return null;
+      }
+    })
+  );
+  const loaded = entries.filter(Boolean);
+  return loaded.length ? loaded : undefined;
 }
 
 /**

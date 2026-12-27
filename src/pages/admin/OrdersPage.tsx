@@ -61,7 +61,7 @@ export default function AdminOrdersPage() {
       (await api.patch(`/admin/orders/${id}`, { status, deliveryMessage })).data.data,
     onSuccess: (_data, vars) => {
       queryClient.invalidateQueries({ queryKey: ["admin-orders"] });
-      toast.add(vars.status === "delivered" ? "Delivered; the customer has been emailed" : "Order updated", "success");
+      toast.add(vars.status === "delivered" ? "Delivered; the customer sees it in My orders" : "Order updated", "success");
     },
     onError: (error) => toast.add(getErrorMessage(error, "Couldn't update the order"), "error"),
   });
@@ -128,7 +128,7 @@ export default function AdminOrdersPage() {
                       <textarea
                         value={drafts[order._id] ?? order.deliveryMessage ?? ""}
                         onChange={(event) => setDrafts((prev) => ({ ...prev, [order._id]: event.target.value }))}
-                        placeholder="Your feedback, or a link to the delivered files (Google Drive etc.). The customer is emailed this."
+                        placeholder="Your feedback, or a link to the delivered files (Google Drive etc.). The customer sees this in My orders."
                         rows={5}
                         aria-label="Delivery message"
                         className="w-full rounded-lg border border-border bg-background px-3 py-2 text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:text-sm"
@@ -146,7 +146,7 @@ export default function AdminOrdersPage() {
                           onClick={() => update.mutate({ id: order._id, status: "delivered", deliveryMessage: drafts[order._id] ?? order.deliveryMessage ?? "" })}
                         >
                           <Send className="h-4 w-4" />
-                          Deliver and email customer
+                          Deliver
                         </Button>
                         <Button variant="ghost" size="sm" disabled={update.isPending} onClick={() => update.mutate({ id: order._id, status: "cancelled" })}>
                           Cancel order

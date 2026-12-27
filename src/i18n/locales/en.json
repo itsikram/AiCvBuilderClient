@@ -46,17 +46,12 @@
     "subtitle": "Start free, try Premium free, and upgrade only when you are ready",
     "free": "Free",
     "premium": "Premium",
-    "monthly": "Monthly",
-    "yearly": "Yearly",
-    "perMonth": "/month",
-    "perYear": "/year",
     "getStarted": "Start free",
     "upgrade": "Upgrade Now",
     "seoTitle": "CV Maker Price in Bangladesh – Free Plan & Premium Trial",
-    "seoDescription": "CV maker price in Bangladesh: a free plan, Premium passes with a free trial and no auto-renewal, and one-time extras. Pay by bKash, Nagad or Rocket.",
+    "seoDescription": "CV maker price in Bangladesh: a free plan, Premium passes with a free trial, no auto-renewal, and one-time extras. Pay from a mobile wallet such as bKash.",
     "seoTitleFrom": "CV Builder Price in Bangladesh – Free & Premium from ৳{{price}}",
-    "seoDescriptionFrom": "CV maker price in Bangladesh: free plan, Premium from ৳{{price}} with a free trial and no auto-renewal, plus one-time extras. Pay by bKash, Nagad or Rocket.",
-    "passes": "Premium passes: 7 days {{weekly}} · 1 month {{monthly}} · 1 year {{yearly}}. A pass never renews by itself.",
+    "seoDescriptionFrom": "CV maker price in Bangladesh: free plan, Premium from ৳{{price}} with a free trial, no auto-renewal, and one-time extras. Pay from a mobile wallet such as bKash.",
     "compareTitle": "Free vs Premium: what each plan includes",
     "compare": {
       "feature": "Feature",
@@ -73,49 +68,124 @@
       "no": "Not included"
     },
     "extrasTitle": "One-time extras, no Premium needed",
-    "extrasText": "Need only one thing? Pay once from the Extras page in your dashboard and the credits are added to your account.",
+    "extrasText": "Need only one thing? Pay once. We add the credits to your account when we have checked the payment.",
     "extrasLearn": "How it works",
     "relatedTitle": "More about what you are paying for",
     "badge": "Free plan · Free Premium trial · No card needed",
-    "footer": "Pay with bKash, Nagad or Rocket",
-    "yearlyToggle": "Show yearly prices",
-    "save": "Save 17%",
+    "footer": "Pay from a mobile wallet such as bKash",
     "currentPlan": "Current plan",
     "plansHeading": "Plans",
     "faqs": [
       {
+        "id": "free",
         "q": "Is the Free plan really free?",
-        "a": "Yes. The Free plan has no time limit and needs no card or bKash payment: create a CV, use the free templates and download it as a PDF. You pay only if you choose to upgrade to Premium."
+        "a": "Yes. It has no time limit and needs no card or payment. Make a CV, use every free template and download the PDF. The table on this page shows how many CVs and AI requests it includes. A free PDF has one small grey line at the end, and you can see it on this page."
       },
       {
+        "id": "premium",
         "q": "What do I get with Premium?",
-        "a": "Premium adds unlimited CVs, every template, watermark-free PDFs, the AI ATS checker, AI cover letters and many more AI requests each month. The plan cards on this page list exactly what each plan includes."
+        "a": "Room for more CVs, every template, PDFs without the small line, the AI ATS checker, AI cover letters and more AI requests each month. The table on this page has the exact numbers for both plans."
       },
       {
+        "id": "trial",
         "q": "Can I try Premium before paying?",
-        "a": "Yes. New accounts can try Premium free for a few days without any payment details. When the trial ends you stay on the Free plan unless you choose to upgrade."
+        "a": "Yes. A new account can try Premium free for {{days}} days, once, without any payment details. When the trial ends you go back to the Free plan, and nothing is charged."
       },
       {
+        "id": "onePdf",
+        "q": "Can I pay for just one CV PDF?",
+        "a": "Yes. One PDF without the small line costs {{pdfPrice}}, and you don't need Premium for it. The credit never expires. One credit is one download, so use it when your CV is final."
+      },
+      {
+        "id": "cheaper",
+        "q": "Which costs less: a pass or one PDF?",
+        "a": "For one PDF of one CV, the single PDF ({{pdfPrice}}) costs less. If you will change and download your CV several times, or you also want the ATS checker and AI cover letters, choose the 7-day pass ({{weekPrice}})."
+      },
+      {
+        "id": "pay",
         "q": "How do I pay from Bangladesh?",
-        "a": "Pay with bKash, Nagad or Rocket. Send the amount to the number shown at checkout, then enter your transaction ID. We check it, usually within a few hours, and email you when your purchase is active."
+        "a": "Use {{wallets}} to send the amount to the number shown at checkout. Then enter the number you paid from and the transaction ID (TrxID) from your payment message. We never ask for your PIN or OTP."
       },
       {
+        "id": "time",
+        "q": "When does my Premium start?",
+        "a": "When a person has checked your payment. We do this by hand, so it isn't instant, and we don't promise an exact time. Your Billing page shows “{{checking}}” until it is done, and you can keep working on your CV."
+      },
+      {
+        "id": "renew",
         "q": "Will I be charged again automatically?",
-        "a": "No. Premium is sold as a pass for a fixed period and does not renew by itself, so you are never charged again without asking. A new pass adds its days after your current end date."
+        "a": "No. A pass is one payment for a fixed number of days, and it never renews by itself. If you buy another pass early, its days are added after your current end date, so you lose none."
       },
       {
-        "q": "Can I pay only once for a single CV PDF?",
-        "a": "Yes. If you do not want Premium, you can buy a single watermark-free PDF download from the Extras page. The credit does not expire, and the current price is shown in the extras list on this page."
+        "id": "ends",
+        "q": "What happens to my CVs when a pass or the trial ends?",
+        "a": "They all stay in your account, even if you have more than the Free plan allows. You can still open, edit and download them, including CVs made with a Premium template. Your PDFs get the small line again, and to start a new CV you need to be under the Free limit."
       },
       {
-        "q": "Which costs less: a pass or a one-time PDF?",
-        "a": "If you need one clean PDF of one CV, the single PDF credit costs less. If you will edit and download several versions, or also want the ATS checker and AI cover letters, a 7-day pass usually works out cheaper. Both prices are on this page."
+        "id": "receipt",
+        "q": "Can I get a receipt?",
+        "a": "Yes. When a payment is approved, you can print its receipt from your Billing page or save it as a PDF. It shows what you bought, the amount, the wallet and the transaction ID. It is a payment receipt, not a VAT invoice."
       },
       {
+        "id": "refund",
         "q": "Can I get a refund?",
-        "a": "Yes. Ask within 3 days of buying and before using the pass, and we refund in full. Double or failed charges are always fixed or refunded. The refund policy has the details."
+        "a": "Yes, in full, if you ask within 3 days of buying and have not used the pass or the credits. If you were charged twice, or you paid and didn't get what you bought, we fix it or refund you in full. The refund policy explains how to ask."
       }
-    ]
+    ],
+    "noTimeLimit": "no time limit",
+    "freeNoPayment": "No card and no payment details needed.",
+    "forLength": "for {{length}}",
+    "onePayment": "One payment, no auto-renewal.",
+    "choosePass": "How long do you need it?",
+    "perDay": "about {{price}} a day",
+    "saving": "{{percent}}% less than twelve 30-day passes",
+    "buyPass": "Buy {{length}} for {{price}}",
+    "buyNote": "You make a free account first, then pay.",
+    "addsDays": "The new days start after your current end date.",
+    "tryNoAccount": "Try it first, without an account",
+    "payWith": "Pay with {{wallets}}",
+    "howPayingLink": "How paying works",
+    "loadFailed": "The prices couldn't be loaded.",
+    "buyExtra": "Buy for {{price}}",
+    "buyPdf": "Buy one PDF for {{price}}",
+    "helper": {
+      "title": "Which one do I need?",
+      "text": "Two or three questions, one answer. Sometimes the answer is to pay nothing.",
+      "cvs": "How many CVs do you want to keep?",
+      "cvsFew": "Up to {{n}}",
+      "cvsMany": "More than {{n}}",
+      "tools": "Do you need the ATS checker, AI cover letters, a Premium template, or more than {{n}} AI requests a month?",
+      "toolsNo": "No, just my CV",
+      "toolsYes": "Yes, one or more of these",
+      "line": "A free PDF ends with one small grey line. Is that all right for you?",
+      "lineSee": "See how the line looks",
+      "lineFine": "Yes, that's fine",
+      "lineRemove": "No, I want it without the line",
+      "time": "How long will you be applying for jobs?",
+      "timeWeek": "About a week",
+      "timeMonths": "A month or a few months",
+      "timeLong": "{{n}} months or more",
+      "prompt": "Answer the questions to see which one fits you.",
+      "freeTitle": "The Free plan is enough. Pay nothing.",
+      "freeText": "Make your CV, change it whenever you want, and download the PDF as often as you like. You can still upgrade later.",
+      "trialTitle": "Start with the {{days}}-day free trial",
+      "trialText": "It has everything in Premium, including PDFs without the small line, and needs no payment details. Buy only if you still need it afterwards.",
+      "passTitle": "Premium for {{length}}, {{price}}",
+      "passText": "Premium for {{length}} costs {{price}}. It is one payment and never renews by itself.",
+      "pdfTitle": "One PDF without the line, {{price}}",
+      "pdfText": "One PDF without the line costs {{price}}. The credit never expires. One credit is one download, so use it when your CV is final.",
+      "pdfMany": "If you will download {{n}} or more times, Premium for {{length}} ({{price}}) costs less.",
+      "monthlyMore": "If you need more time later, buy another pass. Its days are added after the end date, so you lose none."
+    },
+    "pdfCompare": {
+      "title": "What changes on the paper",
+      "text": "With the same template, a free PDF and a Premium PDF are the same page. The free one has one small grey line after the last section: “{{line}}”. There is no logo across your CV, and nothing is blurred.",
+      "pageTitle": "The whole page",
+      "zoomTitle": "The end of the same page, zoomed in",
+      "free": "Free PDF",
+      "premium": "Premium PDF",
+      "note": "This is an example: the person and the details are made up. On A4 paper the line is in 7.5 pt letters, and the text of the CV is in 10 pt."
+    }
   },
   "auth": {
     "login": "Welcome back",
@@ -134,12 +204,25 @@
     "chooseImage": "Choose image",
     "referral": "Referral code (optional)",
     "passwordHint": "At least 8 characters.",
-    "created": "Account created! Check your email to verify it.",
+    "created": "Account created. Welcome!",
     "registerFailed": "Couldn't create your account. Please try again.",
     "welcome": "Welcome back!",
     "loginFailed": "Couldn't log you in. Check your email and password.",
     "googleFailed": "Google sign-in failed. Please try again.",
-    "googleCreated": "Account created. Welcome!"
+    "googleCreated": "Account created. Welcome!",
+    "privacyNote": "Your CVs aren't public unless you share a link.",
+    "termsNote": "By creating an account you agree to the <terms>Terms</terms> and <privacy>Privacy policy</privacy>.",
+    "forgot": {
+      "title": "Reset your password",
+      "send": "Send reset link",
+      "sent": "If this email has an account, we've sent a reset link. Check your spam folder too.",
+      "failed": "We can't send the reset email right now. Try one of these instead:",
+      "otherWays": "No email, or need help now?",
+      "google": "If your account uses a Gmail address, choose “Sign in with Google” on the login page. It opens the same account.",
+      "contact": "Or write to us from the email address of your account:",
+      "whatsappMessage": "Hello, I can't log in to my AI CV Builder BD account.",
+      "back": "Back to log in"
+    }
   },
   "dashboard": {
     "welcome": "Welcome back",
@@ -147,10 +230,10 @@
     "createResume": "Create New Resume",
     "recentActivity": "Recent Activity",
     "aiUsage": "AI Usage This Month",
-    "upgradePrompt": "Upgrade to Premium for unlimited resumes and AI features",
+    "upgradePrompt": "Premium gives you unlimited CVs, every template and more AI help.",
     "subtitle": "Build, improve and download your CVs.",
     "cvCount": "CVs",
-    "aiLeftToday": "AI requests left today",
+    "aiLeftToday": "AI requests left",
     "referrals": "Referrals",
     "freePlan": "Free plan",
     "referralCode": "Referral code: {{code}}",
@@ -195,10 +278,10 @@
   },
   "landing": {
     "seoTitle": "AI CV Builder BD – Best Free CV Maker Online in Bangladesh",
-    "seoDescription": "Free AI CV builder and online CV maker for Bangladesh. Build an ATS-friendly CV in English or Bangla in minutes, check it with AI and download a free PDF.",
+    "seoDescription": "Free AI CV builder and online CV maker for Bangladesh. Write your CV in English or Bangla, use ATS-friendly templates and download a free PDF.",
     "badge": "AI-powered · Bangla and English",
     "heroTitle": "Free AI CV Builder Online for Jobs in Bangladesh",
-    "heroSubtitle": "Create a professional, ATS-friendly CV in about 10 minutes. Answer a few simple questions, let AI improve the wording, and download your CV as a PDF.",
+    "heroSubtitle": "Create a professional, ATS-friendly CV online. Answer a few simple questions, let AI improve the wording, and download your CV as a PDF.",
     "heroImageAlt": "Sample CV for a sales job in Bangladesh made with AI CV Builder BD, with career summary, work experience and an education table with CGPA",
     "heroCta": "Create my CV free",
     "heroCtaSecondary": "See CV templates",
@@ -222,7 +305,7 @@
         "text": "Pick a template, check the live preview, and download a PDF that looks exactly like it."
       }
     ],
-    "featuresTitle": "Everything you need in one free AI CV builder",
+    "featuresTitle": "A free AI CV builder, and more tools with Premium",
     "features": {
       "aiWriting": {
         "title": "AI writing help",
@@ -230,11 +313,11 @@
       },
       "tailor": {
         "title": "AI ATS checker",
-        "text": "Get an ATS score for your CV, plus the missing keywords and fixes for any job post, including bdjobs-style circulars."
+        "text": "Get an ATS score for your CV, plus the missing keywords and fixes for any job post, including bdjobs-style circulars. Part of Premium."
       },
       "coverLetter": {
         "title": "Cover letter generator",
-        "text": "Draft a cover letter from your CV and the job post in English or Bangla, then edit it before you send."
+        "text": "Draft a cover letter from your CV and the job post in English or Bangla, then edit it before you send. Part of Premium."
       },
       "templates": {
         "title": "BD and ATS templates",
@@ -255,7 +338,7 @@
       "AI CV Builder BD is a free CV builder online that works in any phone or computer browser. Fill in a simple form, let AI build your CV wording, pick a Bangladeshi, ATS or international template, and download a PDF that looks exactly like the preview. The free plan has no time limit, and you can write your CV in English or Bangla."
     ],
     "bdTitle": "Made for Bangladeshi job seekers",
-    "bdText": "Global CV builders miss what local employers expect. We built the sections Bangladeshi recruiters look for.",
+    "bdText": "Employers here often expect details that CVs in other countries leave out. The sections Bangladeshi recruiters look for are already built in.",
     "bdPoints": [
       "Career Objective and Professional Summary",
       "Education with SSC, HSC, Honours and Masters, plus GPA/CGPA and its scale",
@@ -285,7 +368,7 @@
       },
       {
         "q": "What is the best free CV builder?",
-        "a": "The best free CV builder is one that lets you download a PDF without paying, makes ATS-readable CVs, works on your phone and knows the format your employers expect. For jobs in Bangladesh that means SSC/HSC, GPA/CGPA and personal details, in Bangla or English. AI CV Builder BD was built for exactly that, and you can start free."
+        "a": "The best free CV builder is one that lets you download a PDF without paying, has ATS-friendly templates, works on your phone and knows the format your employers expect. For jobs in Bangladesh that means SSC/HSC, GPA/CGPA and personal details, in Bangla or English. AI CV Builder BD was built for exactly that, and you can start free."
       },
       {
         "q": "Is there a free trial of Premium?",
@@ -305,11 +388,11 @@
       },
       {
         "q": "Is the CV ATS-friendly?",
-        "a": "Templates marked ATS use a single column, standard headings and real text, so applicant tracking systems can read them."
+        "a": "Templates marked ATS use standard headings, and most of them have a single column, which hiring software reads most easily. In an English CV, the text in the downloaded PDF can be searched and copied. For a Bangla CV that software must read, choose Print in the download window and save as PDF, because the normal download keeps Bangla as a picture."
       },
       {
         "q": "Does the AI make things up?",
-        "a": "No. The AI only rewrites what you give it and never adds jobs, degrees or numbers you didn't provide. You review and approve each suggestion."
+        "a": "It is told not to. The AI works from the facts you give it and is told not to add jobs, degrees or numbers you didn't provide. It can still make mistakes, so check each suggestion: nothing goes into your CV until you approve it."
       },
       {
         "q": "Is this CV builder online, or do I need to install an app?",
@@ -317,7 +400,7 @@
       }
     ],
     "finalTitle": "Your next job starts with a better CV",
-    "finalText": "Create your CV now. It takes about 10 minutes.",
+    "finalText": "Create your CV now. Your work saves as you go.",
     "heroAccent": "Free AI CV Builder",
     "heroDemo": {
       "scoreLabel": "ATS score",
@@ -342,8 +425,8 @@
         "label": "languages: Bangla and English"
       },
       {
-        "value": "10 min",
-        "label": "to finish a CV on a phone or computer"
+        "value": "A4",
+        "label": "PDF that looks like the preview"
       }
     ],
     "samplesTitle": "CV samples for jobs in Bangladesh",
@@ -371,7 +454,7 @@
     "howText": "No design skills and no Word document to fix. You bring the facts and approve every line.",
     "featuresText": "Write your CV, check it against the job post and draft the cover letter in one place.",
     "pricingTitle": "Start free. Pay only if you need more.",
-    "pricingText": "Premium is a one-time pass that never renews by itself. Pay with bKash, Nagad or Rocket.",
+    "pricingText": "Premium is a one-time pass that never renews by itself. Pay from a mobile wallet such as bKash.",
     "pricingFrom": "from {{price}}",
     "pricingFreeText": "For your first CV and a quick application.",
     "pricingPremiumText": "For an active job search with several applications.",
@@ -381,7 +464,7 @@
       "jobs": "CVs by type of job",
       "writing": "Writing and interviews"
     },
-    "faqText": "Still have a question? Our support team answers in Bangla and English.",
+    "faqText": "Still have a question? Write to us in Bangla or English.",
     "faqContact": "Contact support",
     "stepDemo": {
       "nameLabel": "Full name",
@@ -395,9 +478,26 @@
       "label": "More tools:",
       "interview": "AI interview practice",
       "watermark": "CV without watermark",
-      "writing": "CV writing service",
-      "employers": "CV screening for employers"
-    }
+      "writing": "CV writing service: how to choose",
+      "employers": "CV screening for employers",
+      "checker": "Free CV checker"
+    },
+    "tryCta": "Try it now, no account",
+    "tryNote": "Fill in your details and see your CV right away. What you type isn't sent to us until you save it.",
+    "trustTitle": "Know what you’re paying for",
+    "trustText": "You can finish a CV on the free plan. If you do pay, this is how it works.",
+    "trust": {
+      "freeTitle": "See your CV first",
+      "freeText": "Make it, change the template and download a PDF for free. The free PDF has one small line at the end.",
+      "onceTitle": "Pay once, no renewal",
+      "onceText": "A pass lasts 7 days, 30 days or a year, then it simply ends. Your CVs stay in your account.",
+      "checkTitle": "A person checks your payment",
+      "checkText": "You see each step on your dashboard: sent, being checked, approved. Every approved payment has a receipt.",
+      "refundTitle": "Clear refunds",
+      "refundText": "Full refund if you ask within 3 days and haven’t used it. Double or failed charges are always fixed or refunded."
+    },
+    "trustPricing": "See prices",
+    "trustRefund": "Read the refund policy"
   },
   "guides": {
     "updated": "Updated",
@@ -421,7 +521,7 @@
     }
   },
   "footer": {
-    "description": "Free AI CV builder and online CV maker for jobs in Bangladesh. Build ATS-friendly CVs in Bangla and English.",
+    "description": "Free AI CV builder and online CV maker for jobs in Bangladesh. Write your CV in Bangla or English, with Bangladeshi and ATS-friendly templates.",
     "guides": "CV guides",
     "product": "Product",
     "company": "Company",
@@ -434,7 +534,9 @@
     "terms": "Terms",
     "refunds": "Refund policy",
     "legal": "Legal",
-    "atsChecker": "AI ATS checker"
+    "atsChecker": "AI ATS checker",
+    "cvChecker": "Free CV checker",
+    "paymentsAny": "a mobile wallet such as bKash"
   },
   "notFound": {
     "title": "Page not found",
@@ -443,7 +545,7 @@
     "popular": "Popular guides"
   },
   "consent": {
-    "text": "We use cookies for analytics and to measure our Google and Meta (Facebook) ads. Accept cookies?",
+    "text": "We use cookies to measure visits and our Google ads. Decline turns them off. Google Analytics and Meta (Facebook) cookies start only if you accept.",
     "accept": "Accept",
     "decline": "Decline",
     "label": "Cookie consent"
@@ -458,16 +560,16 @@
     "visionTitle": "Our vision",
     "visionText": "A job market where a strong candidate is never overlooked because of a weak or badly formatted CV.",
     "storyTitle": "Why we built it",
-    "story": "Popular international CV builders are English-only, don't know SSC/HSC or Bangladeshi CV conventions, and often charge to download. We built a bilingual builder with local formats, AI help that never invents facts, and a free PDF download.",
+    "story": "We wanted a CV builder that knows SSC, HSC and GPA, works in both Bangla and English, and lets you download your CV without paying. So we built one, with local formats, a free PDF download and AI help that you approve line by line.",
     "whyTitle": "What makes us different",
     "features": [
       {
         "title": "ATS-friendly layouts",
-        "text": "Single-column templates with standard headings that applicant tracking systems can read."
+        "text": "One-column templates with standard headings, the layout that hiring software reads most easily."
       },
       {
         "title": "Honest AI suggestions",
-        "text": "The AI improves your wording but never adds jobs, degrees or numbers you didn't give it."
+        "text": "The AI is told not to add jobs, degrees or numbers you didn't give it, and you approve each suggestion."
       },
       {
         "title": "Professional templates",
@@ -483,14 +585,12 @@
       },
       {
         "title": "Privacy first",
-        "text": "Your CV is private unless you choose to share a link. We never sell your data."
+        "text": "Your CV is not public unless you choose to share a link. We never sell your data."
       }
     ],
     "trustTitle": "Who we are and how we work",
     "trustText": [
-      "AI CV Builder BD is an independent online CV builder based in Dhaka, Bangladesh. It is not part of, or affiliated with, bdjobs.com, any government office, bank or recruiter. Job circulars and employer names appear on this site only to explain their application requirements.",
-      "Payments are taken through bKash, Nagad and Rocket. Premium is sold as a pass for a fixed period that does not renew by itself, and refunds follow our published refund policy.",
-      "Your CV stays private unless you choose to share a link, and we do not sell your data."
+      "AI CV Builder BD is an independent online CV builder based in Dhaka, Bangladesh. It is not part of, or affiliated with, bdjobs.com, any government office, bank or recruiter. Job circulars and employer names appear on this site only to explain their application requirements."
     ],
     "standardsTitle": "How our CV guides are written",
     "standards": [
@@ -502,22 +602,31 @@
       "Found a mistake? Tell us through the contact page and we will correct it."
     ],
     "ctaTitle": "Ready to build your CV?",
-    "ctaText": "It's free and takes about 10 minutes."
+    "ctaText": "Start now without an account. You sign up, for free, when you want to save or download your CV.",
+    "careTitle": "How we handle your payment and data",
+    "careItems": [
+      "You pay by sending money from a mobile wallet such as bKash to the number shown at checkout. We never ask for your PIN, OTP or card number.",
+      "A person checks each payment. You can follow it on the Billing page of your dashboard.",
+      "A Premium pass is one payment for a fixed number of days. It never renews by itself.",
+      "You get a full refund if you ask within 3 days and have not used what you bought. Double or failed charges are always fixed or refunded.",
+      "Your CV is not public unless you share a link, and you can turn that link off. We do not sell your data."
+    ],
+    "ctaButton": "Start my CV free"
   },
   "contact": {
     "seoTitle": "Contact AI CV Builder BD – Email & Support Form",
     "seoDescription": "Questions about your CV, your account or payments? Contact the AI CV Builder BD support team by email or with our contact form.",
     "title": "Contact us",
-    "intro": "Questions about your CV, your account or payments? Send us a message and we'll reply by email.",
+    "intro": "Questions about your CV, your account or payments? Write to us here, or use the contact details on this page.",
     "helpTitle": "What we can help with",
     "helpItems": [
       "Account and login problems.",
-      "Payments: a bKash, Nagad or Rocket payment that did not activate your plan, a double charge, or a refund request.",
+      "Payments: a payment that did not activate your plan, a double charge, or a refund request.",
       "CV and PDF problems: a template that looks wrong, Bangla text that breaks, or a download that fails.",
       "Access codes for universities, coaching centres and training institutes.",
       "Corrections to our CV guides and job circular pages."
     ],
-    "helpNote": "Please include the email address of your account and, for payment questions, the transaction ID. Never send your password or card number.",
+    "helpNote": "Please include the email address of your account and, for payment questions, the transaction ID. Never send your password, PIN or OTP.",
     "formTitle": "Send a message",
     "name": "Your name",
     "email": "Email",
@@ -525,10 +634,18 @@
     "phone": "Phone",
     "office": "Office",
     "address": "Dhaka, Bangladesh",
-    "hours": "Sunday–Thursday, 10 am–6 pm",
     "send": "Send message",
-    "sent": "Thanks! Your message has been sent. We'll reply by email.",
-    "failed": "Couldn't send your message. Please email us at {{email}}."
+    "sent": "Thanks! We have received your message. If it is urgent, please also use the contact details on this page. The status of a payment is on the Billing page of your dashboard.",
+    "failed": "Couldn't send your message. Please email us at {{email}}.",
+    "hoursTitle": "Support hours",
+    "payTitle": "Before you pay",
+    "payItems": [
+      "Send money only to the number shown at checkout, after you sign in to your account.",
+      "We never ask for your PIN, OTP or card number.",
+      "A person checks each payment. You can see its status on the Billing page of your dashboard.",
+      "If you paid and something is wrong, write to us with the transaction ID. Double or failed charges are always fixed or refunded.",
+      "Changed your mind? Ask within 3 days, before you use what you bought, and we refund in full."
+    ]
   },
   "templatesPage": {
     "seoTitle": "Free CV Templates for Bangladesh – ATS & BD Formats",
@@ -539,7 +656,19 @@
     "upgradeText": "Upgrade to Premium to access exclusive layouts and more AI requests.",
     "premiumOnly": "Premium only",
     "use": "Use this template",
-    "previewAlt": "Preview of the {{name}} CV template"
+    "previewAlt": "Preview of the {{name}} CV template",
+    "tryNote": "You don't need an account to try one: pick a design and start typing.",
+    "priceFilter": "Free or Premium",
+    "all": "All",
+    "styleFilter": "Style",
+    "allStyles": "All styles",
+    "showing_one": "Showing {{n}} template",
+    "showing_other": "Showing {{n}} templates",
+    "example": "Example",
+    "exampleNote": "The cards show an example CV with a made-up person. Yours will have your own details.",
+    "exampleLang": "Example CV language",
+    "trialNote": "Included in the free trial",
+    "premiumNote": "Included in Premium"
   },
   "cv": {
     "yourName": "Your Name",
@@ -651,7 +780,7 @@
     "strength": "CV strength",
     "strengthHint": "Complete these to make your CV stronger:",
     "strengthNext": "Next: {{item}}",
-    "strengthDone": "Great! Your CV has everything recruiters look for.",
+    "strengthDone": "Great! Everything on this checklist is done. Read your CV once more before you send it.",
     "checks": {
       "name": "Add your full name",
       "phone": "Add a mobile number",
@@ -901,8 +1030,9 @@
       "useCredit_other": "Download without watermark (uses 1 of {{count}} credits)",
       "clean": "Download without watermark",
       "withWatermark": "Download with watermark",
-      "buyCredit": "Remove it for one PDF (৳39) or get Premium.",
-      "creditFailed": "Couldn’t use your PDF credit."
+      "buyCredit": "Remove it for one PDF ({{price}})",
+      "creditFailed": "Couldn’t use your PDF credit.",
+      "getPremium": "Get Premium"
     },
     "share": {
       "button": "Share",
@@ -939,10 +1069,10 @@
     "addAll": "Add all",
     "noSuggestions": "No new suggestions.",
     "needText": "Write a few words first, or add your job title, so the AI has something to work with.",
-    "quota": "AI requests left today: {{left}} of {{limit}}",
+    "quota": "AI requests left: {{left}}",
     "quotaUnlimited": "AI requests: unlimited",
-    "quotaEmpty": "You've used today's AI requests. They reset at midnight.",
-    "honest": "The AI only uses facts you've entered. Check every suggestion before you use it.",
+    "quotaEmpty": "You have no AI requests left for now. A daily limit starts again at midnight, and a monthly limit starts again next month.",
+    "honest": "The AI is told to use only the facts you've entered, but it can make mistakes. Check every suggestion before you use it.",
     "tools": "AI tools",
     "tailor": {
       "title": "Tailor to a job",
@@ -962,7 +1092,7 @@
       "addSkill": "Add skill",
       "now": "Now",
       "suggested": "Suggested",
-      "noEdits": "No edits suggested. Your CV already fits this job well.",
+      "noEdits": "No edits suggested for this job post.",
       "another": "Check another job",
       "applied": "Edit applied to your CV",
       "stale": "This part of your CV changed, so the suggestion can't be applied."
@@ -1006,7 +1136,7 @@
     "title": "My CVs",
     "new": "New CV",
     "emptyTitle": "You don't have a CV yet",
-    "emptyText": "Create one in about 10 minutes, or import your old CV and let the AI fill in the fields.",
+    "emptyText": "Create one now, or import your old CV and let the AI fill in the fields.",
     "import": "Import my old CV",
     "updated": "Updated {{date}}",
     "open": "Edit",
@@ -1023,13 +1153,13 @@
     "intro": "Choose a language and a starting format. You can change both later.",
     "name": "CV title",
     "namePlaceholder": "e.g. CV for accounts jobs",
-    "nameHint": "Only you see this name. It helps you find this CV later.",
+    "nameHint": "This name helps you find the CV later. It is also the PDF's file name, and people see it if you share a link.",
     "language": "CV language",
     "format": "Starting format",
     "bdTitle": "Bangladeshi format",
     "bdText": "Photo, career objective, education table, personal details and declaration",
     "atsTitle": "ATS / international",
-    "atsText": "Clean single column that job portals and recruiters' software can read",
+    "atsText": "Clean single column, the easiest layout for job portals' and recruiters' software to read",
     "create": "Start building",
     "creating": "Creating…",
     "importInstead": "Have an old CV? Import it instead"
@@ -1086,7 +1216,8 @@
     "interview": "Interview coach",
     "shop": "Extras",
     "orders": "My orders",
-    "screening": "CV screening"
+    "screening": "CV screening",
+    "review": "Your review"
   },
   "settings": {
     "profile": "Profile",
@@ -1107,7 +1238,7 @@
   },
   "ats": {
     "title": "ATS checker",
-    "intro": "See how applicant tracking systems read your CV, with or without a specific job post.",
+    "intro": "Get an AI estimate of how well your CV's text works for applicant tracking systems (ATS), with or without a job post.",
     "source": "CV to check",
     "sources": {
       "saved": "My CVs",
@@ -1130,7 +1261,7 @@
     "failed": "The ATS check didn't work. Please try again."
   },
   "billing": {
-    "title": "Billing & subscription",
+    "title": "Billing and passes",
     "currentPlan": "Current plan",
     "status": {
       "active": "Active",
@@ -1141,7 +1272,7 @@
     "expires": "Renews or expires on {{date}}",
     "upgradeTitle": "Upgrade to Premium",
     "yearly": "Pay yearly (save 17%)",
-    "coupon": "Coupon code (optional)",
+    "coupon": "Coupon code",
     "method": "Payment method",
     "card": "Card",
     "wallet": {
@@ -1188,13 +1319,13 @@
     },
     "submitReview": "Submit payment",
     "submitting": "Submitting",
-    "reviewNote": "We check each payment by hand, usually within a few hours, and email you when it's approved.",
+    "reviewNote": "A person checks each payment by hand. You’ll see the result on your dashboard.",
     "payAmount": "Pay {{amount}}",
     "failed": "Payment couldn't be started. Please try again.",
-    "submitted": "Payment submitted. We'll email you once it's checked.",
+    "submitted": "Payment submitted. We’re checking it now.",
     "submitFailed": "Couldn't submit your payment. Please try again.",
     "submittedTitle": "Payment submitted",
-    "submittedText": "We're checking {{amount}} with transaction ID {{trx}}. This usually takes a few hours, and we'll email you when it's done.",
+    "submittedText": "We’re checking {{amount}} with transaction ID {{trx}}. You don’t need to do anything else, and please don’t pay again.",
     "submitAnother": "Submit another payment",
     "methodsFailed": "Couldn't load the payment methods.",
     "retry": "Try again",
@@ -1212,7 +1343,7 @@
       "refunded": "Refunded"
     },
     "declinedBecause": "We couldn't confirm this payment: {{reason}}",
-    "declinedHelp": "We couldn't confirm this payment. Check the transaction ID and submit it again, or contact us.",
+    "declinedHelp": "We couldn’t confirm this payment. Check the transaction ID and submit it again, or contact us.",
     "endsOn": "Premium ends on {{date}}. Buy another pass any time: its days are added after this date.",
     "extendTitle": "Add more Premium days",
     "passTitle": "Choose a pass",
@@ -1228,15 +1359,74 @@
     "redeem": "Redeem",
     "redeemFailed": "That code didn’t work.",
     "extrasTitle": "Need just one thing?",
-    "extrasText": "Buy one watermark-free PDF, an AI pack for viva practice, or expert help, without Premium.",
-    "extrasLink": "See extras"
+    "extrasText": "Buy one watermark-free PDF or a pack of AI requests, without Premium.",
+    "extrasLink": "See extras",
+    "haveCoupon": "Have a coupon code?",
+    "yearlySaving": "{{percent}}% less than 12 monthly passes",
+    "accountName": "Account name",
+    "accountNameHint": "If your app shows a name for this number, it should be this one.",
+    "reviewTime": "Recent payments usually took {{time}} to check.",
+    "duration": {
+      "minutes": "about {{n}} minutes",
+      "hours": "about {{n}} hours"
+    },
+    "submitItem": "I’ve sent {{amount}} for {{item}}",
+    "whereToLook": "You can close this page. The result will show at the top of your dashboard and here, under “Your payments”.",
+    "approvedTitle": "Payment approved",
+    "approvedText": "We’ve confirmed {{amount}} with transaction ID {{trx}}.",
+    "keepWorking": "Back to my CVs",
+    "tryAgain": "Try again",
+    "payAgain": "Pay for something else",
+    "waiting": "We’re checking this payment. You don’t need to pay again: this page updates by itself.",
+    "covers": "Premium from {{from}} to {{until}}",
+    "declinedShort": "We couldn’t confirm this payment.",
+    "declinedNext": "Did you type something wrong? Submit the payment again with the right details. If everything above is right, ask us to look again.",
+    "recheck": "These details are right, check again",
+    "recheckSent": "Sent. We’ll check this payment again.",
+    "steps": {
+      "n1": "1",
+      "n2": "2",
+      "n3": "3",
+      "sent": "Details sent",
+      "check": "We check it",
+      "notConfirmed": "Not confirmed",
+      "passReady": "Premium is on",
+      "itemReady": "Order confirmed"
+    },
+    "promise": {
+      "pin": "We never ask for your PIN or OTP. Don’t give them to anyone, even someone who says they are us.",
+      "refund": "Full refund if you ask within 3 days and haven’t used it. Double or failed charges are always fixed or refunded.",
+      "refundLink": "Refund policy",
+      "noRenewal": "One payment. It never renews or charges you again by itself.",
+      "help": "Not sure about something? Ask us before you pay.",
+      "whatsappMessage": "Hello, I have a question about paying on AI CV Builder BD."
+    },
+    "problem": {
+      "sender": "Enter the {{wallet}} number you paid from as 11 digits, like 017XXXXXXXX.",
+      "senderOurs": "Enter the number you paid from, not the number you sent the money to.",
+      "trxIsNumber": "That looks like a mobile number. Enter the transaction ID (TrxID) from your payment message.",
+      "trx": "Check the transaction ID: it has only letters and numbers, usually 8 to 10 of them.",
+      "TRX_DUPLICATE": "This transaction ID has already been submitted. If it’s yours, you’ll find it under “Your payments”.",
+      "TRX_CHECKED_AGAIN": "We’ve already checked this payment again and couldn’t confirm it. Please contact us with a screenshot of your payment message.",
+      "TRX_OTHER_ITEM": "This transaction ID was submitted for something else. Don’t pay again: contact us and we’ll sort it out."
+    },
+    "banner": {
+      "pending": "We’re checking your payment of {{amount}} for {{item}} (TrxID {{trx}}). You don’t need to pay again.",
+      "approved": "Your payment of {{amount}} for {{item}} is approved.",
+      "approvedUntil": "Your payment of {{amount}} is approved. Premium is active until {{date}}.",
+      "failed": "We couldn’t confirm your payment of {{amount}} (TrxID {{trx}}).",
+      "failedReason": "We couldn’t confirm your payment of {{amount}} (TrxID {{trx}}): {{reason}}",
+      "open": "See your payments",
+      "fix": "See what to do"
+    },
+    "couponFailed": "We couldn’t check your coupon. Try again before you pay, or remove the code."
   },
   "interview": {
     "title": "AI interview coach",
     "intro": "Get the questions you're most likely to be asked, with model answers built from your CV. Then practise: write your answer and get a score and feedback like a real interviewer would give.",
     "setup": "Interview details",
     "cv": "CV to use (optional)",
-    "cvHint": "Model answers use only the facts in this CV.",
+    "cvHint": "The AI is told to use only the facts in this CV. Check each answer before you use it.",
     "noCv": "No CV (general answers)",
     "jobTitle": "Job you're interviewing for",
     "jobTitlePlaceholder": "e.g. Junior Officer, Software Engineer",
@@ -1332,7 +1522,7 @@
     "starting": "Starting your trial...",
     "noPayment": "No payment details needed. When it ends you go back to the Free plan, unless you upgrade.",
     "cardTitle": "Try Premium free for {{days}} days",
-    "cardText": "Every Premium feature: unlimited CVs, all templates, PDFs without the watermark, the ATS checker, AI cover letters and 100 AI requests a day.",
+    "cardText": "Every Premium feature: unlimited CVs, all templates, PDFs without the watermark, the ATS checker, AI cover letters and {{ai}} AI requests a month.",
     "started": "Your {{days}}-day Premium trial has started. Enjoy!",
     "active": "Premium (free trial)",
     "daysLeft_one": "{{n}} day left",
@@ -1370,7 +1560,7 @@
     "subtitle": "Extras you bought and their delivery.",
     "shop": "Buy extras",
     "empty": "No orders yet.",
-    "awaitingHelp": "We’re checking your payment. This usually takes a few hours.",
+    "awaitingHelp": "We’re checking your payment by hand. This page updates when it’s done.",
     "delivery": "Our reply",
     "status": {
       "awaiting_payment": "Checking payment",
@@ -1378,7 +1568,9 @@
       "in_progress": "In progress",
       "delivered": "Delivered",
       "cancelled": "Cancelled"
-    }
+    },
+    "cancelledHelp": "This order was cancelled. If you paid for it, your payment list shows what happened.",
+    "seePayments": "See your payments"
   },
   "invite": {
     "title": "Invite friends, get {{days}} days of Premium",
@@ -1394,7 +1586,7 @@
     "intro": "For employers: paste a job description, upload candidate CVs, and get them ranked by how well they match.",
     "credits": "{{n}} screening credit(s) left",
     "buy": "Buy screening credits",
-    "fairness": "AI scores are a starting point, not a decision: read the CVs you shortlist. The AI is told to ignore name, gender, age, religion and other details unrelated to the job. We keep only the scores and notes, not the CVs, and delete each screening after {{days}} days.",
+    "fairness": "AI scores are a starting point, not a decision: read the CVs you shortlist. The AI is told to ignore name, gender, age, religion and other details unrelated to the job. We don't keep the CVs, only the candidate's name, the file name, the score and the notes, and we delete each screening after {{days}} days.",
     "back": "All screenings",
     "upload": "Upload CVs (PDF or Word)",
     "uploading": "Scoring {{done}} of {{total}}…",
@@ -1592,5 +1784,650 @@
     ],
     "jobNote": "Need a biodata for a job instead?",
     "jobLink": "See the job biodata format"
+  },
+  "cvCheck": {
+    "label": "Free CV checker",
+    "seoTitle": "Free CV Checker – See What to Fix in Your CV",
+    "seoDescription": "Paste your CV and see what to fix first: contact details, sections, numbers, weak phrases and missing job words. Free, no account, nothing uploaded.",
+    "h1": "Free CV checker: a checklist for your CV",
+    "intro": "Paste your CV in English or Bangla and see what to fix before you apply. Add the job post to see which of its skills and important words your CV does not have.",
+    "notAi": "This is a checklist with fixed rules. It is not AI, and it does not give an ATS score.",
+    "privacy": "Your text stays on this device. It is not sent to us or to an AI, and it is not saved.",
+    "features": [
+      "Finds your mobile number and email, and common typing mistakes in them",
+      "Looks for education, experience, skills, references and a declaration",
+      "Shows overused phrases, long paragraphs and parts not filled in yet",
+      "Compares your CV with a job post",
+      "Reads English and Bangla CVs",
+      "Runs in your browser, so your CV is not uploaded"
+    ],
+    "form": {
+      "cv": "Your CV",
+      "cvHint": "Open your CV, copy all the text and paste it here.",
+      "cvPlaceholder": "Name\nMobile and email\nCareer objective\nExperience\nEducation\nSkills…",
+      "job": "Job post",
+      "jobHint": "Paste the job post to compare it with your CV.",
+      "jobPlaceholder": "Requirements\nResponsibilities…",
+      "check": "Check my CV",
+      "sample": "Try with a sample",
+      "sampleNote": "The sample is the CV of a made-up person, with some common mistakes in it.",
+      "clear": "Clear"
+    },
+    "problem": {
+      "empty": "Paste the text of your CV first.",
+      "short": "This is too short to check. Paste the full text of your CV.",
+      "garbled": "We can't read these letters. The text may be typed in an old Bijoy font (such as SutonnyMJ), or the letters broke when it was copied from a PDF. Change it to Unicode, or copy it from the Word file, and paste it again. A job portal may have the same problem with this file."
+    },
+    "replace": {
+      "title": "Replace your text with the sample?",
+      "text": "The text you pasted will be removed from this page. Your own file does not change.",
+      "confirm": "Use the sample"
+    },
+    "results": {
+      "title": "Your results",
+      "empty": "Paste your CV and press “Check my CV”. The results appear here at once.",
+      "summary": "{{passed}} of {{total}} checks passed",
+      "sample": "These are the results for the sample CV of a made-up person.",
+      "stale": "You changed the text. Press “Check my CV” again to update the results.",
+      "flat": "Your text came without line breaks, so we could not check headings and paragraphs properly. For a fuller check, copy the text from the Word file.",
+      "truncated": "The text is very long, so we checked only the first part of it.",
+      "why": "Why it matters:",
+      "fix": "How to fix it:",
+      "groups": {
+        "fix": "Fix first",
+        "improve": "Could be better",
+        "good": "Good"
+      },
+      "groupTexts": {
+        "fix": "These can stop an employer from calling you.",
+        "improve": "These are suggestions. Change what fits you and the job.",
+        "good": "Nothing to change here."
+      }
+    },
+    "match": {
+      "title": "Your CV and the job post",
+      "missing": "Not found in your CV",
+      "found": "Found in your CV",
+      "noneMissing": "Nothing. Your CV has all the words we compared.",
+      "noneFound": "None of the words we compared.",
+      "advice": "Add a missing word only if it is true for you, and show where you used that skill. If you wrote it in another way, use the job post's own word.",
+      "how": "We compare common skill names, and words the job post uses more than once.",
+      "mixed": "Your CV and the job post are in different languages, so we compared only common skill names.",
+      "short": "The job post is too short to compare. Paste its full text, with the requirements.",
+      "few": "We found no clear skill words in this job post, so there is nothing to compare.",
+      "add": "Add a job post above and check again to see which of its words your CV does not have."
+    },
+    "checks": {
+      "placeholders": {
+        "title": "Parts not filled in",
+        "why": "A leftover such as “Your Name” or XXXX looks careless, and the employer can't use it.",
+        "found": {
+          "found": "Lines that still look unfinished: {{n}}",
+          "fix": "Write your own details there, or delete the line."
+        },
+        "none": {
+          "found": "We found no leftovers such as “Your Name” or XXXX."
+        }
+      },
+      "phone": {
+        "title": "Mobile number",
+        "why": "Many employers here call first. If the number is missing or wrong, they can't reach you.",
+        "missing": {
+          "found": "We found no mobile number.",
+          "fix": "Write your number at the top, under your name. Use one that is always on."
+        },
+        "wrongLength": {
+          "found": "This number has {{n}} digits. A Bangladeshi mobile number has 11.",
+          "fix": "Check it digit by digit and correct it."
+        },
+        "other": {
+          "found": "We found a phone number, but it is not a Bangladeshi mobile number.",
+          "fix": "If you live in Bangladesh, add your mobile number too. If you live abroad, keep this one with its country code."
+        },
+        "onlyReference": {
+          "found": "The only mobile number we found is in the References part.",
+          "fix": "Write your own number at the top, under your name."
+        },
+        "found": {
+          "found": "We found your mobile number. Check that it is right."
+        }
+      },
+      "email": {
+        "title": "Email address",
+        "why": "Interview dates often come by email, so the address must be right and easy to read.",
+        "missing": {
+          "found": "We found no email address.",
+          "fix": "Add one near your phone number. A simple address with your own name is best."
+        },
+        "broken": {
+          "found": "This email address looks broken.",
+          "fix": "Look for a space, a comma or a missing “.com”, and write the full address."
+        },
+        "typo": {
+          "found": "The end of this address looks like a typing mistake.",
+          "fix": "Check the part after @. It should be a real one, such as gmail.com or yahoo.com."
+        },
+        "casual": {
+          "found": "We found your address, but it reads like a nickname.",
+          "fix": "Make a new address with your real name, and use it for job applications."
+        },
+        "digits": {
+          "found": "We found your address. It has a long number in it.",
+          "fix": "It works, but people can easily mistype it. A shorter address with your name is safer."
+        },
+        "onlyReference": {
+          "found": "The only email address we found is in the References part.",
+          "fix": "Write your own email at the top, near your phone number."
+        },
+        "found": {
+          "found": "We found your email address. Check that it is right."
+        }
+      },
+      "education": {
+        "title": "Education",
+        "why": "Most job posts here ask for a degree or an exam, so employers look for this part.",
+        "missing": {
+          "found": "We found no education section, and no degree, HSC or SSC.",
+          "fix": "Add an Education section. Write the degree or exam, the institution, the year and the result, newest first."
+        },
+        "noHeading": {
+          "found": "We found your studies, but no clear heading above them.",
+          "fix": "Write “Education” or “Educational Qualification” on its own line above them."
+        },
+        "found": {
+          "found": "We found an education section."
+        }
+      },
+      "experience": {
+        "title": "Experience",
+        "why": "This part shows what you can already do. For a fresher, training, projects and volunteer work can show it too.",
+        "missing": {
+          "found": "We found no experience, training or project section.",
+          "fix": "Add your jobs, newest first. No job yet? Add an internship, training, a university project or volunteer work."
+        },
+        "noHeading": {
+          "found": "You write about a job, but we found no clear heading for it.",
+          "fix": "Write “Work Experience” on its own line above your jobs."
+        },
+        "fresher": {
+          "found": "We found no job section, but we found training, projects or volunteer work. That is fine for a fresher."
+        },
+        "found": {
+          "found": "We found an experience section."
+        }
+      },
+      "skills": {
+        "title": "Skills",
+        "why": "Employers and job portals often search CVs by the name of a skill, such as Tally or MS Excel.",
+        "missing": {
+          "found": "We found no skills section.",
+          "fix": "Add a short list of skills you really have. Name the tools: “MS Excel, Tally”, not only “computer”."
+        },
+        "noHeading": {
+          "found": "We found some skills, but no heading for them.",
+          "fix": "Put them together under the heading “Skills”."
+        },
+        "found": {
+          "found": "We found a skills section."
+        }
+      },
+      "numbers": {
+        "title": "Results with numbers",
+        "why": "“Served 60 customers a day” tells an employer more than “Dealt with customers”.",
+        "noDetails": {
+          "found": "Your experience section says very little about the work you did.",
+          "fix": "Under each job, write 2 to 4 short points: what you did, how much of it, and what changed."
+        },
+        "none": {
+          "found": "We looked at {{total}} points in your experience and found no number that shows a result. For example:",
+          "fix": "Add a number where you know the true one: customers a day, people in the team, money or time saved. Never invent a number."
+        },
+        "few": {
+          "found": "Points in your experience with a number: {{n}} of {{total}}",
+          "fix": "Add a number to two or three more points, but only if you know the true one."
+        },
+        "found": {
+          "found": "Points in your experience with a number: {{n}} of {{total}}"
+        }
+      },
+      "grades": {
+        "title": "Exam results",
+        "why": "Many job posts here ask for a minimum GPA, CGPA or division.",
+        "missing": {
+          "found": "We found your education, but no GPA, CGPA or division.",
+          "fix": "Write the result beside each exam, with its scale: “CGPA 3.45 out of 4.00”."
+        },
+        "found": {
+          "found": "We found your exam results."
+        }
+      },
+      "phrases": {
+        "title": "Overused phrases",
+        "why": "Many CVs use the same phrases, so they say nothing special about you.",
+        "many": {
+          "found": "Overused phrases in your CV: {{n}}",
+          "fix": "Replace them with something you really did. “Closed the monthly accounts of 2 factories” is stronger than “hard working”."
+        },
+        "one": {
+          "found": "We found only one overused phrase. One is fine."
+        },
+        "none": {
+          "found": "We found no overused phrases from our list."
+        }
+      },
+      "paragraphs": {
+        "title": "Long paragraphs",
+        "why": "Employers read many CVs quickly. A long block of text is easy to skip.",
+        "long": {
+          "found": "Paragraphs with more than 70 words: {{n}}",
+          "fix": "Break each one into short points of one or two lines."
+        },
+        "none": {
+          "found": "We found no paragraph with more than 70 words."
+        }
+      },
+      "length": {
+        "title": "Length",
+        "why": "One or two pages is usual for jobs in Bangladesh.",
+        "short": {
+          "found": "Your CV has about {{n}} words, which is very short.",
+          "fix": "Add more detail about your work, education and skills."
+        },
+        "long": {
+          "found": "Your CV has about {{n}} words. That is usually more than two pages.",
+          "fix": "Cut old, repeated and unrelated details. For teaching, research and very senior jobs, a longer CV can be fine."
+        },
+        "ok": {
+          "found": "Your CV has about {{n}} words. That isn't too short or too long."
+        }
+      },
+      "references": {
+        "title": "References and declaration",
+        "why": "Many local employers expect two references, and government and bank jobs often want a signed declaration.",
+        "missing": {
+          "found": "We found no references and no declaration.",
+          "fix": "Add two people who know your work or studies, with their phone numbers. Don't use relatives, and ask them first. For multinational or foreign jobs, you can often leave this out."
+        },
+        "references": {
+          "found": "We found references. If the job post asks for a declaration too, add one at the end."
+        },
+        "declaration": {
+          "found": "We found a declaration. If the job post asks for references, add two people with their phone numbers."
+        },
+        "both": {
+          "found": "We found references and a declaration."
+        }
+      }
+    },
+    "next": {
+      "title": "What to do next",
+      "tryTitle": "Make a better CV",
+      "tryText": "Type your details and watch a real CV template fill in. You need a free account only to save it and download the PDF.",
+      "tryButton": "Try it without an account",
+      "atsTitle": "Get deeper feedback",
+      "atsText": "Our AI ATS checker compares your CV with a job post and explains what to change. It is a Premium feature, and it sends your CV text to an AI service.",
+      "atsButton": "See the AI ATS checker"
+    },
+    "howTitle": "How to check your CV",
+    "steps": [
+      {
+        "name": "Copy your CV",
+        "text": "Open your CV, select all the text and copy it. On a phone, press and hold the text, then choose Select all."
+      },
+      {
+        "name": "Paste and check",
+        "text": "Paste it in the first box and press “Check my CV”."
+      },
+      {
+        "name": "Add the job post",
+        "text": "Paste the job post in the second box to see which of its skills and words your CV does not have."
+      },
+      {
+        "name": "Fix and check again",
+        "text": "Change your CV, starting with “Fix first”. Then paste the new text and check again."
+      }
+    ],
+    "limitsTitle": "What this checklist can't tell you",
+    "limitsText": "It reads only the text you paste and follows fixed rules. Please check these things yourself:",
+    "limits": [
+      "If what you wrote is true and fits the job.",
+      "Spelling and grammar.",
+      "Design, photo, fonts and number of pages.",
+      "How a job portal's software reads your PDF or Word file.",
+      "Sections with an unusual heading. The checklist may miss them."
+    ],
+    "faqs": [
+      {
+        "q": "Is the CV checker free?",
+        "a": "Yes. It is free, you don't need an account, and you can use it as many times as you like."
+      },
+      {
+        "q": "Is my CV sent or saved anywhere?",
+        "a": "No. The check runs in your browser. Your text is not sent to us or to anyone else, and it is not saved. We may count that someone used the checker, but never what they pasted."
+      },
+      {
+        "q": "Is this an ATS score?",
+        "a": "No. It is a checklist with fixed rules, so it gives no score out of 100. Our AI ATS checker gives a score, but it is a separate Premium feature and it sends your CV text to an AI service."
+      },
+      {
+        "q": "Can I check a Bangla CV?",
+        "a": "Yes. Paste a CV in Bangla, in English or in both. The checklist knows Bangla headings and digits. It can't read text typed in an old Bijoy font such as SutonnyMJ, so change that text to Unicode first."
+      },
+      {
+        "q": "Can I upload a PDF or Word file?",
+        "a": "Not here. Open the file, select all the text, copy it and paste it. If you can't select any text in your PDF, the text is saved as a picture, and job portals may not be able to read it either."
+      },
+      {
+        "q": "It says a section is missing, but my CV has it. Why?",
+        "a": "The checklist looks for common headings, such as “Education” or “Work Experience”, on their own line. It can miss an unusual heading, or text that moved when you copied it from a PDF. If the section is there, you can ignore that result. A common heading is still easier for employers to find."
+      }
+    ],
+    "featuresTitle": "What the checker does"
+  },
+  "support": {
+    "whatsapp": "Chat on WhatsApp",
+    "whatsappShort": "WhatsApp",
+    "whatsappMessage": "Hello, I have a question about AI CV Builder BD."
+  },
+  "payHelp": {
+    "walletList": "{{first}} or {{last}}",
+    "title": "How paying works",
+    "intro": "You send the money from your own wallet, and a person here checks it. We can't take money from your account.",
+    "steps": [
+      {
+        "title": "Choose what you need",
+        "text": "Pick a pass or an extra. You make a free account, so we know where to add it. You see the exact amount before you send anything."
+      },
+      {
+        "title": "Send the money",
+        "text": "Use {{wallets}} to send that amount to the number shown at checkout. Then enter the number you paid from and the transaction ID (TrxID) from your payment message."
+      },
+      {
+        "title": "A person checks it",
+        "text": "Your Billing page shows “{{checking}}”, then “{{approved}}” when your Premium or credits are ready. If we can't confirm the payment, it shows “{{declined}}”. If we wrote a reason, you see it there too."
+      }
+    ],
+    "pinTitle": "We never ask for your PIN or OTP",
+    "pinText": "We only need the number you paid from and the transaction ID. If anyone asks for your PIN or OTP in our name, don't give it.",
+    "answers": [
+      {
+        "q": "What if I typed the wrong transaction ID?",
+        "a": "Don't send the money again. After we check it, your Billing page shows the payment as “{{declined}}”. Check the ID in your payment message and submit it again."
+      },
+      {
+        "q": "What if I pay twice by mistake?",
+        "a": "Contact us with both transaction IDs. We'll either fix it or refund the extra payment in full."
+      },
+      {
+        "q": "Can I get my money back?",
+        "a": "Yes, in full, if you ask within 3 days of buying and before using it. Using it means downloading a PDF without the small line or in a Premium template, or using an AI request from a pack or a CV screening. After that, passes and used credits aren't refundable."
+      },
+      {
+        "q": "Do I get a receipt?",
+        "a": "Yes. You can print a receipt for every approved payment from your Billing page."
+      }
+    ],
+    "refundLink": "Read the refund policy",
+    "contactLink": "Contact us"
+  },
+  "reviews": {
+    "title": "Reviews from people who used it",
+    "average": "{{average}} out of 5",
+    "total_one": "{{n}} review",
+    "total_other": "{{n}} reviews",
+    "how": "Only people who made a CV here can write a review. We check each one for spam, fakes, abuse and private details before it shows. Critical reviews are shown too, and nobody gets anything for writing one.",
+    "stars": "{{n}} out of 5 stars",
+    "verified": "Verified buyer",
+    "verifiedHelp": "“Verified buyer” means we checked and approved a payment from this person's account.",
+    "reply": "Reply from AI CV Builder BD",
+    "more": "Show more reviews",
+    "showing": "Showing {{shown}} of {{total}} reviews",
+    "moreFailed": "Couldn't load more reviews. Please try again.",
+    "ratings": {
+      "1": "1 star: very bad",
+      "2": "2 stars: not good",
+      "3": "3 stars: okay",
+      "4": "4 stars: good",
+      "5": "5 stars: very good"
+    },
+    "prompt": {
+      "title": "How was making your CV here?",
+      "text": "Tell other job seekers in a few words, good or bad. We show critical reviews too.",
+      "write": "Write a review",
+      "dismiss": "No, thanks"
+    },
+    "page": {
+      "title": "Your review",
+      "intro": "Tell other job seekers how it went for you. Real experiences help them decide.",
+      "points": [
+        "Low ratings are welcome. We show them just like high ones.",
+        "You get nothing in return, for a good review or a bad one.",
+        "A person reads each review before it shows. We only look for spam, fakes, abuse and private details."
+      ],
+      "loadFailed": "Couldn't load your review. Check your connection and try again.",
+      "noCvTitle": "Make a CV first",
+      "noCvText": "Reviews here come only from people who have used the site. Make a CV, then come back and tell others how it went.",
+      "noCvLink": "Make my CV",
+      "adminTitle": "Admin accounts can't write a review",
+      "adminText": "Reviews come only from customers. You can check and answer them in the admin area.",
+      "adminLink": "Open customer reviews"
+    },
+    "form": {
+      "newTitle": "Write a review",
+      "editTitle": "Change your review",
+      "editNote": "After you change it, we check it again. Until then it isn't shown on the site. If we wrote a reply, it is removed.",
+      "rating": "How many stars do you give?",
+      "ratingHint": "Choose from 1 (very bad) to 5 (very good).",
+      "text": "Your review",
+      "textHint": "What worked well? What didn't? Leave out phone numbers, email addresses and links.",
+      "counter": "{{n}} of {{max}} characters.",
+      "name": "Name to show",
+      "nameHint": "Everyone sees this name. A short one, such as “Rahim U.”, is fine.",
+      "detail": "A little about you (optional)",
+      "detailHint": "Everyone sees this too. For example: Accountant, Dhaka",
+      "publicTitle": "What everyone will see",
+      "publicText": "Your stars, your review, and the name and detail you wrote above, with the date. They are shown on this website, for example on the home page, and anyone can read them without an account. If we have approved a payment from you, “Verified buyer” is shown too.",
+      "privateText": "Your email, phone number, CV and payment details are not shown.",
+      "consent": "I agree that my stars, review, name and detail are shown to everyone on this website.",
+      "submit": "Send review",
+      "submitEdit": "Send changes",
+      "sent": "Thank you! We'll read your review before it shows.",
+      "failed": "Your review couldn't be sent. Check your connection and try again.",
+      "tooMany": "You've sent your review many times. Please try again in an hour."
+    },
+    "problems": {
+      "rating": "Choose 1 to 5 stars.",
+      "textShort": "Write a little more: at least {{min}} characters.",
+      "textLong": "Please make it shorter: {{max}} characters or fewer.",
+      "contactDetails": "Leave out phone numbers and email addresses. Everyone can see your review.",
+      "link": "Leave out links and website addresses.",
+      "name": "Write the name to show.",
+      "consent": "Tick the box if you agree. We can't show your review without it."
+    },
+    "mine": {
+      "status": {
+        "pending": "Waiting to be checked",
+        "published": "Shown on the site",
+        "hidden": "Not shown on the site"
+      },
+      "help": {
+        "pending": "A person reads it before it shows. Come back to this page to see the result.",
+        "published": "Everyone can see it now. Thank you for helping other job seekers."
+      },
+      "reasons": {
+        "spam": "It looks like advertising or spam.",
+        "abusive": "It has insults, threats or hateful words.",
+        "private_info": "It has someone's private information, such as a phone number or an address.",
+        "not_genuine": "It doesn't seem to be about really using this site.",
+        "unknown": "It doesn't follow one of our review rules: no spam, fakes, abuse or private information."
+      },
+      "hiddenHelp": "A low rating is never the reason. You can change your review and send it again. If you think this is a mistake, tell us.",
+      "contact": "Contact us",
+      "editHelp": "If you change it, we check it again. Until then it isn't shown on the site.",
+      "deleteTitle": "Delete your review?",
+      "deleteText": "It is removed from the site too. You can write a new one later.",
+      "deleted": "Your review was deleted.",
+      "deleteFailed": "Couldn't delete your review. Please try again."
+    }
+  },
+  "tryCv": {
+    "seoTitle": "Try Our Free CV Maker: No Account Needed",
+    "seoDescription": "Type your details and watch a real CV template fill in, in English or Bangla. No account needed to try; a free one saves it and downloads the PDF.",
+    "h1": "Try it now: make a CV without an account",
+    "intro": "Type your details and watch a real CV template fill in as you go. You need a free account only to save the CV and download the PDF.",
+    "facts": [
+      "No account or payment to try",
+      "Your text stays on this device",
+      "CV in English or Bangla"
+    ],
+    "template": {
+      "label": "CV design",
+      "choose": "Choose a design",
+      "change": "Change the CV design. Now: {{name}}",
+      "dialogTitle": "Choose a design",
+      "dialogText": "The small pictures show an example CV with a made-up person. Your own text goes into the design you choose.",
+      "free": "Free",
+      "freeTitle": "Free designs",
+      "premiumTitle": "Premium designs",
+      "premium": "Premium",
+      "premiumTrial": "Premium, included in the free trial",
+      "loadFailed": "The designs couldn't be loaded."
+    },
+    "example": {
+      "show": "Show me an example",
+      "back": "Back to my CV",
+      "badge": "Example",
+      "note": "This is an example of a made-up person. Your own CV has not changed."
+    },
+    "view": {
+      "label": "Show the form or the CV",
+      "form": "Fill in",
+      "preview": "See my CV"
+    },
+    "preview": {
+      "label": "Preview of the CV",
+      "empty": "Start typing and your CV fills in here.",
+      "live": "Your CV updates as you type."
+    },
+    "form": {
+      "legend": "Your CV details",
+      "about": "About you",
+      "jobHint": "Most recent job first. No job yet? Leave this empty. You can add training and projects after you save.",
+      "duties": "What did you do there?",
+      "dutiesHint": "One point on each line. Use numbers where you can."
+    },
+    "privacy": {
+      "title": "Your text stays on this device",
+      "text": "It is kept only in this browser, so you can come back and continue. It is not sent to us until you save it to an account. On a shared computer, clear it when you finish.",
+      "clear": "Clear what I typed",
+      "confirmTitle": "Clear everything you typed?",
+      "confirmText": "It will be removed from this device. You can't undo this.",
+      "cleared": "Cleared from this device.",
+      "notKept": "This browser can't keep your text. If you close or reload the page, it will be lost."
+    },
+    "save": {
+      "title": "Ready to save and download?",
+      "text": "Saving the CV and downloading the PDF need a free account. Everything you typed moves into it, and then you can add a photo, training and references.",
+      "button": "Save and download: free account",
+      "short": "Save and download",
+      "pdf": "The free PDF looks like this preview. It has one small grey line at the end, saying the CV was made with AI CV Builder BD. Nothing is blurred or hidden, and Premium PDFs don't have the line.",
+      "premiumNote": "“{{name}}” is a Premium design. On the Free plan we put your CV in a free design instead. Your text stays the same.",
+      "trialNote": "“{{name}}” is a Premium design. The {{days}}-day free trial includes it, with no payment details needed. Without the trial, we put your CV in a free design instead. Your text stays the same.",
+      "trialButton": "Start the {{days}}-day free trial and save",
+      "hasAccount": "Already have an account?",
+      "login": "Log in and save",
+      "accountTitle": "Save it to your account",
+      "accountText": "Your CV opens in the editor, where you can add a photo, training and references and download the PDF.",
+      "accountButton": "Save to my account",
+      "accountTrial": "Start the free trial first",
+      "accountPremium": "See Premium"
+    },
+    "howTitle": "How it works",
+    "steps": [
+      {
+        "name": "Type your details",
+        "text": "Name, job title, education, work and skills. Leave out anything you don't have yet."
+      },
+      {
+        "name": "See it in a real design",
+        "text": "The preview is the same page the PDF is made from. Change the design or the CV language at any time."
+      },
+      {
+        "name": "Save it when you like it",
+        "text": "Sign up free and your text comes with you. Finish the CV in the editor and download the PDF."
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Do I need an account?",
+        "a": "Not to try it. You can type your details, change the design and see your CV without signing up. Saving the CV and downloading the PDF need a free account."
+      },
+      {
+        "q": "Where is my text kept?",
+        "a": "Only in this browser, on this device, so you can come back and continue. It is not sent to us until you save it to an account. On a shared computer, press “Clear what I typed” when you finish."
+      },
+      {
+        "q": "What happens to my text when I sign up?",
+        "a": "Your text, the design and the CV language move into your account and open in the editor. There you can add a photo, training, references and personal details, then download the PDF."
+      },
+      {
+        "q": "What does the free PDF look like?",
+        "a": "With a free design, like the preview on this page: A4, with one small grey line at the very end that names AI CV Builder BD. Nothing is blurred or hidden. Premium PDFs don't have the line."
+      },
+      {
+        "q": "Can I use a Premium design?",
+        "a": "You can try every design here. To save a CV in a Premium design you need Premium. When a free trial is on offer, you see it on this page after you choose such a design. Without Premium, we save your CV in a free design and your text stays the same."
+      }
+    ],
+    "templatesLink": "See all CV templates",
+    "checkerLink": "Already have a CV? Check it free",
+    "import": {
+      "working": "Saving your CV to your account…",
+      "workingText": "Please keep this page open.",
+      "cvTitle": "{{job}} CV",
+      "limitTitle": "There is no room for another CV",
+      "limitText": "You have reached your plan's CV limit. Delete a CV you don't need and try again, or get Premium for more CVs. What you typed is still on this device.",
+      "myCvs": "See my CVs",
+      "trial": "See the free trial",
+      "premium": "See Premium",
+      "failedTitle": "Your CV isn't saved yet",
+      "failedText": "Something went wrong. It may be the internet connection. What you typed is still on this device.",
+      "skip": "Start with an empty CV",
+      "textPending": "Your CV was made, but your text isn't in it yet. Press “{{button}}” to put it in."
+    },
+    "swap": {
+      "premium": "“{{name}}” is a Premium design, so we saved your CV in “{{used}}”, a free one.",
+      "gone": "The design you chose is no longer offered, so we saved your CV in “{{used}}”.",
+      "how": "Want “{{name}}”? Premium includes it. When you have Premium, choose it again under “{{step}}”.",
+      "howTrial": "Want “{{name}}”? The {{days}}-day free trial includes it. Start the trial, then choose the design again under “{{step}}”.",
+      "trialLink": "Go to the free trial",
+      "premiumLink": "See Premium",
+      "textHere": "All your text is here."
+    },
+    "card": {
+      "title": "You started a CV before signing up",
+      "text": "It is only on this device. Continue to save it to your account.",
+      "continue": "Continue",
+      "discard": "Discard",
+      "discardTitle": "Discard this CV?",
+      "discardText": "What you typed will be removed from this device. You can't undo this."
+    }
+  },
+  "receipt": {
+    "open": "Receipt",
+    "title": "Payment receipt",
+    "print": "Print or save as PDF",
+    "number": "Receipt no.",
+    "paidBy": "Paid by",
+    "item": "For",
+    "period": "Premium period",
+    "price": "Price",
+    "discount": "Discount",
+    "method": "Paid with",
+    "from": "Paid from",
+    "submitted": "Submitted",
+    "approved": "Approved",
+    "total": "Total paid",
+    "note": "This is a record of your payment, not a VAT or tax invoice."
   }
 }

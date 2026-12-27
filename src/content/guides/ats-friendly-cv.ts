@@ -55,8 +55,8 @@ const body: GuideBody = {
       {
         heading: "Test your CV before you apply",
         paragraphs: [
-          "Open your PDF, select all the text and paste it into a plain note. If sections are missing or the order is jumbled, an ATS will struggle too.",
-          "The ATS checker in your AI CV Builder BD dashboard shows how software reads your CV. Paste the job post to see which keywords from the circular are missing.",
+          "Open your PDF, select all the text and paste it into a plain note. If sections are missing or the order is jumbled, an ATS will struggle too. If you wrote a Bangla CV in AI CV Builder BD, choose Print in the download window and save as PDF, because the normal download keeps Bangla text as a picture.",
+          "The AI ATS checker in AI CV Builder BD, which is part of Premium, gives an AI estimate of how well the text of your CV works for an ATS. Paste the job post to see which keywords from the circular are missing.",
         ],
       },
     ],
@@ -127,8 +127,8 @@ const body: GuideBody = {
       {
         heading: "আবেদনের আগে সিভি যাচাই করুন",
         paragraphs: [
-          "পিডিএফটি খুলে সব লেখা সিলেক্ট করে একটি সাধারণ নোটে পেস্ট করুন। কোনো অংশ না এলে বা ক্রম এলোমেলো হলে ATS-ও সমস্যায় পড়বে।",
-          "এআই সিভি বিল্ডার বিডির ড্যাশবোর্ডের ATS চেকার দেখায় সফটওয়্যার আপনার সিভি কীভাবে পড়ে। চাকরির বিজ্ঞপ্তি পেস্ট করলে কোন কিওয়ার্ড বাদ পড়েছে তাও দেখতে পাবেন।",
+          "পিডিএফটি খুলে সব লেখা সিলেক্ট করে একটি সাধারণ নোটে পেস্ট করুন। কোনো অংশ না এলে বা ক্রম এলোমেলো হলে ATS-ও সমস্যায় পড়বে। এআই সিভি বিল্ডার বিডিতে বাংলা সিভি বানালে ডাউনলোডের জানালায় প্রিন্ট বেছে নিয়ে পিডিএফ হিসেবে সেভ করুন, কারণ সাধারণ ডাউনলোডে বাংলা লেখা ছবি হিসেবে থাকে।",
+          "এআই সিভি বিল্ডার বিডির এআই ATS চেকার প্রিমিয়ামের অংশ। আপনার সিভির লেখা ATS-এর জন্য কতটা উপযোগী, এটি তার একটি অনুমান দেয়। চাকরির বিজ্ঞপ্তি পেস্ট করলে কোন কিওয়ার্ড বাদ পড়েছে তাও দেখতে পাবেন।",
         ],
       },
     ],

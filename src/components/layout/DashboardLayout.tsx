@@ -1,10 +1,12 @@
 import { Link, Outlet, useLocation, useNavigate } from "react-router-dom";
-import { Bot, Briefcase, ChevronRight, CreditCard, FileText, Languages, LayoutDashboard, LogOut, Mail, Menu, MessagesSquare, Package, Settings, Shield, ShoppingBag, Sparkles, Target, X } from "lucide-react";
+import { Bot, Briefcase, ChevronRight, CreditCard, FileText, Languages, LayoutDashboard, LogOut, Mail, Menu, MessagesSquare, Package, Settings, Shield, ShoppingBag, Sparkles, Star, Target, X } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { signOut } from "@/lib/signOut";
 import { useAuthStore } from "@/store/authStore";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { PaymentStatusBanner } from "@/components/billing/PaymentStatusBanner";
 import { SEO } from "@/components/seo/SEO";
 import { setLanguage } from "@/i18n";
 import { cn } from "@/lib/utils";
@@ -22,6 +24,7 @@ const navItems = [
   { to: "/dashboard/shop", icon: ShoppingBag, key: "shop" },
   { to: "/dashboard/orders", icon: Package, key: "orders" },
   { to: "/dashboard/screening", icon: Briefcase, key: "screening" },
+  { to: "/dashboard/review", icon: Star, key: "review" },
   { to: "/dashboard/settings", icon: Settings, key: "settings" },
 ] as const;
 
@@ -29,7 +32,7 @@ export function DashboardLayout() {
   const { t, i18n } = useTranslation();
   const location = useLocation();
   const navigate = useNavigate();
-  const { user, logout } = useAuthStore();
+  const { user } = useAuthStore();
   const [sidebarOpen, setSidebarOpen] = useState(false);
   // The plan saved at sign-in can be stale (a trial ended, a payment was approved)
   useRefreshUser();
@@ -140,7 +143,7 @@ export function DashboardLayout() {
                   variant="ghost"
                   size="sm"
                   onClick={() => {
-                    logout();
+                    signOut();
                     navigate("/");
                   }}
                   aria-label={t("dashboardNav.logout")}
@@ -152,6 +155,7 @@ export function DashboardLayout() {
             </div>
           </header>
           <main className="flex-1 overflow-auto p-4 lg:p-8">
+            <PaymentStatusBanner />
             <Outlet />
           </main>
         </div>

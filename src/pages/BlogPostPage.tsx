@@ -104,7 +104,7 @@ export default function BlogPostPage() {
             <h2 className="text-2xl font-semibold">{t("landing.finalTitle")}</h2>
             <p className="mt-2 text-white/90">{t("landing.finalText")}</p>
             <Button asChild className="mt-5 bg-white text-blue-700 hover:bg-white/90">
-              <Link to="/register">{t("landing.heroCta")}</Link>
+              <Link to={lp("/try")}>{t("landing.tryCta")}</Link>
             </Button>
           </section>
 
