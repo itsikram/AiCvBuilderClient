@@ -33,6 +33,8 @@ const LOCALIZED_PREFIXES = [
   "/blog",
   "/contact",
   "/jobs",
+  "/try",
+  "/cv-checker",
   "/photo-signature-resizer",
   "/marriage-biodata-maker",
   "/privacy",

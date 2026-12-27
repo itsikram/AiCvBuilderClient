@@ -13,8 +13,8 @@ export const GUIDE_META: GuideMeta[] = [
   {
     "slug": "cv-format-bangladesh",
     "sample": "experienced",
-    "updated": "2026-12-23",
-    "ctaHref": "/register",
+    "updated": "2026-12-27",
+    "ctaHref": "/try",
     "related": [
       "best-free-cv-maker",
       "fresher-cv-format",
@@ -39,8 +39,8 @@ export const GUIDE_META: GuideMeta[] = [
   {
     "slug": "cv-format-pdf-download",
     "sample": "experienced",
-    "updated": "2026-11-05",
-    "ctaHref": "/register",
+    "updated": "2026-12-27",
+    "ctaHref": "/try",
     "related": [
       "best-free-cv-maker",
       "cv-format-bangladesh",
@@ -64,8 +64,8 @@ export const GUIDE_META: GuideMeta[] = [
   {
     "slug": "best-free-cv-maker",
     "sample": "fresher",
-    "updated": "2026-11-08",
-    "ctaHref": "/register",
+    "updated": "2026-12-27",
+    "ctaHref": "/try",
     "related": [
       "cv-format-bangladesh",
       "cv-format-pdf-download",
@@ -91,7 +91,7 @@ export const GUIDE_META: GuideMeta[] = [
     "slug": "fresher-cv-format",
     "sample": "fresher",
     "updated": "2026-10-19",
-    "ctaHref": "/register",
+    "ctaHref": "/try",
     "related": [
       "cv-format-bangladesh",
       "cv-writing-tips",
@@ -117,7 +117,7 @@ export const GUIDE_META: GuideMeta[] = [
     "slug": "biodata-format",
     "sample": "government",
     "updated": "2026-10-19",
-    "ctaHref": "/register",
+    "ctaHref": "/try",
     "related": [
       "government-job-cv",
       "cv-format-bangladesh",
@@ -141,7 +141,7 @@ export const GUIDE_META: GuideMeta[] = [
     "slug": "government-job-cv",
     "sample": "government",
     "updated": "2026-10-19",
-    "ctaHref": "/register",
+    "ctaHref": "/try",
     "related": [
       "cv-format-bangladesh",
       "biodata-format",
@@ -166,8 +166,8 @@ export const GUIDE_META: GuideMeta[] = [
   },
   {
     "slug": "ai-ats-checker",
-    "updated": "2026-11-12",
-    "ctaHref": "/register",
+    "updated": "2026-12-27",
+    "ctaHref": "/register?trial=1&next=%2Fdashboard%2Fats",
     "related": [
       "ats-friendly-cv",
       "cv-writing-tips",
@@ -177,7 +177,7 @@ export const GUIDE_META: GuideMeta[] = [
     ],
     "en": {
       "title": "AI ATS Checker – Check Your CV's ATS Score Online",
-      "description": "Check your CV's ATS score with AI. See missing keywords for a job circular, strengths, weaknesses and fixes. Upload a PDF or DOCX. Try it free, no card.",
+      "description": "Check your CV's ATS score with AI: missing keywords for a job circular, strengths, weaknesses and fixes. Upload a PDF or DOCX. Premium, with a free trial.",
       "h1": "AI ATS Checker: Check Your CV's ATS Score Online",
       "label": "AI ATS checker"
     },
@@ -192,7 +192,7 @@ export const GUIDE_META: GuideMeta[] = [
     "slug": "bank-job-cv",
     "sample": "bank",
     "updated": "2026-11-05",
-    "ctaHref": "/register",
+    "ctaHref": "/try",
     "related": [
       "cv-format-bangladesh",
       "government-job-cv",
@@ -216,8 +216,8 @@ export const GUIDE_META: GuideMeta[] = [
   {
     "slug": "bdjobs-cv-format",
     "sample": "experienced",
-    "updated": "2026-10-19",
-    "ctaHref": "/register",
+    "updated": "2026-12-27",
+    "ctaHref": "/try",
     "related": [
       "cv-format-bangladesh",
       "cv-writing-tips",
@@ -240,8 +240,8 @@ export const GUIDE_META: GuideMeta[] = [
   {
     "slug": "cv-writing-tips",
     "sample": "experienced",
-    "updated": "2026-10-19",
-    "ctaHref": "/register",
+    "updated": "2026-12-27",
+    "ctaHref": "/try",
     "related": [
       "cv-format-bangladesh",
       "fresher-cv-format",
@@ -267,8 +267,8 @@ export const GUIDE_META: GuideMeta[] = [
   {
     "slug": "ats-friendly-cv",
     "sample": "experienced",
-    "updated": "2026-11-05",
-    "ctaHref": "/register",
+    "updated": "2026-12-27",
+    "ctaHref": "/try",
     "related": [
       "ai-ats-checker",
       "cv-writing-tips",
@@ -292,7 +292,7 @@ export const GUIDE_META: GuideMeta[] = [
   {
     "slug": "cover-letter-bangladesh",
     "updated": "2026-10-19",
-    "ctaHref": "/register",
+    "ctaHref": "/register?trial=1&next=%2Fdashboard%2Fcover-letters",
     "related": [
       "cv-writing-tips",
       "bdjobs-cv-format",
@@ -318,7 +318,7 @@ export const GUIDE_META: GuideMeta[] = [
   {
     "slug": "abroad-job-cv",
     "updated": "2026-11-05",
-    "ctaHref": "/register",
+    "ctaHref": "/try",
     "related": [
       "cv-format-bangladesh",
       "ats-friendly-cv",
@@ -342,7 +342,7 @@ export const GUIDE_META: GuideMeta[] = [
     "slug": "career-objective-for-cv",
     "sample": "fresher",
     "updated": "2026-12-13",
-    "ctaHref": "/register",
+    "ctaHref": "/try",
     "related": [
       "fresher-cv-format",
       "cv-writing-tips",
@@ -367,7 +367,7 @@ export const GUIDE_META: GuideMeta[] = [
     "slug": "ngo-job-cv",
     "sample": "experienced",
     "updated": "2026-12-13",
-    "ctaHref": "/register",
+    "ctaHref": "/try",
     "related": [
       "cv-format-bangladesh",
       "government-job-cv",
@@ -390,7 +390,7 @@ export const GUIDE_META: GuideMeta[] = [
   {
     "slug": "job-interview-questions",
     "updated": "2026-12-13",
-    "ctaHref": "/register",
+    "ctaHref": "/try",
     "related": [
       "career-objective-for-cv",
       "bank-job-cv",
@@ -415,7 +415,7 @@ export const GUIDE_META: GuideMeta[] = [
     "slug": "teacher-job-cv",
     "sample": "experienced",
     "updated": "2026-12-13",
-    "ctaHref": "/register",
+    "ctaHref": "/try",
     "related": [
       "government-job-cv",
       "cv-format-bangladesh",
@@ -438,7 +438,7 @@ export const GUIDE_META: GuideMeta[] = [
   {
     "slug": "job-application-letter",
     "updated": "2026-12-14",
-    "ctaHref": "/register",
+    "ctaHref": "/try",
     "related": [
       "cover-letter-bangladesh",
       "government-job-cv",
@@ -463,7 +463,7 @@ export const GUIDE_META: GuideMeta[] = [
     "slug": "skills-for-cv",
     "sample": "experienced",
     "updated": "2026-12-14",
-    "ctaHref": "/register",
+    "ctaHref": "/try",
     "related": [
       "cv-writing-tips",
       "ats-friendly-cv",
@@ -487,7 +487,7 @@ export const GUIDE_META: GuideMeta[] = [
     "slug": "garments-job-cv",
     "sample": "experienced",
     "updated": "2026-12-14",
-    "ctaHref": "/register",
+    "ctaHref": "/try",
     "related": [
       "cv-format-bangladesh",
       "skills-for-cv",
@@ -511,7 +511,7 @@ export const GUIDE_META: GuideMeta[] = [
     "slug": "reference-in-cv",
     "sample": "fresher",
     "updated": "2026-12-14",
-    "ctaHref": "/register",
+    "ctaHref": "/try",
     "related": [
       "cv-format-bangladesh",
       "fresher-cv-format",
@@ -533,8 +533,8 @@ export const GUIDE_META: GuideMeta[] = [
   },
   {
     "slug": "cv-maker-without-watermark",
-    "updated": "2026-12-23",
-    "ctaHref": "/register",
+    "updated": "2026-12-27",
+    "ctaHref": "/try",
     "related": [
       "best-free-cv-maker",
       "cv-format-pdf-download",
@@ -543,13 +543,13 @@ export const GUIDE_META: GuideMeta[] = [
     ],
     "en": {
       "title": "CV Maker Without Watermark – Clean CV PDF from ৳39",
-      "description": "Make your CV free, then download it without a watermark: one clean PDF for ৳39, a Premium pass from ৳99, or a free trial. Pay with bKash or Nagad.",
+      "description": "Make your CV free, then download it without a watermark: one clean PDF for ৳39, a Premium pass from ৳99, or a free Premium trial.",
       "h1": "CV Maker Without Watermark: How to Get a Clean CV PDF",
       "label": "CV without watermark"
     },
     "bn": {
       "title": "ওয়াটারমার্ক ছাড়া সিভি মেকার – ৩৯ টাকায় পরিষ্কার পিডিএফ",
-      "description": "ফ্রিতে সিভি বানান, ওয়াটারমার্ক ছাড়া ডাউনলোড করুন: ৩৯ টাকায় একটি পরিষ্কার পিডিএফ, ৯৯ টাকা থেকে প্রিমিয়াম পাস, অথবা ফ্রি ট্রায়াল। বিকাশ ও নগদে পেমেন্ট।",
+      "description": "ফ্রিতে সিভি বানান, ওয়াটারমার্ক ছাড়া ডাউনলোড করুন: ৩৯ টাকায় একটি পরিষ্কার পিডিএফ, ৯৯ টাকা থেকে প্রিমিয়াম পাস, অথবা প্রিমিয়ামের ফ্রি ট্রায়াল।",
       "h1": "ওয়াটারমার্ক ছাড়া সিভি মেকার: পরিষ্কার সিভি পিডিএফ পাওয়ার উপায়",
       "label": "ওয়াটারমার্ক ছাড়া সিভি"
     }
@@ -557,8 +557,8 @@ export const GUIDE_META: GuideMeta[] = [
   {
     "slug": "cv-writing-service-bangladesh",
     "sample": "experienced",
-    "updated": "2026-12-23",
-    "ctaHref": "/register",
+    "updated": "2026-12-27",
+    "ctaHref": "/try",
     "related": [
       "best-free-cv-maker",
       "cv-maker-without-watermark",
@@ -581,8 +581,8 @@ export const GUIDE_META: GuideMeta[] = [
   },
   {
     "slug": "ai-cover-letter-generator",
-    "updated": "2026-12-23",
-    "ctaHref": "/register",
+    "updated": "2026-12-27",
+    "ctaHref": "/register?trial=1&next=%2Fdashboard%2Fcover-letters",
     "related": [
       "cover-letter-bangladesh",
       "job-application-letter",
@@ -591,21 +591,21 @@ export const GUIDE_META: GuideMeta[] = [
     ],
     "en": {
       "title": "AI Cover Letter Generator – English & Bangla, From Your CV",
-      "description": "Generate a cover letter with AI from your CV and the job circular, in English or Bangla. Edit, copy and print it. Try it free with no payment details.",
+      "description": "Generate a cover letter with AI from your CV and the job circular, in English or Bangla. Edit, copy and print it. Part of Premium, with a free trial.",
       "h1": "AI Cover Letter Generator for Jobs in Bangladesh",
       "label": "AI cover letter generator"
     },
     "bn": {
       "title": "এআই কভার লেটার জেনারেটর – বাংলা ও ইংরেজিতে",
-      "description": "সিভি ও চাকরির বিজ্ঞপ্তি থেকে এআই দিয়ে বাংলা বা ইংরেজিতে কভার লেটার তৈরি করুন। সম্পাদনা, কপি ও প্রিন্ট করুন। পেমেন্টের তথ্য ছাড়াই ফ্রি ট্রাই।",
+      "description": "সিভি ও চাকরির বিজ্ঞপ্তি থেকে এআই দিয়ে বাংলা বা ইংরেজিতে কভার লেটার তৈরি করুন। সম্পাদনা, কপি ও প্রিন্ট করুন। প্রিমিয়ামের অংশ, ফ্রি ট্রায়ালসহ।",
       "h1": "এআই কভার লেটার জেনারেটর",
       "label": "এআই কভার লেটার"
     }
   },
   {
     "slug": "ai-interview-practice",
-    "updated": "2026-12-23",
-    "ctaHref": "/register",
+    "updated": "2026-12-27",
+    "ctaHref": "/register?next=%2Fdashboard%2Finterview",
     "related": [
       "job-interview-questions",
       "bank-job-cv",
@@ -627,8 +627,8 @@ export const GUIDE_META: GuideMeta[] = [
   },
   {
     "slug": "cv-screening-for-employers",
-    "updated": "2026-12-23",
-    "ctaHref": "/register",
+    "updated": "2026-12-27",
+    "ctaHref": "/register?next=%2Fdashboard%2Fscreening",
     "related": [
       "ai-ats-checker",
       "ats-friendly-cv",

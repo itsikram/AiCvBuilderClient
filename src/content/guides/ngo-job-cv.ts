@@ -60,7 +60,7 @@ const body: GuideBody = {
     ],
     cta: {
       title: "Build your NGO CV free",
-      text: "Use a clean, ATS-friendly template, add field results with the AI writer and download a free PDF in minutes.",
+      text: "Use a clean, ATS-friendly template, add field results with the AI writer and download a free PDF.",
       button: "Start my NGO CV",
     },
   },
@@ -123,7 +123,7 @@ const body: GuideBody = {
     ],
     cta: {
       title: "ফ্রিতে এনজিওর সিভি তৈরি করুন",
-      text: "পরিচ্ছন্ন ATS-বান্ধব টেমপ্লেট নিন, এআই রাইটার দিয়ে মাঠের ফলাফল লিখুন এবং কয়েক মিনিটে ফ্রি পিডিএফ ডাউনলোড করুন।",
+      text: "পরিচ্ছন্ন ATS-বান্ধব টেমপ্লেট নিন, এআই রাইটার দিয়ে মাঠের ফলাফল লিখুন এবং ফ্রি পিডিএফ ডাউনলোড করুন।",
       button: "এনজিও সিভি শুরু করুন",
     },
   },

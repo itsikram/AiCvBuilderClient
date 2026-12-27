@@ -1,11 +1,12 @@
 import { useState } from "react";
-import { Link, useNavigate, useLocation } from "react-router-dom";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import { TextField } from "@/components/editor/fields";
 import { Card, CardContent, CardHeader, CardDescription } from "@/components/ui/card";
 import { SEO } from "@/components/seo/SEO";
 import api, { getErrorMessage } from "@/lib/api";
+import { authLink, safeNext } from "@/lib/nextPath";
 import { useAuthStore } from "@/store/authStore";
 import { useToast } from "@/components/ui/toast";
 import { trackEvent, trackLead } from "@/lib/analytics";
@@ -15,14 +16,17 @@ import { GoogleSignIn, type GoogleSignInResult } from "@/components/auth/GoogleS
 export default function LoginPage() {
   const { t } = useTranslation();
   const navigate = useNavigate();
-  const location = useLocation();
+  const [params] = useSearchParams();
   const { setAuth } = useAuthStore();
   const toast = useToast();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
 
-  const from = (location.state as { from?: { pathname: string } })?.from?.pathname || "/dashboard";
+  // Where they were going, also passed on to the sign-up page (with the trial, if one was asked for)
+  const next = safeNext(params.get("next"));
+  const trial = params.get("trial") === "1";
+  const from = next ?? "/dashboard";
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -31,7 +35,7 @@ export default function LoginPage() {
       const { data } = await api.post("/auth/login", { email, password });
       setAuth(data.data.user, data.data.accessToken);
       toast.add(t("auth.welcome"), "success");
-      navigate(from);
+      navigate(from, { replace: true });
     } catch (err: unknown) {
       toast.add(getErrorMessage(err, t("auth.loginFailed")), "error");
     } finally {
@@ -48,7 +52,7 @@ export default function LoginPage() {
       completeRegistration();
     }
     toast.add(isNewUser ? t("auth.googleCreated") : t("auth.welcome"), "success");
-    navigate(from);
+    navigate(from, { replace: true });
   };
 
   return (
@@ -77,7 +81,7 @@ export default function LoginPage() {
 
             <p className="text-center text-sm">
               {t("auth.noAccount")}{" "}
-              <Link to="/register" className="text-primary font-medium hover:underline">
+              <Link to={authLink("/register", { next, trial })} className="text-primary font-medium hover:underline">
                 {t("nav.register")}
               </Link>
             </p>

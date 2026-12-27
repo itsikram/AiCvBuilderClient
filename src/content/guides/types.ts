@@ -40,7 +40,10 @@ export interface GuideMeta extends Record<Lang, GuideMetaLocale> {
   slug: string;
   /** ISO date of the last meaningful content update */
   updated: string;
-  /** Builder entry point the CTA should open */
+  /**
+   * What the CTA opens, without the language prefix: /try to start a CV, or signing up (then the tool)
+   * for tools that need an account. GuidePage adds the prefix with lp().
+   */
   ctaHref: string;
   related: string[];
   /** Sample CV image shown near the top of the guide (see GUIDE_SAMPLES) */

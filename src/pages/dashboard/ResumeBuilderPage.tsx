@@ -43,6 +43,8 @@ import { ImportDialog } from "@/components/editor/ImportDialog";
 import { DownloadDialog } from "@/components/editor/DownloadDialog";
 import { EditorSection } from "@/components/editor/fields";
 import { StrengthBar } from "@/components/editor/StrengthBar";
+import { DraftImport } from "@/components/try/DraftImport";
+import { ImportNotice } from "@/components/try/ImportNotice";
 import api, { getErrorMessage } from "@/lib/api";
 import { useAiQuota } from "@/lib/ai";
 import { completeness, normalizeContent, sectionHasContent, SECTION_IDS, type CvLang } from "@/lib/resume/model";
@@ -54,7 +56,11 @@ const STEPS = ["basics", "background", "details", "design"] as const;
 
 export default function ResumeBuilderPage() {
   const { id } = useParams<{ id: string }>();
-  if (!id || id === "new") return <NewCvStart />;
+  const [params] = useSearchParams();
+  if (!id || id === "new") {
+    // ?draft=1: a CV started on /try, before signing in
+    return params.get("draft") === "1" ? <DraftImport fallback={<NewCvStart />} /> : <NewCvStart />;
+  }
   // key: a fresh editor (and autosave state) for each CV
   return <EditorLoader key={id} id={id} />;
 }
@@ -320,6 +326,8 @@ function Editor({ resume }: { resume: Resume }) {
     queryKey: ["templates"],
     queryFn: async () => (await api.get("/templates")).data.data as Template[],
     staleTime: 5 * 60_000,
+    // A list loaded before signing in, or before a trial started, has the wrong designs locked
+    refetchOnMount: "always",
   });
 
   const strength = useMemo(() => completeness(doc.content), [doc.content]);
@@ -423,6 +431,8 @@ function Editor({ resume }: { resume: Resume }) {
           </Button>
         </div>
       )}
+
+      <ImportNotice templates={templates} templateId={doc.templateId} textPending={Boolean(draft.pendingDraft)} />
 
       {/* Steps */}
       <nav aria-label={t("editor.stepLabel", { n: step + 1, total: STEPS.length, name: t(`editor.steps.${STEPS[step]}`) })}>

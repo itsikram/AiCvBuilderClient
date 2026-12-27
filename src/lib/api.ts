@@ -69,6 +69,10 @@ api.interceptors.response.use(
 export default api;
 
 /** User-facing message from an API error, falling back to `fallback`. */
+/** The fixed name some server errors carry, so their message can be shown in Bangla too. */
+export const getErrorCode = (error: unknown): string | undefined =>
+  axios.isAxiosError(error) ? (error.response?.data as { code?: string } | undefined)?.code : undefined;
+
 export const getErrorMessage = (error: unknown, fallback: string): string => {
   if (axios.isAxiosError(error)) {
     const message = (error.response?.data as { message?: string } | undefined)?.message;

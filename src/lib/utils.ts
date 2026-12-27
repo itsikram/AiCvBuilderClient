@@ -13,6 +13,9 @@ export function formatCurrency(amount: number, currency = "BDT"): string {
   }).format(amount);
 }
 
+/** A price as people in Bangladesh write it, in the page's own digits: ৳1,500 or ৳১,৫০০. */
+export const taka = (amount: number, lang: string): string => `৳${amount.toLocaleString(lang === "bn" ? "bn-BD" : "en")}`;
+
 export function formatDate(date: string | Date): string {
   return new Intl.DateTimeFormat("en-BD", {
     year: "numeric",

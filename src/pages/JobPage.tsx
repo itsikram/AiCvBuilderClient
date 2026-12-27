@@ -156,7 +156,7 @@ export default function JobPage() {
                 <p className="font-semibold">{t("jobs.cvTitle")}</p>
                 <p className="text-sm text-muted">{t("jobs.cvText")}</p>
                 <Button variant="gradient" size="sm" className="mt-3" asChild>
-                  <Link to="/register">{t("landing.heroCta")}</Link>
+                  <Link to={lp("/try")}>{t("landing.tryCta")}</Link>
                 </Button>
               </div>
             </div>

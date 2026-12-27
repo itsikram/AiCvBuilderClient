@@ -43,8 +43,8 @@ export interface HeadCollector {
 export const HeadCollectorContext = createContext<HeadCollector | null>(null);
 
 const DEFAULT_DESCRIPTION: Record<Lang, string> = {
-  en: "Free AI CV builder and online CV maker for Bangladesh. Build an ATS-friendly CV in English or Bangla in minutes, check it with AI and download a free PDF.",
-  bn: "ফ্রি এআই সিভি বিল্ডার ও অনলাইন সিভি মেকার: বাংলা বা ইংরেজিতে ATS-বান্ধব সিভি তৈরি করুন, এআই ATS চেকারে স্কোর দেখুন ও ফ্রি পিডিএফ ডাউনলোড করুন।",
+  en: "Free AI CV builder and online CV maker for Bangladesh. Write your CV in English or Bangla, use ATS-friendly templates and download a free PDF.",
+  bn: "বাংলাদেশের জন্য ফ্রি এআই সিভি বিল্ডার ও অনলাইন সিভি মেকার। বাংলা বা ইংরেজিতে সিভি লিখুন, ATS-বান্ধব টেমপ্লেট ব্যবহার করুন ও ফ্রি পিডিএফ ডাউনলোড করুন।",
 };
 
 const DEFAULT_TITLE: Record<Lang, string> = {

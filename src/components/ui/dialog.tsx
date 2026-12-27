@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useLayoutEffect, useRef, type ReactNode } from "react";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { X } from "lucide-react";
 import { useTranslation } from "react-i18next";
@@ -25,6 +25,12 @@ interface DialogProps {
  */
 export function Dialog({ open, onOpenChange, title, description, children, footer, size = "md", busy }: DialogProps) {
   const { t } = useTranslation();
+  // Opened by state, not by a Radix trigger, so remember where the keyboard was. Before the content appears: a
+  // button with autoFocus inside already has the focus when Radix calls onOpenAutoFocus.
+  const opener = useRef<HTMLElement | null>(null);
+  useLayoutEffect(() => {
+    if (open) opener.current = document.activeElement as HTMLElement | null;
+  }, [open]);
   return (
     <DialogPrimitive.Root open={open} onOpenChange={(next) => (!busy || next) && onOpenChange(next)}>
       <DialogPrimitive.Portal>
@@ -38,6 +44,10 @@ export function Dialog({ open, onOpenChange, title, description, children, foote
             size === "lg" && "sm:max-w-3xl"
           )}
           onInteractOutside={(e) => busy && e.preventDefault()}
+          onCloseAutoFocus={() => {
+            // Not when the page has already moved the focus, for example to the results on /cv-checker
+            if (document.activeElement === document.body) opener.current?.focus({ preventScroll: true });
+          }}
           {...(description ? {} : { "aria-describedby": undefined })}
         >
           <div className="flex items-start justify-between gap-4 border-b px-5 py-4">

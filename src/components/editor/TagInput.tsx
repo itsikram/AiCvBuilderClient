@@ -41,7 +41,8 @@ export function TagInput({ label, values, onChange, placeholder, hint, max = 60 
       <div className="flex flex-wrap gap-2 rounded-lg border bg-background p-2 focus-within:ring-2 focus-within:ring-primary">
         {clean.map((value, i) => (
           <span key={`${value}-${i}`} className="inline-flex items-center gap-1 rounded-full bg-secondary px-3 py-1 text-sm">
-            {value}
+            {/* A page translator would change a skill, and on /try send it to the translator */}
+            <span translate="no">{value}</span>
             <button
               type="button"
               className="-mr-1 rounded-full p-1 hover:bg-black/10 focus-visible:outline-2 focus-visible:outline-primary"

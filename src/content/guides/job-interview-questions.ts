@@ -52,7 +52,7 @@ const body: GuideBody = {
       {
         heading: "Make your CV interview-ready first",
         paragraphs: [
-          "Interviewers ask about every line on your CV, so only include what you can explain with an example. Use our free CV builder to tidy your CV, then let the AI ATS checker point out weak or vague lines before you are asked about them.",
+          "Interviewers ask about every line on your CV, so only include what you can explain with an example. Use our free CV builder to tidy your CV. The AI ATS checker, which is part of Premium, can then point out weak or vague lines before you are asked about them.",
         ],
       },
     ],
@@ -64,7 +64,7 @@ const body: GuideBody = {
     ],
     cta: {
       title: "Walk in with a CV you can defend",
-      text: "Polish your CV with the free BD CV builder and AI ATS checker so every line is clear, true and ready to discuss.",
+      text: "Polish your CV with the free BD CV builder so every line is clear, true and ready to discuss.",
       button: "Improve my CV free",
     },
   },
@@ -119,7 +119,7 @@ const body: GuideBody = {
       {
         heading: "আগে সিভি ইন্টারভিউয়ের জন্য প্রস্তুত করুন",
         paragraphs: [
-          "ইন্টারভিউয়ার সিভির প্রতিটি লাইন নিয়ে প্রশ্ন করেন, তাই শুধু সেটুকুই রাখুন যা উদাহরণসহ ব্যাখ্যা করতে পারবেন। আমাদের ফ্রি সিভি বিল্ডারে সিভি গুছিয়ে নিন, তারপর এআই ATS চেকার দিয়ে দুর্বল বা অস্পষ্ট লাইনগুলো আগেই ধরে ফেলুন।",
+          "ইন্টারভিউয়ার সিভির প্রতিটি লাইন নিয়ে প্রশ্ন করেন, তাই শুধু সেটুকুই রাখুন যা উদাহরণসহ ব্যাখ্যা করতে পারবেন। আমাদের ফ্রি সিভি বিল্ডারে সিভি গুছিয়ে নিন। এরপর চাইলে এআই ATS চেকার (প্রিমিয়ামের অংশ) দিয়ে দুর্বল বা অস্পষ্ট লাইনগুলো আগেই খুঁজে নিতে পারেন।",
         ],
       },
     ],
@@ -131,7 +131,7 @@ const body: GuideBody = {
     ],
     cta: {
       title: "এমন সিভি নিয়ে যান যা আপনি ব্যাখ্যা করতে পারবেন",
-      text: "ফ্রি বিডি সিভি বিল্ডার ও এআই ATS চেকার দিয়ে সিভি ঘষামাজা করুন, যাতে প্রতিটি লাইন পরিষ্কার, সত্য ও আলোচনার জন্য প্রস্তুত থাকে।",
+      text: "ফ্রি বিডি সিভি বিল্ডার দিয়ে সিভি ঘষামাজা করুন, যাতে প্রতিটি লাইন পরিষ্কার, সত্য ও আলোচনার জন্য প্রস্তুত থাকে।",
       button: "ফ্রিতে সিভি উন্নত করুন",
     },
   },

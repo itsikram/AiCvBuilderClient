@@ -3,6 +3,7 @@ import { createContext, useContext } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import api from "@/lib/api";
+import { isSampleSocialLink, isStockText, type SocialLink } from "@/lib/cmsDefaults";
 import { normalizeLanguage } from "@/lib/language";
 
 export type PageId = "home" | "about" | "contact" | "pricing" | "templates" | "blog";
@@ -23,12 +24,13 @@ export interface HeaderFooterContent {
   footerDescription: string;
   contactEmail: string;
   contactPhone: string;
+  supportHours: string;
   officeAddress: string;
   // Header navigation links
   navLinks: Array<{ label: string; href: string }>;
   // Footer content
   footerLinks: Array<{ label: string; href: string }>;
-  socialLinks: Array<{ platform: string; url: string }>;
+  socialLinks: SocialLink[];
   copyrightText: string;
   paymentMethods: string;
   // Logo and branding
@@ -64,84 +66,74 @@ export function PageContentProvider({ children }: { children: ReactNode }) {
   const { i18n } = useTranslation();
   const getCurrentLanguage = (): "en" | "bn" => normalizeLanguage(i18n.language);
 
-  const getPageContent = (pageId: PageId): Record<string, unknown> | undefined => {
-    if (!pageContents) return undefined;
-    const currentLang = getCurrentLanguage();
-    const content = pageContents.find(
-      (c) => c.pageId === pageId && c.language === currentLang && c.isActive
-    );
-    return content?.content;
+  const getPageContent = (pageId: PageId, language = getCurrentLanguage()): Record<string, unknown> | undefined => {
+    const content = pageContents?.find((c) => c.pageId === pageId && c.language === language && c.isActive)?.content;
+    return content && Object.fromEntries(Object.entries(content).filter(([, value]) => !isStockText(value)));
   };
 
   // Extract header/footer content from page contents (using contact page for contact info)
   const headerFooterContent: Partial<HeaderFooterContent> = {};
   
   if (pageContents) {
-    const contactContent = pageContents.find(
-      (c) => c.pageId === "contact" && c.language === getCurrentLanguage() && c.isActive
-    );
-    if (contactContent?.content) {
-      if (typeof contactContent.content.email === "string") {
-        headerFooterContent.contactEmail = contactContent.content.email;
-      }
-      if (typeof contactContent.content.phone === "string") {
-        headerFooterContent.contactPhone = contactContent.content.phone;
-      }
-      if (typeof contactContent.content.officeAddress === "string") {
-        headerFooterContent.officeAddress = contactContent.content.officeAddress;
-      }
+    const contactContent = getPageContent("contact");
+    // How to reach us can't depend on the language: what the Bangla entry leaves out comes from the
+    // English one. The address is left alone, because it is written in the page's own language.
+    const englishContact = getPageContent("contact", "en");
+    const contactDetail = (key: "email" | "phone" | "supportHours") =>
+      [contactContent?.[key], englishContact?.[key]].find((value): value is string => typeof value === "string" && value.trim() !== "");
+    headerFooterContent.contactEmail = contactDetail("email");
+    headerFooterContent.contactPhone = contactDetail("phone");
+    headerFooterContent.supportHours = contactDetail("supportHours");
+    if (typeof contactContent?.officeAddress === "string") {
+      headerFooterContent.officeAddress = contactContent.officeAddress;
     }
 
-    const homeContent = pageContents.find(
-      (c) => c.pageId === "home" && c.language === getCurrentLanguage() && c.isActive
-    );
-    if (homeContent?.content) {
-      if (typeof homeContent.content.heroTitle === "string") {
-        headerFooterContent.siteTitle = homeContent.content.heroTitle;
+    const homeContent = getPageContent("home");
+    if (homeContent) {
+      if (typeof homeContent.heroTitle === "string") {
+        headerFooterContent.siteTitle = homeContent.heroTitle;
       }
-      if (typeof homeContent.content.heroSubtitle === "string") {
-        headerFooterContent.siteDescription = homeContent.content.heroSubtitle;
+      if (typeof homeContent.heroSubtitle === "string") {
+        headerFooterContent.siteDescription = homeContent.heroSubtitle;
       }
       // Footer description from home page
-      if (typeof homeContent.content.footerDescription === "string") {
-        headerFooterContent.footerDescription = homeContent.content.footerDescription;
+      if (typeof homeContent.footerDescription === "string") {
+        headerFooterContent.footerDescription = homeContent.footerDescription;
       }
       // Navigation links from home page
-      if (Array.isArray(homeContent.content.navLinks)) {
-        headerFooterContent.navLinks = homeContent.content.navLinks as Array<{ label: string; href: string }>;
+      if (Array.isArray(homeContent.navLinks)) {
+        headerFooterContent.navLinks = homeContent.navLinks as Array<{ label: string; href: string }>;
       }
       // Footer links from home page
-      if (Array.isArray(homeContent.content.footerLinks)) {
-        headerFooterContent.footerLinks = homeContent.content.footerLinks as Array<{ label: string; href: string }>;
+      if (Array.isArray(homeContent.footerLinks)) {
+        headerFooterContent.footerLinks = homeContent.footerLinks as Array<{ label: string; href: string }>;
       }
-      // Social links from home page
-      if (Array.isArray(homeContent.content.socialLinks)) {
-        headerFooterContent.socialLinks = homeContent.content.socialLinks as Array<{ platform: string; url: string }>;
+      // Social links from home page: the footer's icons and the "sameAs" profiles given to Google
+      if (Array.isArray(homeContent.socialLinks)) {
+        headerFooterContent.socialLinks = (homeContent.socialLinks as SocialLink[]).filter(
+          (link) => /^https?:\/\//i.test(link.url?.trim() ?? "") && !isSampleSocialLink(link)
+        );
       }
       // Copyright text from home page
-      if (typeof homeContent.content.copyrightText === "string") {
-        headerFooterContent.copyrightText = homeContent.content.copyrightText;
+      if (typeof homeContent.copyrightText === "string") {
+        headerFooterContent.copyrightText = homeContent.copyrightText;
       }
       // Logo and branding from home page
-      if (typeof homeContent.content.headerLogo === "string") {
-        headerFooterContent.headerLogo = homeContent.content.headerLogo;
+      if (typeof homeContent.headerLogo === "string") {
+        headerFooterContent.headerLogo = homeContent.headerLogo;
       }
-      if (typeof homeContent.content.footerLogo === "string") {
-        headerFooterContent.footerLogo = homeContent.content.footerLogo;
+      if (typeof homeContent.footerLogo === "string") {
+        headerFooterContent.footerLogo = homeContent.footerLogo;
       }
-      if (typeof homeContent.content.siteIcon === "string") {
-        headerFooterContent.siteIcon = homeContent.content.siteIcon;
+      if (typeof homeContent.siteIcon === "string") {
+        headerFooterContent.siteIcon = homeContent.siteIcon;
       }
     }
 
     // Payment methods from pricing page
-    const pricingContent = pageContents.find(
-      (c) => c.pageId === "pricing" && c.language === getCurrentLanguage() && c.isActive
-    );
-    if (pricingContent?.content) {
-      if (typeof pricingContent.content.paymentMethods === "string") {
-        headerFooterContent.paymentMethods = pricingContent.content.paymentMethods;
-      }
+    const pricingContent = getPageContent("pricing");
+    if (typeof pricingContent?.paymentMethods === "string") {
+      headerFooterContent.paymentMethods = pricingContent.paymentMethods;
     }
   }
 

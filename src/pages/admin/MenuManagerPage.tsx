@@ -8,6 +8,7 @@ import { useToast } from "@/components/ui/toast";
 import api from "@/lib/api";
 import { SUPPORT_EMAIL } from "@/lib/site";
 import { usePageContent } from "@/context/PageContentContext";
+import { isSampleSocialLink, isStockText, socialLinksToSave, type SocialLink } from "@/lib/cmsDefaults";
 import {
   Save,
   Plus,
@@ -23,11 +24,6 @@ import {
 interface NavLink {
   label: string;
   href: string;
-}
-
-interface SocialLink {
-  platform: string;
-  url: string;
 }
 
 interface FooterLink {
@@ -58,14 +54,11 @@ const DEFAULT_FOOTER_LINKS: FooterLink[] = [
   { label: "Templates", href: "/templates" },
 ];
 
-const DEFAULT_SOCIAL_LINKS: SocialLink[] = [
-  { platform: "Facebook", url: "https://facebook.com/aicvbuilderbd" },
-  { platform: "LinkedIn", url: "https://linkedin.com/company/aicvbuilderbd" },
-  { platform: "Twitter", url: "https://twitter.com/aicvbuilderbd" },
-];
+// Empty, not a sample: whatever is in the form is published by the next save
+const DEFAULT_SOCIAL_LINKS: SocialLink[] = [];
 
-const DEFAULT_FOOTER_DESCRIPTION =
-  "AI-powered resume builder for Bangladesh. Create professional, ATS-optimized resumes in minutes.";
+// Empty = the footer shows the site's own description in each language
+const DEFAULT_FOOTER_DESCRIPTION = "";
 
 const DEFAULT_COPYRIGHT = `© ${new Date().getFullYear()} AI CV Builder BD. All rights reserved.`;
 
@@ -121,7 +114,7 @@ export default function MenuManagerPage() {
         setFooterLinks(DEFAULT_FOOTER_LINKS);
       }
       if (Array.isArray(content.socialLinks)) {
-        setSocialLinks(content.socialLinks as SocialLink[]);
+        setSocialLinks((content.socialLinks as SocialLink[]).filter((link) => !isSampleSocialLink(link)));
       } else {
         setSocialLinks(DEFAULT_SOCIAL_LINKS);
       }
@@ -130,7 +123,7 @@ export default function MenuManagerPage() {
       } else {
         setCopyrightText(DEFAULT_COPYRIGHT);
       }
-      if (typeof content.footerDescription === "string") {
+      if (typeof content.footerDescription === "string" && !isStockText(content.footerDescription)) {
         setFooterDescription(content.footerDescription);
       } else {
         setFooterDescription(DEFAULT_FOOTER_DESCRIPTION);
@@ -180,7 +173,7 @@ export default function MenuManagerPage() {
       (c) => c.pageId === "pricing" && c.language === selectedLanguage
     );
     if (pricingContent?.content) {
-      if (typeof pricingContent.content.paymentMethods === "string") {
+      if (typeof pricingContent.content.paymentMethods === "string" && !isStockText(pricingContent.content.paymentMethods)) {
         setPaymentMethods(pricingContent.content.paymentMethods);
       } else {
         setPaymentMethods("bKash, Nagad, Rocket");
@@ -285,7 +278,7 @@ export default function MenuManagerPage() {
     const homeContent: Record<string, unknown> = {
       navLinks,
       footerLinks,
-      socialLinks,
+      socialLinks: socialLinksToSave(socialLinks),
       copyrightText,
       footerDescription,
       headerLogo,
@@ -511,7 +504,7 @@ export default function MenuManagerPage() {
                 Social Media Links
               </CardTitle>
               <CardDescription>
-                Manage social media links displayed in the footer
+                Shown in the footer and given to Google. Add only pages that exist, copying the address from your browser. With no links, the footer shows no icons.
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
@@ -551,7 +544,6 @@ export default function MenuManagerPage() {
                       variant="ghost"
                       size="icon"
                       onClick={() => removeSocialLink(index)}
-                      disabled={socialLinks.length <= 1}
                     >
                       <Trash2 className="h-4 w-4 text-red-500" />
                     </Button>
@@ -649,7 +641,7 @@ export default function MenuManagerPage() {
                   className="w-full rounded-lg border border-border bg-background px-3 py-2 text-base sm:text-sm min-h-[80px]"
                   value={footerDescription}
                   onChange={(e) => setFooterDescription(e.target.value)}
-                  placeholder="Enter footer description..."
+                  placeholder="Leave empty to show the site's own description"
                 />
               </div>
               <div className="space-y-2">

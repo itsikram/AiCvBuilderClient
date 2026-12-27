@@ -11,7 +11,7 @@ const body: GuideBody = {
         bullets: [
           "A set of likely questions for the exact job title or circular you enter.",
           "Why interviewers ask each question, with tips on what a good answer covers.",
-          "A model answer for each question that uses only the facts in your CV.",
+          "A model answer for each question. The AI is told to use only the facts in your CV.",
           "Feedback on your own answer: a score out of 10, what worked and how to improve.",
           "A stronger version of your answer to compare with, plus the likely follow-up question.",
           "\"Before the interview\" tips for that job, in English or Bangla.",
@@ -68,7 +68,7 @@ const body: GuideBody = {
         heading: "Price: free to try, a pack for serious practice",
         paragraphs: [
           "The interview coach works on every plan. Each set of questions and each piece of feedback uses one AI request, and the Free plan includes a small number of AI requests each month, enough to try it before an interview.",
-          "For a full week of practice before a viva or final interview, the Viva & interview practice pack adds 50 AI requests for 30 days for ৳149 (price as of December 2026, paid once by bKash, Nagad or Rocket). Premium includes a larger monthly AI allowance together with the ATS checker and cover letters.",
+          "For a full week of practice before a viva or final interview, the Viva & interview practice pack adds 50 AI requests for 30 days for ৳149 (price as of December 2026, paid once from a mobile wallet such as bKash). Premium includes a larger monthly AI allowance together with the ATS checker and cover letters.",
         ],
       },
     ],
@@ -100,7 +100,7 @@ const body: GuideBody = {
     ],
     cta: {
       title: "Practise before the real interview",
-      text: "Create a free account, enter the job you are interviewing for and answer your first question in two minutes.",
+      text: "Create a free account, enter the job you are interviewing for and answer your first question.",
       button: "Start interview practice",
     },
     app: {
@@ -125,7 +125,7 @@ const body: GuideBody = {
         bullets: [
           "আপনার দেওয়া পদের নাম বা বিজ্ঞপ্তি অনুযায়ী সম্ভাব্য প্রশ্নের সেট।",
           "প্রতিটি প্রশ্ন কেন করা হয়, আর ভালো উত্তরে কী থাকা উচিত তার টিপস।",
-          "প্রতিটি প্রশ্নের নমুনা উত্তর, যা শুধু আপনার সিভির তথ্য ব্যবহার করে।",
+          "প্রতিটি প্রশ্নের নমুনা উত্তর। এতে শুধু আপনার সিভির তথ্য ব্যবহার করতে এআই-কে বলা আছে।",
           "আপনার নিজের উত্তরের মূল্যায়ন: ১০-এর মধ্যে স্কোর, কী ভালো হয়েছে ও কীভাবে উন্নতি করবেন।",
           "তুলনা করার জন্য আপনার উত্তরের আরও শক্তিশালী রূপ, সাথে সম্ভাব্য পরের প্রশ্ন।",
           "ওই চাকরির জন্য \"ইন্টারভিউয়ের আগে\" করণীয়, বাংলা বা ইংরেজিতে।",
@@ -182,7 +182,7 @@ const body: GuideBody = {
         heading: "মূল্য: ফ্রিতে চেষ্টা করুন, বেশি প্র্যাকটিসের জন্য প্যাক",
         paragraphs: [
           "ইন্টারভিউ কোচ সব প্ল্যানেই কাজ করে। প্রতিটি প্রশ্নের সেট ও প্রতিটি মূল্যায়নে একটি করে এআই রিকোয়েস্ট লাগে, আর ফ্রি প্ল্যানে প্রতি মাসে অল্প কিছু এআই রিকোয়েস্ট থাকে, যা ইন্টারভিউয়ের আগে চেষ্টা করে দেখার জন্য যথেষ্ট।",
-          "ভাইভা বা চূড়ান্ত ইন্টারভিউয়ের আগে পুরো এক সপ্তাহ প্র্যাকটিসের জন্য \"ভাইভা ও ইন্টারভিউ প্র্যাকটিস প্যাক\" ১৪৯ টাকায় ৩০ দিনের জন্য ৫০টি এআই রিকোয়েস্ট যোগ করে (ডিসেম্বর ২০২৬-এর মূল্য, বিকাশ, নগদ বা রকেটে একবারই পেমেন্ট)। প্রিমিয়ামে মাসে আরও বেশি এআই রিকোয়েস্ট, সাথে ATS চেকার ও কভার লেটার থাকে।",
+          "ভাইভা বা চূড়ান্ত ইন্টারভিউয়ের আগে পুরো এক সপ্তাহ প্র্যাকটিসের জন্য \"ভাইভা ও ইন্টারভিউ প্র্যাকটিস প্যাক\" ১৪৯ টাকায় ৩০ দিনের জন্য ৫০টি এআই রিকোয়েস্ট যোগ করে (ডিসেম্বর ২০২৬-এর মূল্য, বিকাশের মতো মোবাইল ওয়ালেট থেকে একবারই পেমেন্ট)। প্রিমিয়ামে মাসে আরও বেশি এআই রিকোয়েস্ট, সাথে ATS চেকার ও কভার লেটার থাকে।",
         ],
       },
     ],
@@ -214,7 +214,7 @@ const body: GuideBody = {
     ],
     cta: {
       title: "আসল ইন্টারভিউয়ের আগে প্র্যাকটিস করুন",
-      text: "ফ্রি অ্যাকাউন্ট খুলুন, যে পদের ইন্টারভিউ দেবেন তা লিখুন এবং দুই মিনিটেই প্রথম প্রশ্নের উত্তর দিন।",
+      text: "ফ্রি অ্যাকাউন্ট খুলুন, যে পদের ইন্টারভিউ দেবেন তা লিখুন এবং প্রথম প্রশ্নের উত্তর দিন।",
       button: "ইন্টারভিউ প্র্যাকটিস শুরু করুন",
     },
     app: {

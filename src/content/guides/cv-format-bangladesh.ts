@@ -81,7 +81,7 @@ const body: GuideBody = {
           "The sections of a Bangladeshi CV have not changed, but many applications are now sent by email or through a job portal, and may first be opened on a phone. Before you send your CV, check these points:",
         ],
         bullets: [
-          "The PDF is text-based: you can select and copy the words. A scan or a photo of a printed CV cannot be searched or read by an application system.",
+          "The PDF is text-based: you can select and copy the words. A scan or a photo of a printed CV cannot be searched or read by an application system. In AI CV Builder BD, the downloaded PDF of an English CV has selectable text. For a Bangla CV, choose Print in the download window and save as PDF.",
           "The file is named with your own name, for example Rahim_Uddin_CV.pdf, and is small enough to email or upload. Many portals set a size limit.",
           "It reads well on a phone: one main column, 10–12 pt text and no pale grey print.",
           "Your mobile number and email are current, and the email address uses your name.",
@@ -114,7 +114,7 @@ const body: GuideBody = {
       { q: "Is a CV the same as a resume in Bangladesh?", a: "In Bangladeshi job circulars the two words usually mean the same document. Strictly, a resume is a 1–2 page summary, while a CV can be longer and more detailed, as in academic applications. Send whichever the circular asks for." },
     ],
     cta: {
-      title: "Make this CV format in 10 minutes",
+      title: "Make your CV in this format",
       text: "AI CV Builder BD already uses this structure. Fill in the form in Bangla or English, let the AI polish your objective, and download a PDF.",
       button: "Create my CV free",
     },
@@ -199,7 +199,7 @@ const body: GuideBody = {
           "বাংলাদেশি সিভির অংশগুলো বদলায়নি। তবে এখন অনেক আবেদন ইমেইলে বা জব পোর্টালে পাঠানো হয়, আর সিভি প্রথমে মোবাইলেই খোলা হতে পারে। তাই পাঠানোর আগে এগুলো মিলিয়ে নিন:",
         ],
         bullets: [
-          "পিডিএফটি টেক্সট-ভিত্তিক, অর্থাৎ লেখা সিলেক্ট ও কপি করা যায়। স্ক্যান করা বা ছাপানো সিভির ছবি সার্চ করা যায় না, আবেদন সিস্টেমও পড়তে পারে না।",
+          "পিডিএফটি টেক্সট-ভিত্তিক, অর্থাৎ লেখা সিলেক্ট ও কপি করা যায়। স্ক্যান করা বা ছাপানো সিভির ছবি সার্চ করা যায় না, আবেদন সিস্টেমও পড়তে পারে না। এআই সিভি বিল্ডার বিডিতে ইংরেজি সিভির ডাউনলোড করা পিডিএফে লেখা সিলেক্ট করা যায়। বাংলা সিভির জন্য ডাউনলোডের জানালায় প্রিন্ট বেছে নিয়ে পিডিএফ হিসেবে সেভ করুন।",
           "ফাইলের নাম আপনার নামে, যেমন Rahim_Uddin_CV.pdf, আর ফাইল এত ছোট যে ইমেইল বা আপলোড করা যায়। অনেক পোর্টালে ফাইলের আকারের সীমা থাকে।",
           "মোবাইলে সহজে পড়া যায়: একটি মূল কলাম, ১০–১২ পয়েন্টের লেখা, হালকা ধূসর রঙের লেখা নয়।",
           "মোবাইল নম্বর ও ইমেইল সচল, আর ইমেইল ঠিকানায় আপনার নাম আছে।",
@@ -232,7 +232,7 @@ const body: GuideBody = {
       { q: "বাংলাদেশে সিভি আর রিজিউমি কি একই?", a: "বাংলাদেশের চাকরির বিজ্ঞপ্তিতে দুটি শব্দ সাধারণত একই ডকুমেন্ট বোঝায়। সঠিক অর্থে রিজিউমি ১–২ পৃষ্ঠার সারসংক্ষেপ, আর সিভি আরও দীর্ঘ ও বিস্তারিত হতে পারে, যেমন একাডেমিক আবেদনে। বিজ্ঞপ্তিতে যেটি চাওয়া হয়েছে, সেটিই পাঠান।" },
     ],
     cta: {
-      title: "১০ মিনিটে এই ফরমেটে সিভি তৈরি করুন",
+      title: "এই ফরমেটে নিজের সিভি তৈরি করুন",
       text: "এআই সিভি বিল্ডার বিডিতে এই কাঠামো আগে থেকেই সাজানো আছে। বাংলা বা ইংরেজিতে ফর্ম পূরণ করুন, এআই দিয়ে অবজেক্টিভ সুন্দর করুন, তারপর পিডিএফ ডাউনলোড করুন।",
       button: "ফ্রি সিভি তৈরি করুন",
     },

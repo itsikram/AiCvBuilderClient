@@ -1,14 +1,15 @@
 import { useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
-import { useTranslation } from "react-i18next";
+import { Trans, useTranslation } from "react-i18next";
 import { Gift } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { TextField } from "@/components/editor/fields";
 import { Card, CardContent, CardHeader, CardDescription } from "@/components/ui/card";
 import { SEO } from "@/components/seo/SEO";
 import api, { getErrorMessage } from "@/lib/api";
+import { authLink, safeNext } from "@/lib/nextPath";
+import { useLang } from "@/lib/useLang";
 import { useAuthStore } from "@/store/authStore";
 import { useToast } from "@/components/ui/toast";
 import { localNumber, useStartTrial } from "@/lib/trial";
@@ -19,11 +20,14 @@ import type { SubscriptionPlan } from "@/types";
 
 export default function RegisterPage() {
   const { t, i18n } = useTranslation();
+  const { lp } = useLang();
   const navigate = useNavigate();
   const [params] = useSearchParams();
   const startTrial = useStartTrial();
   // "Start free trial" on the pricing page links here with ?trial=1
   const wantsTrial = params.get("trial") === "1";
+  // A pass they chose or a CV they started before signing up
+  const next = safeNext(params.get("next"));
   const { data: plans } = useQuery({
     queryKey: ["plans"],
     queryFn: async () => (await api.get("/payments/plans")).data.data as SubscriptionPlan[],
@@ -39,7 +43,7 @@ export default function RegisterPage() {
   const [profilePicture, setProfilePicture] = useState<File | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
 
-  /** After sign-up by either method: analytics, the free trial when asked for, then the dashboard. */
+  /** After sign-up by either method: analytics, the free trial when asked for, then where they were going. */
   const welcomeNewUser = async (method: "email" | "google", createdMessage: string) => {
     trackEvent("sign_up", { method, referred: Boolean(form.referralCode), trial: trialDays > 0 });
     trackLead();
@@ -57,7 +61,7 @@ export default function RegisterPage() {
     } else {
       toast.add(createdMessage, "success");
     }
-    navigate("/dashboard");
+    navigate(next ?? "/dashboard", { replace: true });
   };
 
   const handleGoogle = async ({ user, accessToken, isNewUser }: GoogleSignInResult) => {
@@ -65,7 +69,7 @@ export default function RegisterPage() {
     if (isNewUser) return welcomeNewUser("google", t("auth.googleCreated"));
     // This Google account already has an account here, so it was a log-in
     toast.add(t("auth.welcome"), "success");
-    navigate(wantsTrial ? "/dashboard/billing" : "/dashboard");
+    navigate(next ?? (wantsTrial ? "/dashboard/billing" : "/dashboard"), { replace: true });
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -106,7 +110,7 @@ export default function RegisterPage() {
     <>
       <SEO
         title="Create your AI CV Builder BD account"
-        description="Sign up for AI CV Builder BD and build AI-powered resumes, cover letters, and ATS-ready documents in minutes."
+        description="Create a free AI CV Builder BD account to write your CV in English or Bangla and download it as a PDF."
         noIndex
       />
       <div className="min-h-[80vh] flex items-center justify-center px-4 py-12">
@@ -138,7 +142,8 @@ export default function RegisterPage() {
                   </div>
                   <label className="inline-flex cursor-pointer items-center rounded-lg border border-border px-3 py-2 text-sm font-medium focus-within:ring-2 focus-within:ring-primary">
                     {t("auth.chooseImage")}
-                    <Input
+                    {/* Not <Input>: its full width would make the hidden field stretch the page sideways */}
+                    <input
                       type="file"
                       accept="image/*"
                       className="sr-only"
@@ -163,10 +168,21 @@ export default function RegisterPage() {
               <Button type="submit" className="w-full" variant="gradient" disabled={loading}>
                 {loading ? t("common.loading") : t("nav.register")}
               </Button>
+              <p className="text-xs text-muted">
+                {t("auth.privacyNote")}{" "}
+                <Trans
+                  i18nKey="auth.termsNote"
+                  components={{
+                    terms: <Link to={lp("/terms")} target="_blank" className="text-primary underline underline-offset-2" />,
+                    privacy: <Link to={lp("/privacy")} target="_blank" className="text-primary underline underline-offset-2" />,
+                  }}
+                />
+              </p>
             </form>
             <p className="text-center text-sm mt-4">
               {t("auth.hasAccount")} {" "}
-              <Link to="/login" className="text-primary font-medium hover:underline">
+              {/* Logging in doesn't start a trial, so someone who wanted one lands on the page that offers it */}
+              <Link to={authLink("/login", { next: next ?? (wantsTrial ? "/dashboard/billing" : undefined), trial: wantsTrial })} className="text-primary font-medium hover:underline">
                 {t("nav.login")}
               </Link>
             </p>

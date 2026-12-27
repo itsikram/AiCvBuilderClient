@@ -57,7 +57,7 @@ const body: GuideBody = {
     ],
     cta: {
       title: "Generate a tailored cover letter",
-      text: "Paste the job circular. The AI writes a draft from your CV, and you edit it before downloading.",
+      text: "Paste the job circular. The AI writes a draft from your CV, and you edit it before you send it. It is part of Premium, which new accounts can try free.",
       button: "Write my cover letter",
     },
   },
@@ -117,7 +117,7 @@ const body: GuideBody = {
     ],
     cta: {
       title: "পদ অনুযায়ী কভার লেটার তৈরি করুন",
-      text: "চাকরির বিজ্ঞপ্তি পেস্ট করুন। এআই আপনার সিভি থেকে একটি খসড়া লিখবে, ডাউনলোডের আগে আপনি সম্পাদনা করবেন।",
+      text: "চাকরির বিজ্ঞপ্তি পেস্ট করুন। এআই আপনার সিভি থেকে একটি খসড়া লিখবে, পাঠানোর আগে আপনি সম্পাদনা করবেন। এটি প্রিমিয়ামের অংশ, যা নতুন অ্যাকাউন্টে ফ্রি ট্রাই করা যায়।",
       button: "কভার লেটার লিখুন",
     },
   },

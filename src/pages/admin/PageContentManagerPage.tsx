@@ -8,6 +8,7 @@ import { useToast } from "@/components/ui/toast";
 import api from "@/lib/api";
 import { SUPPORT_EMAIL } from "@/lib/site";
 import { usePageContent } from "@/context/PageContentContext";
+import { isSampleSocialLink, isStockText, socialLinksToSave, type SocialLink } from "@/lib/cmsDefaults";
 import { Save, RefreshCw, Globe, Home, FileText, Mail, DollarSign, Plus, Edit3 } from "lucide-react";
 
 interface PageContent {
@@ -39,7 +40,7 @@ const pageConfig = {
       { key: "copyrightText", label: "Copyright Text", type: "text" },
       { key: "navLinks", label: "Navigation Links (JSON Array: [{label, href}])", type: "json" },
       { key: "footerLinks", label: "Footer Links (JSON Array: [{label, href}])", type: "json" },
-      { key: "socialLinks", label: "Social Media Links (JSON Array: [{platform, url}])", type: "json" },
+      { key: "socialLinks", label: "Social Media Links (JSON Array: [{platform, url}]). Add only pages that exist; [] shows none", type: "json" },
     ],
   },
   about: {
@@ -81,7 +82,9 @@ const pageConfig = {
   },
 };
 
-// Default values for each page when no content exists
+// Default values for each page when no content exists. Empty = the page shows its own translated text.
+// Nothing here may be made up (a phone number, hours, a profile address, a claim): it is saved, and
+// so published, together with the field the admin came to change.
 const defaultPageValues = {
   home: {
     // Empty = the landing page uses its keyworded, translated H1 and subtitle (en.json / bn.json).
@@ -92,8 +95,8 @@ const defaultPageValues = {
     heroCTASecondary: "View Templates",
     heroBadge: "Powered by Gemini 2.5 Flash AI",
     featuresTitle: "Everything you need to get hired",
-    trustSectionTitle: "Trusted by job seekers across Bangladesh",
-    trustSectionDescription: "Students, freelancers, and professionals use AI CV Builder BD to create ATS-optimized resumes and land jobs at top companies.",
+    trustSectionTitle: "",
+    trustSectionDescription: "",
     // Only publish numbers you can back up (e.g. real CV counts from Admin -> Overview)
     statsSection: JSON.stringify([
       { value: "৳0", label: "To create and download a CV" },
@@ -101,7 +104,7 @@ const defaultPageValues = {
       { value: "2", label: "Languages" }
     ], null, 2),
     // Header/Footer defaults
-    footerDescription: "AI-powered resume builder for Bangladesh. Create professional, ATS-optimized resumes in minutes.",
+    footerDescription: "",
     copyrightText: `© ${new Date().getFullYear()} AI CV Builder BD. All rights reserved.`,
     navLinks: JSON.stringify([
       { label: "Pricing", href: "/pricing" },
@@ -114,35 +117,32 @@ const defaultPageValues = {
       { label: "Pricing", href: "/pricing" },
       { label: "Templates", href: "/templates" }
     ], null, 2),
-    socialLinks: JSON.stringify([
-      { platform: "Facebook", url: "https://facebook.com/aicvbuilderbd" },
-      { platform: "LinkedIn", url: "https://linkedin.com/company/aicvbuilderbd" },
-      { platform: "Twitter", url: "https://twitter.com/aicvbuilderbd" }
-    ], null, 2),
+    socialLinks: "[]",
   },
   about: {
-    title: "About AI CV Builder BD",
-    subtitle: "We're on a mission to help job seekers in Bangladesh land their dream jobs.",
-    missionTitle: "Our Mission",
-    missionDescription: "To empower every job seeker with professional tools to create ATS-optimized resumes and stand out in the competitive job market.",
-    visionTitle: "Our Vision",
-    visionDescription: "To be the leading resume builder platform in Bangladesh, helping millions of job seekers achieve their career goals.",
-    teamTitle: "Why Choose Us",
-    storyContent: "AI CV Builder BD was built by professionals who understand the challenges of job hunting in Bangladesh. We combine AI technology with local market knowledge to deliver the best resume building experience.",
+    title: "",
+    subtitle: "",
+    missionTitle: "",
+    missionDescription: "",
+    visionTitle: "",
+    visionDescription: "",
+    teamTitle: "",
+    storyContent: "",
   },
   contact: {
-    title: "Contact Us",
+    title: "",
     email: SUPPORT_EMAIL,
-    phone: "+880 1XXX-XXXXXX",
-    officeAddress: "Dhaka, Bangladesh",
-    supportHours: "Sunday - Friday: 9:00 AM - 6:00 PM",
-    contactDescription: "Have questions? We're here to help you with anything related to our services.",
+    // The Bangla page takes a phone number and hours left empty here from the English entry
+    phone: "",
+    officeAddress: "",
+    supportHours: "",
+    contactDescription: "",
   },
   pricing: {
     title: "Simple, Transparent Pricing",
     subtitle: "Choose the plan that works best for you. All plans include access to our AI-powered resume builder.",
     badge: "Flexible pricing for every stage",
-    footer: "Pay with bKash, Nagad or Rocket",
+    footer: "",
   },
 };
 
@@ -175,7 +175,12 @@ export default function PageContentManagerPage() {
       // Flatten the content for editing - use existing content from database
       const flatContent: Record<string, string> = {};
       for (const [key, value] of Object.entries(currentContent.content)) {
-        if (typeof value === "object") {
+        // Old samples the site no longer shows: left out here too, so saving removes them for good
+        if (key === "socialLinks" && Array.isArray(value)) {
+          flatContent[key] = JSON.stringify((value as SocialLink[]).filter((link) => !isSampleSocialLink(link)), null, 2);
+        } else if (isStockText(value)) {
+          flatContent[key] = "";
+        } else if (typeof value === "object") {
           flatContent[key] = JSON.stringify(value, null, 2);
         } else {
           flatContent[key] = String(value);
@@ -225,7 +230,8 @@ export default function PageContentManagerPage() {
       try {
         const config = pageConfig[selectedPage].fields.find((f) => f.key === key);
         if (config?.type === "json") {
-          content[key] = JSON.parse(value);
+          const parsed = JSON.parse(value);
+          content[key] = key === "socialLinks" && Array.isArray(parsed) ? socialLinksToSave(parsed) : parsed;
         } else {
           content[key] = value;
         }
@@ -349,6 +355,7 @@ export default function PageContentManagerPage() {
             </div>
           ) : isEditing ? (
             <div className="space-y-6">
+              <p className="text-sm text-muted">Leave a field empty to show the site's own text, which is written in both languages.</p>
               {pageConfig[selectedPage].fields.map((field) => (
                 <div key={field.key} className="space-y-2">
                   <label className="text-sm font-medium">{field.label}</label>

@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { Menu, X, Sun, Moon, Languages } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
+import { signOut } from "@/lib/signOut";
 import { useAuthStore } from "@/store/authStore";
 import { useThemeStore } from "@/store/themeStore";
 import { usePageContent } from "@/context/PageContentContext";
@@ -15,7 +16,7 @@ import { siteName } from "@/lib/site";
 export function Navbar() {
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
-  const { isAuthenticated: authed, logout, user } = useAuthStore();
+  const { isAuthenticated: authed, user } = useAuthStore();
   const { resolvedTheme, setTheme } = useThemeStore();
   const { headerFooterContent } = usePageContent();
   const navigate = useNavigate();
@@ -44,7 +45,7 @@ export function Navbar() {
   const toggleTheme = () => setTheme(isDark ? "light" : "dark");
   const initials = user?.name?.trim()?.split(/\s+/).map((part) => part[0]).join("").slice(0, 2).toUpperCase() || "U";
   const handleLogout = () => {
-    logout();
+    signOut();
     setOpen(false);
     navigate(lp("/"));
   };

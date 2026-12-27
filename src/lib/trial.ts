@@ -40,6 +40,8 @@ export const useStartTrial = () => {
       setUser({ subscription: data.subscription });
       queryClient.setQueryData(TRIAL_KEY, data.trial);
       queryClient.invalidateQueries({ queryKey: AI_QUOTA_KEY });
+      // useRefreshUser copies this record over the stored user, so an older one would undo the trial
+      queryClient.invalidateQueries({ queryKey: ME_KEY });
     },
   });
 };

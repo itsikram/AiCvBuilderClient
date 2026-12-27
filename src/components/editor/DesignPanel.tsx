@@ -1,12 +1,14 @@
-import { memo, useEffect, useMemo, useRef, useState } from "react";
+import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Check, ChevronDown, Lock } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { FONT_OPTIONS, templateStyle, themeWithoutColors } from "@/components/resume/templates";
-import { ResumePreview } from "@/components/resume/ResumePreview";
+import { TemplateThumb } from "@/components/resume/TemplateThumb";
 import type { CvLang } from "@/lib/resume/model";
+import { templateText } from "@/lib/templateText";
+import { useLang } from "@/lib/useLang";
 import type { ResumeContent, Template } from "@/types";
 import { CheckboxField, EditorSection, Grid, SelectField } from "./fields";
 
@@ -25,42 +27,9 @@ interface Props {
 const CATEGORIES = ["all", "bangladeshi", "ats", "modern", "creative"] as const;
 const COLOR_KEYS = ["accentColor", "headingColor", "textColor"] as const;
 
-interface ThumbProps {
-  slug: string;
-  content: ResumeContent;
-  theme: Record<string, string>;
-  sectionOrder: string[];
-  language: CvLang;
-}
-
-/** The first page of this CV in a template, drawn only once the card scrolls near the screen. */
-const TemplateThumb = memo(function TemplateThumb({ slug, ...props }: ThumbProps) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [near, setNear] = useState(false);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || near) return;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((e) => e.isIntersecting)) {
-          setNear(true);
-          observer.disconnect();
-        }
-      },
-      { rootMargin: "300px" }
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, [near]);
-  return (
-    <div ref={ref} className="pointer-events-none aspect-[210/297] w-full overflow-hidden bg-white" aria-hidden inert>
-      {near ? <ResumePreview templateId={slug} {...props} /> : <div className="h-full w-full animate-pulse bg-secondary" />}
-    </div>
-  );
-});
-
 export function DesignPanel({ templates, templateId, theme, onTemplate, onTheme, content, sectionOrder, language }: Props) {
   const { t } = useTranslation();
+  const { lang } = useLang();
   const [category, setCategory] = useState<(typeof CATEGORIES)[number]>("all");
   const [customOpen, setCustomOpen] = useState(false);
   // Cards show each template's own colours, as choosing one does
@@ -107,7 +76,7 @@ export function DesignPanel({ templates, templateId, theme, onTemplate, onTheme,
                 >
                   <TemplateThumb slug={tpl.slug} content={content} theme={thumbTheme} sectionOrder={sectionOrder} language={language} />
                   <span className="block border-t px-2 py-1.5 text-xs font-medium">
-                    {tpl.name}
+                    {templateText(tpl, lang).name}
                     {tpl.isPremium && <span className="ml-1 rounded bg-amber-100 px-1 text-[10px] text-amber-800">{t("editor.design.premium")}</span>}
                   </span>
                   {selected && (

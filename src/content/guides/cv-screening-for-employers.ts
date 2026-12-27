@@ -5,7 +5,7 @@ import type { GuideBody } from "./types";
 const body: GuideBody = {
   en: {
     lead:
-      "AI CV screening lets an employer score every applicant's CV against one job description in minutes instead of days. In AI CV Builder BD you paste the job description, upload the CVs you received as PDF or Word files, and get each candidate ranked with a match score out of 100, a short summary, what matches the job and what the CV does not show. You pay per CV: packs start at ৳499 for 25 CVs, with no subscription.",
+      "AI CV screening compares every applicant's CV with one job description and gives each one a score, so an employer knows which CVs to read first. In AI CV Builder BD you paste the job description, upload the CVs you received as PDF or Word files, and get each candidate ranked with a match score out of 100, a short summary, what matches the job and what the CV does not show. You pay per CV: packs start at ৳499 for 25 CVs, with no subscription.",
     sections: [
       {
         heading: "What the CV screening tool gives you",
@@ -22,7 +22,7 @@ const body: GuideBody = {
         heading: "How to screen CVs with AI",
         steps: [
           { name: "Create a free account", text: "Sign up with your email or Google account. No Premium plan is needed for CV screening." },
-          { name: "Buy a screening pack", text: "Open Extras in your dashboard and choose 25 or 100 CVs. Pay with bKash, Nagad or Rocket. Each CV you score uses one credit." },
+          { name: "Buy a screening pack", text: "Open Extras in your dashboard and choose 25 or 100 CVs. Pay from a mobile wallet such as bKash. Each CV you score uses one credit." },
           { name: "Start a screening", text: "Enter the job title and paste the full job description or circular, including the required education, experience and skills." },
           { name: "Upload the CVs", text: "Select the PDF or Word files you received by email, from your job post or from a recruitment agency. You can pick several at once." },
           { name: "Shortlist and read", text: "Open the ranked list, read the summary and gaps for the top candidates, then read their full CVs before you call anyone." },
@@ -38,7 +38,7 @@ const body: GuideBody = {
           "100 CVs: ৳1,499, about ৳15 per CV.",
           "Credits never expire, so unused ones stay for your next vacancy.",
           "If a file can't be read, for example a scanned photo of a CV, the credit is given back automatically.",
-          "Pay with bKash, Nagad or Rocket.",
+          "Pay from a mobile wallet such as bKash.",
         ],
       },
       {
@@ -74,7 +74,7 @@ const body: GuideBody = {
         heading: "Fair and private by design",
         bullets: [
           "The AI is instructed to ignore name, gender, age, religion and other details that are unrelated to the job.",
-          "We keep only the scores and notes. The uploaded CV files are not stored after scoring.",
+          "We keep only the candidate's name, the file name, the scores and the notes. The uploaded CV files are not stored after scoring.",
           "Every screening is deleted automatically after 30 days, and you can delete it earlier yourself.",
           "Scores are a starting point, not a hiring decision. A person should read the CVs that are shortlisted, and ideally a few that are not.",
         ],
@@ -94,7 +94,7 @@ const body: GuideBody = {
       },
       {
         q: "How much does CV screening cost in Bangladesh?",
-        a: "As of December 2026, a pack of 25 CVs costs ৳499 and a pack of 100 CVs costs ৳1,499 in AI CV Builder BD. It is a one-time payment by bKash, Nagad or Rocket, with no monthly fee, and credits never expire.",
+        a: "As of December 2026, a pack of 25 CVs costs ৳499 and a pack of 100 CVs costs ৳1,499 in AI CV Builder BD. It is a one-time payment from a mobile wallet such as bKash, with no monthly fee, and credits never expire.",
       },
       {
         q: "Which file types can I upload?",
@@ -110,7 +110,7 @@ const body: GuideBody = {
       },
       {
         q: "Do you keep my candidates' CVs?",
-        a: "No. Only the score and notes for each candidate are kept, and each screening is deleted automatically after 30 days. You can delete it sooner from the screening page.",
+        a: "No. Only each candidate's name, file name, score and notes are kept, and each screening is deleted automatically after 30 days. You can delete it sooner from the screening page.",
       },
       {
         q: "Should I reject candidates only by their score?",
@@ -118,8 +118,8 @@ const body: GuideBody = {
       },
     ],
     cta: {
-      title: "Shortlist your applicants today",
-      text: "Create a free account, buy a screening pack from ৳499 and rank your candidates against the job in minutes.",
+      title: "Shortlist your applicants with AI",
+      text: "Create a free account, buy a screening pack from ৳499 and rank your candidates against the job.",
       button: "Start screening CVs",
     },
     app: {
@@ -131,7 +131,7 @@ const body: GuideBody = {
         "Bulk upload of PDF and Word CVs",
         "Instructed to ignore name, gender, age and religion",
         "CV files not stored; screenings deleted after 30 days",
-        "One-time packs paid by bKash, Nagad or Rocket",
+        "One-time packs paid from a mobile wallet such as bKash",
       ],
       offers: [
         { name: "CV screening: 25 CVs", price: 499 },
@@ -141,7 +141,7 @@ const body: GuideBody = {
   },
   bn: {
     lead:
-      "এআই সিভি স্ক্রিনিং দিয়ে নিয়োগদাতা একটি চাকরির বিবরণের সাথে মিলিয়ে সব প্রার্থীর সিভি কয়েক দিনের বদলে কয়েক মিনিটে বাছাই করতে পারেন। এআই সিভি বিল্ডার বিডিতে চাকরির বিবরণ পেস্ট করুন, পাওয়া সিভিগুলো পিডিএফ বা Word ফাইল হিসেবে আপলোড করুন, আর প্রতিটি প্রার্থীর জন্য ১০০-এর মধ্যে ম্যাচ স্কোর, সংক্ষিপ্ত সারাংশ, চাকরির সাথে কী মিলছে ও সিভিতে কী উল্লেখ নেই তা দেখুন। খরচ সিভি অনুযায়ী: ২৫টি সিভির প্যাক ৪৯৯ টাকা থেকে, কোনো সাবস্ক্রিপশন নেই।",
+      "এআই সিভি স্ক্রিনিং প্রত্যেক প্রার্থীর সিভি একটি চাকরির বিবরণের সাথে মিলিয়ে স্কোর দেয়, ফলে কোন সিভিগুলো আগে পড়বেন তা নিয়োগদাতা সহজেই ঠিক করতে পারেন। এআই সিভি বিল্ডার বিডিতে চাকরির বিবরণ পেস্ট করুন, পাওয়া সিভিগুলো পিডিএফ বা Word ফাইল হিসেবে আপলোড করুন, আর প্রতিটি প্রার্থীর জন্য ১০০-এর মধ্যে ম্যাচ স্কোর, সংক্ষিপ্ত সারাংশ, চাকরির সাথে কী মিলছে ও সিভিতে কী উল্লেখ নেই তা দেখুন। খরচ সিভি অনুযায়ী: ২৫টি সিভির প্যাক ৪৯৯ টাকা থেকে, কোনো সাবস্ক্রিপশন নেই।",
     sections: [
       {
         heading: "সিভি স্ক্রিনিং টুলে যা পাবেন",
@@ -158,7 +158,7 @@ const body: GuideBody = {
         heading: "এআই দিয়ে কীভাবে সিভি বাছাই করবেন",
         steps: [
           { name: "ফ্রি অ্যাকাউন্ট খুলুন", text: "ইমেইল বা গুগল অ্যাকাউন্ট দিয়ে সাইন আপ করুন। সিভি স্ক্রিনিংয়ের জন্য প্রিমিয়াম প্ল্যান লাগে না।" },
-          { name: "স্ক্রিনিং প্যাক কিনুন", text: "ড্যাশবোর্ডের \"এক্সট্রা\" থেকে ২৫ বা ১০০টি সিভির প্যাক বেছে নিন। বিকাশ, নগদ বা রকেটে পেমেন্ট করুন। প্রতিটি সিভি স্কোর করতে একটি ক্রেডিট লাগে।" },
+          { name: "স্ক্রিনিং প্যাক কিনুন", text: "ড্যাশবোর্ডের \"এক্সট্রা\" থেকে ২৫ বা ১০০টি সিভির প্যাক বেছে নিন। বিকাশের মতো মোবাইল ওয়ালেট থেকে পেমেন্ট করুন। প্রতিটি সিভি স্কোর করতে একটি ক্রেডিট লাগে।" },
           { name: "স্ক্রিনিং শুরু করুন", text: "পদের নাম লিখুন এবং শিক্ষাগত যোগ্যতা, অভিজ্ঞতা ও দক্ষতাসহ পুরো চাকরির বিবরণ বা বিজ্ঞপ্তি পেস্ট করুন।" },
           { name: "সিভি আপলোড করুন", text: "ইমেইলে, চাকরির পোস্টে বা রিক্রুটমেন্ট এজেন্সির কাছ থেকে পাওয়া পিডিএফ বা Word ফাইলগুলো বেছে নিন। একসাথে কয়েকটি বেছে নেওয়া যায়।" },
           { name: "শর্টলিস্ট করে পড়ুন", text: "র‍্যাঙ্ক করা তালিকা খুলুন, ওপরের দিকের প্রার্থীদের সারাংশ ও ঘাটতি দেখুন, তারপর কাউকে ডাকার আগে তাঁদের পুরো সিভি পড়ুন।" },
@@ -174,7 +174,7 @@ const body: GuideBody = {
           "১০০টি সিভি: ১,৪৯৯ টাকা, প্রতি সিভি প্রায় ১৫ টাকা।",
           "ক্রেডিটের মেয়াদ শেষ হয় না, তাই অব্যবহৃত ক্রেডিট পরের নিয়োগে কাজে লাগবে।",
           "কোনো ফাইল পড়া না গেলে, যেমন সিভির স্ক্যান করা ছবি, ক্রেডিট নিজে থেকেই ফেরত আসে।",
-          "বিকাশ, নগদ বা রকেটে পেমেন্ট করা যায়।",
+          "বিকাশের মতো মোবাইল ওয়ালেট থেকে পেমেন্ট করা যায়।",
         ],
       },
       {
@@ -210,7 +210,7 @@ const body: GuideBody = {
         heading: "ন্যায্যতা ও গোপনীয়তা",
         bullets: [
           "এআইকে নির্দেশ দেওয়া আছে যেন নাম, লিঙ্গ, বয়স, ধর্ম ও চাকরির সাথে সম্পর্কহীন অন্য তথ্য বিবেচনা না করে।",
-          "আমরা শুধু স্কোর ও নোট রাখি। স্কোর করার পর আপলোড করা সিভি ফাইল সংরক্ষণ করা হয় না।",
+          "আমরা শুধু প্রার্থীর নাম, ফাইলের নাম, স্কোর ও নোট রাখি। স্কোর করার পর আপলোড করা সিভি ফাইল সংরক্ষণ করা হয় না।",
           "প্রতিটি স্ক্রিনিং ৩০ দিন পর নিজে থেকেই মুছে যায়, চাইলে আপনি আগেও মুছে ফেলতে পারেন।",
           "স্কোর একটি সূচনা, নিয়োগের সিদ্ধান্ত নয়। শর্টলিস্ট হওয়া সিভিগুলো, এবং সম্ভব হলে বাদ পড়া কয়েকটিও, একজন মানুষের পড়া উচিত।",
         ],
@@ -230,7 +230,7 @@ const body: GuideBody = {
       },
       {
         q: "বাংলাদেশে সিভি স্ক্রিনিংয়ের খরচ কত?",
-        a: "ডিসেম্বর ২০২৬ অনুযায়ী এআই সিভি বিল্ডার বিডিতে ২৫টি সিভির প্যাক ৪৯৯ টাকা এবং ১০০টি সিভির প্যাক ১,৪৯৯ টাকা। বিকাশ, নগদ বা রকেটে এককালীন পেমেন্ট, কোনো মাসিক ফি নেই, আর ক্রেডিটের মেয়াদ শেষ হয় না।",
+        a: "ডিসেম্বর ২০২৬ অনুযায়ী এআই সিভি বিল্ডার বিডিতে ২৫টি সিভির প্যাক ৪৯৯ টাকা এবং ১০০টি সিভির প্যাক ১,৪৯৯ টাকা। বিকাশের মতো মোবাইল ওয়ালেট থেকে এককালীন পেমেন্ট, কোনো মাসিক ফি নেই, আর ক্রেডিটের মেয়াদ শেষ হয় না।",
       },
       {
         q: "কোন ধরনের ফাইল আপলোড করা যায়?",
@@ -246,7 +246,7 @@ const body: GuideBody = {
       },
       {
         q: "আপনারা কি প্রার্থীদের সিভি রেখে দেন?",
-        a: "না। প্রতিটি প্রার্থীর শুধু স্কোর ও নোট রাখা হয়, আর প্রতিটি স্ক্রিনিং ৩০ দিন পর নিজে থেকেই মুছে যায়। স্ক্রিনিং পাতা থেকে আপনি আগেও মুছে ফেলতে পারেন।",
+        a: "না। শুধু প্রতিটি প্রার্থীর নাম, ফাইলের নাম, স্কোর ও নোট রাখা হয়, আর প্রতিটি স্ক্রিনিং ৩০ দিন পর নিজে থেকেই মুছে যায়। স্ক্রিনিং পাতা থেকে আপনি আগেও মুছে ফেলতে পারেন।",
       },
       {
         q: "শুধু স্কোর দেখেই কি প্রার্থী বাদ দেওয়া উচিত?",
@@ -254,8 +254,8 @@ const body: GuideBody = {
       },
     ],
     cta: {
-      title: "আজই আবেদনকারীদের শর্টলিস্ট করুন",
-      text: "ফ্রি অ্যাকাউন্ট খুলুন, ৪৯৯ টাকা থেকে স্ক্রিনিং প্যাক কিনুন এবং কয়েক মিনিটে চাকরির সাথে মিলিয়ে প্রার্থীদের র‍্যাঙ্ক করুন।",
+      title: "এআই দিয়ে আবেদনকারীদের শর্টলিস্ট করুন",
+      text: "ফ্রি অ্যাকাউন্ট খুলুন, ৪৯৯ টাকা থেকে স্ক্রিনিং প্যাক কিনুন এবং চাকরির সাথে মিলিয়ে প্রার্থীদের র‍্যাঙ্ক করুন।",
       button: "সিভি স্ক্রিনিং শুরু করুন",
     },
     app: {
@@ -267,7 +267,7 @@ const body: GuideBody = {
         "একসাথে অনেক পিডিএফ ও Word সিভি আপলোড",
         "নাম, লিঙ্গ, বয়স ও ধর্ম বিবেচনা না করার নির্দেশ",
         "সিভি ফাইল সংরক্ষণ হয় না; ৩০ দিন পর স্ক্রিনিং মুছে যায়",
-        "বিকাশ, নগদ বা রকেটে এককালীন প্যাক",
+        "এককালীন প্যাক, পেমেন্ট বিকাশের মতো মোবাইল ওয়ালেট থেকে",
       ],
       offers: [
         { name: "সিভি স্ক্রিনিং: ২৫টি সিভি", price: 499 },

@@ -70,7 +70,7 @@ const body: GuideBody = {
       { q: "Can AI write my career objective?", a: "AI can give you a good first draft. Our free AI CV builder suggests an objective from your education and experience, but always edit it so every fact is true and specific to you." },
     ],
     cta: {
-      title: "Get a tailored career objective in seconds",
+      title: "Write a career objective that fits the job",
       text: "Enter your degree and the job title, and the free AI CV builder writes a draft objective you can edit, in English or Bangla.",
       button: "Write my objective free",
     },
@@ -144,7 +144,7 @@ const body: GuideBody = {
       { q: "এআই কি আমার ক্যারিয়ার অবজেক্টিভ লিখে দিতে পারে?", a: "এআই ভালো প্রথম খসড়া দিতে পারে। আমাদের ফ্রি এআই সিভি বিল্ডার আপনার শিক্ষা ও অভিজ্ঞতা থেকে অবজেক্টিভ সাজেস্ট করে, তবে প্রতিটি তথ্য সত্য ও নির্দিষ্ট কিনা দেখে সম্পাদনা করুন।" },
     ],
     cta: {
-      title: "কয়েক সেকেন্ডে মানানসই ক্যারিয়ার অবজেক্টিভ",
+      title: "পদের সাথে মানানসই ক্যারিয়ার অবজেক্টিভ লিখুন",
       text: "আপনার ডিগ্রি ও পদের নাম দিন, ফ্রি এআই সিভি বিল্ডার বাংলা বা ইংরেজিতে সম্পাদনাযোগ্য খসড়া লিখে দেবে।",
       button: "ফ্রিতে অবজেক্টিভ লিখুন",
     },

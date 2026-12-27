@@ -19,6 +19,8 @@ import { daysLeft, localNumber, useStartTrial, useTrial } from "@/lib/trial";
 import { getErrorMessage } from "@/lib/api";
 import { useToast } from "@/components/ui/toast";
 import { InviteCard } from "@/components/InviteCard";
+import { ReviewPrompt } from "@/components/reviews/ReviewPrompt";
+import { DraftCard } from "@/components/try/DraftCard";
 import { trackEvent } from "@/lib/analytics";
 
 /** The most recently edited CV, its strength and the next thing to add */
@@ -135,6 +137,8 @@ export default function DashboardPage() {
           </Link>
         </Button>
       </div>
+
+      <DraftCard />
 
       {isLoading ? <Skeleton className="h-36 w-full" /> : latest ? <ContinueCard resume={latest} /> : <GetStarted onImport={() => setImportOpen(true)} />}
 
@@ -264,6 +268,8 @@ export default function DashboardPage() {
           </CardContent>
         </Card>
       )}
+
+      <ReviewPrompt />
 
       <ImportDialog open={importOpen} onOpenChange={setImportOpen} onImported={(r) => navigate(`/dashboard/resumes/${r.resumeId}`)} />
     </div>

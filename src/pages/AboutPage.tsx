@@ -26,6 +26,7 @@ export default function AboutPage() {
   const storyContent = (aboutContent?.storyContent as string) || t("about.story");
   const features = t("about.features", { returnObjects: true }) as Array<{ title: string; text: string }>;
   const trustText = t("about.trustText", { returnObjects: true }) as string[];
+  const careItems = t("about.careItems", { returnObjects: true }) as string[];
   const standards = t("about.standards", { returnObjects: true }) as string[];
   const linkClass = "text-primary underline underline-offset-2 dark:text-blue-400";
 
@@ -98,6 +99,15 @@ export default function AboutPage() {
             {trustText.map((paragraph) => (
               <p key={paragraph} className="mt-4 leading-relaxed text-muted">{paragraph}</p>
             ))}
+            <h3 className="mt-8 text-lg font-semibold">{t("about.careTitle")}</h3>
+            <ul className="mt-4 space-y-3">
+              {careItems.map((item) => (
+                <li key={item} className="flex gap-2">
+                  <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" aria-hidden="true" />
+                  <span className="text-muted">{item}</span>
+                </li>
+              ))}
+            </ul>
             <p className="mt-4 text-sm">
               <Link to={lp("/refund-policy")} className={linkClass}>{t("footer.refunds")}</Link>
               {" · "}
@@ -133,7 +143,7 @@ export default function AboutPage() {
           <p className="mt-3 text-white/90">{t("about.ctaText")}</p>
           <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
             <Button asChild size="lg" className="bg-white text-blue-700 hover:bg-white/90">
-              <Link to="/register">{t("hero.cta")}</Link>
+              <Link to={lp("/try")}>{t("about.ctaButton")}</Link>
             </Button>
             <Button asChild size="lg" variant="outline" className="border-white text-white hover:bg-white/10">
               <Link to={lp("/pricing")}>{t("nav.pricing")}</Link>

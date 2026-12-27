@@ -63,7 +63,7 @@ const body: GuideBody = {
       { q: "Should I write my language skills?", a: "Yes. Write Bangla (native) and your English level, and add any other language that helps the job, such as Arabic for Gulf roles." },
     ],
     cta: {
-      title: "Add the right skills in minutes",
+      title: "Find the right skills for your CV",
       text: "Our AI CV builder suggests skills for your job title, keeps the layout ATS-friendly and gives you a free PDF.",
       button: "Build my CV free",
     },
@@ -130,7 +130,7 @@ const body: GuideBody = {
       { q: "ভাষার দক্ষতা কি লিখব?", a: "হ্যাঁ। বাংলা (মাতৃভাষা) ও ইংরেজির মান লিখুন, আর কাজে লাগলে অন্য ভাষা যোগ করুন, যেমন মধ্যপ্রাচ্যের চাকরির জন্য আরবি।" },
     ],
     cta: {
-      title: "মিনিটেই সঠিক দক্ষতা যোগ করুন",
+      title: "সিভির জন্য সঠিক দক্ষতা খুঁজে নিন",
       text: "আমাদের এআই সিভি বিল্ডার আপনার পদের জন্য দক্ষতা সাজেস্ট করে, লেআউট ATS-বান্ধব রাখে এবং ফ্রি পিডিএফ দেয়।",
       button: "ফ্রিতে সিভি তৈরি করুন",
     },

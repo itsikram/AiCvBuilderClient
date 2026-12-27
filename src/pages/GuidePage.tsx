@@ -80,7 +80,7 @@ export default function GuidePage({ slug }: { slug: string }) {
             <p className="text-sm font-semibold uppercase tracking-wide text-primary dark:text-blue-300">{t("guides.quickAnswer")}</p>
             <p className="mt-2 leading-relaxed">{copy.lead}</p>
             <Button asChild variant="gradient" className="mt-4">
-              <Link to={guide.ctaHref}>
+              <Link to={lp(guide.ctaHref)}>
                 {copy.cta.button} <ArrowRight className="ml-1 h-4 w-4" />
               </Link>
             </Button>
@@ -165,7 +165,7 @@ export default function GuidePage({ slug }: { slug: string }) {
             <h2 className="text-2xl font-semibold">{copy.cta.title}</h2>
             <p className="mt-2 text-white/90">{copy.cta.text}</p>
             <Button asChild className="mt-5 bg-white text-blue-700 hover:bg-white/90">
-              <Link to={guide.ctaHref}>{copy.cta.button}</Link>
+              <Link to={lp(guide.ctaHref)}>{copy.cta.button}</Link>
             </Button>
           </section>
 
