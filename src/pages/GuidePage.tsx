@@ -5,9 +5,12 @@ import { ArrowRight, CheckCircle2, ChevronRight } from "lucide-react";
 import { SEO } from "@/components/seo/SEO";
 import { AdSlot } from "@/components/AdSlot";
 import { Button } from "@/components/ui/button";
-import { getGuide, getLoadedGuideBody, GUIDE_SAMPLES, loadGuideBody } from "@/content/guides";
+import { getGuide, getLoadedGuideBody, GUIDE_SAMPLES, loadGuideBody, sampleSrcSet } from "@/content/guides";
 import { useLang } from "@/lib/useLang";
 import { breadcrumbLd, faqLd, howToLd, articleLd, toolLd } from "@/lib/jsonld";
+
+// Name of each tool page: its own H1
+const TOOL_TITLES = { "photo-signature-resizer": "resizer.h1", "marriage-biodata-maker": "biodata.h1" } as const;
 
 export default function GuidePage({ slug }: { slug: string }) {
   const { t } = useTranslation();
@@ -29,7 +32,7 @@ export default function GuidePage({ slug }: { slug: string }) {
       description: copy.description,
       path,
       lang,
-      datePublished: guide.updated,
+      datePublished: guide.published,
       dateModified: guide.updated,
       image: sample?.src,
     }),
@@ -51,7 +54,15 @@ export default function GuidePage({ slug }: { slug: string }) {
 
   return (
     <>
-      <SEO title={copy.title} description={copy.description} type="article" modifiedTime={guide.updated} jsonLd={jsonLd} />
+      <SEO
+        title={copy.title}
+        description={copy.description}
+        type="article"
+        publishedTime={guide.published}
+        modifiedTime={guide.updated}
+        jsonLd={jsonLd}
+        {...(sample && { image: sample.og, imageSize: { width: 1200, height: 630 }, imageAlt: sampleAlt })}
+      />
       <article className="py-10 md:py-14">
         <div className="container mx-auto max-w-3xl px-4">
           <nav aria-label={t("common.breadcrumb")} className="mb-6 text-sm text-muted">
@@ -89,7 +100,18 @@ export default function GuidePage({ slug }: { slug: string }) {
           {sample && (
             <figure className="mt-8">
               <a href={sample.src} target="_blank" rel="noopener" className="block overflow-hidden rounded-xl border border-border bg-white shadow-sm">
-                <img src={sample.src} width={sample.width} height={sample.height} alt={sampleAlt} loading="lazy" decoding="async" className="h-auto w-full" />
+                {/* The largest thing on a phone's first screen, so it loads at once, not lazily */}
+                <img
+                  src={sample.src}
+                  srcSet={sampleSrcSet(sample.src)}
+                  sizes="(min-width: 768px) 734px, calc(100vw - 34px)"
+                  width={sample.width}
+                  height={sample.height}
+                  alt={sampleAlt}
+                  fetchPriority="high"
+                  decoding="async"
+                  className="h-auto w-full"
+                />
               </a>
               <figcaption className="mt-2 text-center text-sm text-muted">
                 {sampleAlt}. {t("guides.sampleCaption")}{" "}
@@ -172,6 +194,13 @@ export default function GuidePage({ slug }: { slug: string }) {
           <section className="mt-12">
             <h2 className="text-xl font-semibold">{t("guides.related")}</h2>
             <ul className="mt-3 grid gap-3 sm:grid-cols-2">
+              {guide.tools?.map((tool) => (
+                <li key={tool}>
+                  <Link to={lp(`/${tool}`)} className="block rounded-xl border border-border p-4 transition-colors hover:border-primary">
+                    <span className="font-medium">{t(TOOL_TITLES[tool])}</span>
+                  </Link>
+                </li>
+              ))}
               {guide.related.map((relatedSlug) => {
                 const related = getGuide(relatedSlug);
                 if (!related) return null;

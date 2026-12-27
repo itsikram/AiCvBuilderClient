@@ -38,6 +38,8 @@ export interface GuideBodyLocale {
 
 export interface GuideMeta extends Record<Lang, GuideMetaLocale> {
   slug: string;
+  /** ISO date the guide first went online; never changes, unlike `updated` */
+  published: string;
   /** ISO date of the last meaningful content update */
   updated: string;
   /**
@@ -46,9 +48,13 @@ export interface GuideMeta extends Record<Lang, GuideMetaLocale> {
    */
   ctaHref: string;
   related: string[];
+  /** Free tools that belong with this guide's topic, linked ahead of the related guides */
+  tools?: GuideTool[];
   /** Sample CV image shown near the top of the guide (see GUIDE_SAMPLES) */
   sample?: GuideSampleKey;
 }
+
+export type GuideTool = "photo-signature-resizer" | "marriage-biodata-maker";
 
 export type GuideSampleKey = "experienced" | "fresher" | "government" | "bank";
 

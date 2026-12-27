@@ -27,7 +27,7 @@ const APP_ROUTE = /^\/(dashboard|admin|forgot-password|reset-password|verify-ema
 // they are kept out of the index (the shell is still served, indexable, for new blog posts).
 const NOT_PAGES = new Set(["/spa.html", "/prerender-manifest.json"]);
 // Blog posts and job circulars published since the last build
-const NEW_BLOG_POST = /^\/(bn\/)?(blog|jobs)\/[A-Za-z0-9-]+$/;
+const NEW_POST = /^\/(?:bn\/)?(blog|jobs)\/([A-Za-z0-9-]+)$/;
 
 const TYPES = {
   ".html": "text/html; charset=utf-8",
@@ -51,6 +51,53 @@ const TYPES = {
   ".pdf": "application/pdf",
 };
 const COMPRESSIBLE = new Set([".html", ".js", ".mjs", ".css", ".json", ".webmanifest", ".xml", ".txt", ".svg"]);
+
+/**
+ * Slugs the API has published, per section, so that a post which doesn't exist (deleted, mistyped)
+ * answers 404. It used to answer 200 with the home page's title, which Google reports as a "soft 404".
+ * Read from the list endpoints: asking for one blog post counts as a view of it. The list is kept for
+ * 30 seconds, so a flood of made-up URLs doesn't become a flood of API requests.
+ */
+const apiUrl = (() => {
+  try {
+    return JSON.parse(fs.readFileSync(path.join(dist, "prerender-manifest.json"), "utf8")).apiUrl;
+  } catch {
+    return undefined;
+  }
+})();
+const SLUGS_MAX_AGE = 30_000;
+const slugLists = {};
+
+const fetchSlugs = async (section) => {
+  const signal = AbortSignal.timeout(4_000);
+  const slugs = new Set();
+  let seen = 0;
+  for (let page = 1; page <= 100; page++) {
+    const res = await fetch(`${apiUrl}/${section === "blog" ? "blogs" : "jobs"}?limit=100&page=${page}`, { signal });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const { data } = await res.json();
+    const items = section === "blog" ? data.blogs : data.jobs;
+    items.forEach((item) => slugs.add(item.slug));
+    seen += items.length;
+    if (!items.length || seen >= data.total) break;
+  }
+  return slugs;
+};
+
+/** True or false when the API knows; null when it can't be reached, so a real new post never gets a 404. */
+const postExists = async (section, slug) => {
+  if (!apiUrl) return null;
+  const known = slugLists[section];
+  if (!known || Date.now() - known.at > SLUGS_MAX_AGE) {
+    const slugs = fetchSlugs(section).catch((error) => {
+      console.error(`Could not list ${section} posts:`, error.message);
+      return null;
+    });
+    slugLists[section] = { at: Date.now(), slugs };
+  }
+  const slugs = await slugLists[section].slugs;
+  return slugs && slugs.has(slug);
+};
 
 // The build writes the CSP (including the API origin) into .htaccess; reuse it so both stay in sync
 const csp = (() => {
@@ -210,7 +257,10 @@ async function handle(req, res) {
 
   // Client-rendered app sections and shared CVs: SPA shell, kept out of the index
   if (APP_ROUTE.test(urlPath)) return send(req, res, path.join(dist, "spa.html"), 200, { "X-Robots-Tag": "noindex" });
-  if (NEW_BLOG_POST.test(urlPath)) return send(req, res, path.join(dist, "spa.html"));
+
+  // The app shell in both cases: it shows the post, or the "not found" page if there is none
+  const post = urlPath.match(NEW_POST);
+  if (post) return send(req, res, path.join(dist, "spa.html"), (await postExists(post[1], post[2])) === false ? 404 : 200);
 
   const notFound = path.join(dist, "404.html");
   if (isFile(notFound)) return send(req, res, notFound, 404);

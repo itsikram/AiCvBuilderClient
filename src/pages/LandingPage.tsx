@@ -21,7 +21,7 @@ import { Button } from "@/components/ui/button";
 import { CustomerReviews } from "@/components/reviews/CustomerReviews";
 import { SEO } from "@/components/seo/SEO";
 import { usePageContent } from "@/context/PageContentContext";
-import { GUIDES, GUIDE_SAMPLES, getGuide, type GuideMeta } from "@/content/guides";
+import { GUIDES, GUIDE_SAMPLES, getGuide, sampleSrcSet, type GuideMeta } from "@/content/guides";
 import { useLang } from "@/lib/useLang";
 import api from "@/lib/api";
 import { localNumber } from "@/lib/trial";
@@ -40,7 +40,7 @@ const FEATURES = [
 ] as const;
 
 // Real CVs made with the builder (public/samples). Each card links to the guide for that format;
-// the "-480" copies are the same pictures at 480px wide, for phones and the small cards.
+// sampleSrcSet lists the smaller copies of each picture, for phones and the small cards.
 const SAMPLES = [
   { key: "experienced", slug: "cv-format-bangladesh" },
   { key: "fresher", slug: "fresher-cv-format" },
@@ -48,7 +48,6 @@ const SAMPLES = [
   { key: "bank", slug: "bank-job-cv" },
 ] as const;
 const HERO_SAMPLE = GUIDE_SAMPLES.experienced;
-const sampleSrcSet = (src: string) => `${src.replace(/\.webp$/, "-480.webp")} 480w, ${src} 830w`;
 
 // Tools with a page of their own that the feature cards don't link to
 const MORE_TOOLS = [
@@ -56,6 +55,11 @@ const MORE_TOOLS = [
   { key: "watermark", slug: "cv-maker-without-watermark" },
   { key: "writing", slug: "cv-writing-service-bangladesh" },
   { key: "employers", slug: "cv-screening-for-employers" },
+] as const;
+// Free tools that aren't guides, so they have no entry in GUIDES; same names as in the footer
+const FREE_TOOLS = [
+  { path: "/marriage-biodata-maker", label: "footer.biodata" },
+  { path: "/photo-signature-resizer", label: "footer.resizer" },
 ] as const;
 const TOOL_SLUGS = new Set<string>(["ai-ats-checker", "ai-cover-letter-generator", ...MORE_TOOLS.map((tool) => tool.slug)]);
 
@@ -333,9 +337,9 @@ export default function LandingPage() {
                   {index === 2 && (
                     <div className="flex items-center gap-4 sm:gap-5" aria-hidden="true">
                       <img
-                        src={HERO_SAMPLE.src.replace(/\.webp$/, "-480.webp")}
-                        width={480}
-                        height={Math.round((480 * HERO_SAMPLE.height) / HERO_SAMPLE.width)}
+                        src={HERO_SAMPLE.src.replace(/\.webp$/, "-360.webp")}
+                        width={360}
+                        height={Math.round((360 * HERO_SAMPLE.height) / HERO_SAMPLE.width)}
                         alt=""
                         loading="lazy"
                         decoding="async"
@@ -466,6 +470,15 @@ export default function LandingPage() {
                   className="rounded-full border border-border px-4 py-1.5 font-medium transition-colors hover:border-primary! hover:text-primary dark:hover:text-blue-400"
                 >
                   {t(`landing.moreTools.${tool.key}`)}
+                </Link>
+              ))}
+              {FREE_TOOLS.map((tool) => (
+                <Link
+                  key={tool.path}
+                  to={lp(tool.path)}
+                  className="rounded-full border border-border px-4 py-1.5 font-medium transition-colors hover:border-primary! hover:text-primary dark:hover:text-blue-400"
+                >
+                  {t(tool.label)}
                 </Link>
               ))}
             </div>

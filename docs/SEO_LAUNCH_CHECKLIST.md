@@ -9,7 +9,8 @@ Items marked **(you)** need your Google/Microsoft account; nothing here can be a
       Test with `curl -I http://www.aicvbuilderbd.online/`; the response must be `301` with a `Location:` header pointing at the https apex.
 - [ ] `https://aicvbuilderbd.online/robots.txt` lists the sitemap and blocks `/dashboard`, `/admin` and `/r/`.
 - [ ] `https://aicvbuilderbd.online/sitemap.xml` lists about 68 page URLs (English and Bangla pages, plus login and register) plus published blog posts and job circulars.
-- [ ] A random URL such as `/this-does-not-exist` returns **HTTP 404**, not 200.
+- [ ] A random URL such as `/this-does-not-exist` returns **HTTP 404**, not 200, and so do made-up posts and circulars:
+      `/blog/this-does-not-exist` and `/jobs/this-does-not-exist` (`server.js` checks the slug with the API).
 - [ ] View the source of `/bn/cv-format-bangladesh`: it should have Bangla text inside `<div id="root">`, `<html lang="bn-BD">`,
       a canonical link, and three `hreflang` links (en, bn, x-default).
 - [ ] `https://aicvbuilderbd.online/feed.xml` and `/bn/feed.xml` list the guides and published articles (RSS).
@@ -78,7 +79,8 @@ Only create one if you have a real business address or service area in Banglades
 
 - [ ] Every new blog post: one primary keyword from `SEO_KEYWORDS.md`, a title of 60 characters or fewer, a meta description of 155 or fewer,
       and links to the builder and to 2–3 guides. Write Bangla posts with the language set to `bn`, so they're served at `/bn/blog/…`.
-- [ ] Update the guide dates (`src/content/guides/meta.ts → updated`) when you make meaningful edits.
+- [ ] Update the guide dates (`src/content/guides/meta.ts → updated`) when you make meaningful edits. Leave `published`
+      as it is: it is the date the guide first went online.
 - [ ] After publishing a blog post or editing **Admin → Page Content**, rebuild the site: GitHub → Actions → *Deploy to
       GoDaddy* → **Run workflow** (or push to `main`). Until then, Google indexes the old text, new posts aren't in the sitemap,
       and visitors see the page switch from the old text to the new one as it loads.
@@ -127,6 +129,10 @@ Notes and caveats:
   (main JS 177 to 155 kB gzipped), dark mode applied by CSS (no full repaint after JS loads), no
   progress-bar animation on first load, per-language font preloads, dark-mode contrast fixes and a valid
   web manifest.
+- 2026-12-27: script files load at low priority on prerendered pages, sample CV pictures come in 360, 480 and 680 px
+  copies, and the guides' picture is no longer lazy-loaded. Median of 5 loads in Chromium with the network slowed to
+  1.6 Mbit/s, 150 ms and the CPU 4x: LCP 1.55 s to 1.25 s on `/`, 2.47 s to 1.33 s on `/cv-format-bangladesh`. Lighthouse's
+  simulated score barely changed for the pictures alone; check PageSpeed Insights after the deploy.
 - Next steps if PageSpeed Insights is still below 90: render the landing page without hydrating the whole
   app shell (islands), replace `axios` with `fetch`, and preload only the fonts above the fold.
 
