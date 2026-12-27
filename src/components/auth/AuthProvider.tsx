@@ -24,11 +24,11 @@ export function AuthProvider({ children }: AuthProviderProps) {
       // Clear the auth state first
       logout();
       // Public pages need no account: stay there, now signed out. Login is one of them, so when several requests
-      // fail at once the later ones don't lose the page to come back to.
-      const next = safeNext(window.location.pathname + window.location.search);
-      if (!next) return;
+      // fail at once the later ones don't lose the page to come back to. (The router ignores case too.)
+      const { pathname, search } = window.location;
+      if (!/^\/(?:dashboard|admin)(?:\/|$)/i.test(pathname)) return;
       // Navigate to login using React Router, and come back here after signing in again
-      navigateRef.current(authLink("/login", { next }));
+      navigateRef.current(authLink("/login", { next: safeNext(pathname + search) }));
     };
 
     setAuthRedirectCallback(callback);

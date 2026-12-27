@@ -127,7 +127,7 @@ const SECTIONS: Array<{ id: Section; words: Set<string>; phrases?: Set<string>; 
     id: "skills",
     words: wordSet("skill|skills|competency|competencies|competence|expertise|দক্ষতা|দক্ষতাসমূহ|দক্ষতার|স্কিল|স্কিলস|পারদর্শিতা"),
     phrases: wordSet(
-      "computer literacy|computer knowledge|computer proficiency|technical knowledge|technical proficiency|it proficiency|it knowledge|software knowledge|software proficiency|tools|কম্পিউটার জ্ঞান|কম্পিউটার বিষয়ক জ্ঞান|কারিগরি জ্ঞান"
+      "computer literacy|computer knowledge|computer proficiency|technical knowledge|technical proficiency|it proficiency|it knowledge|software knowledge|software proficiency|computer application|computer applications|computer operation|tools|কম্পিউটার জ্ঞান|কম্পিউটার বিষয়ক জ্ঞান|কারিগরি জ্ঞান"
     ),
     // "Language skills" is not the skills section
     not: wordSet("language|languages|linguistic|ভাষা|ভাষাগত"),
@@ -212,9 +212,14 @@ const sectionsOf = (text: string): Section[] => {
   ).map((section) => section.id);
 };
 
-const headingOf = (raw: string, text: string, words: string[]): Heading | null => {
+/** Starts with a small letter, and not with a list mark such as "b)" or "iv." */
+const SMALL_START = /^(?!(?:[a-z]|[ivx]{2,4})[.)] )[a-z]/;
+/** A line that ends like this goes on in the next one */
+const OPEN_END = /(?:,|&|\b(?:and|or|of|the|to|for|with|in|at|by|from|my))$/;
+
+const headingOf = (raw: string, text: string, words: string[], before: string): Heading | null => {
   // "...use my knowledge / and skills.": the end of a sentence that runs over a line break
-  if (!words.length || /^[a-z].*\.$|^(?:and|or) /.test(raw)) return null;
+  if (!words.length || /^(?:and|or) /.test(raw) || (SMALL_START.test(raw) && (/^[^:：]*\.$/.test(raw) || OPEN_END.test(before)))) return null;
   const joined = words.length > 3 && words.length < 40 ? words.join("") : "";
   if (joined && joined.length < words.length * 1.7) {
     const match = SPACED_HEADINGS.find(([, names]) => names.has(joined));
@@ -262,7 +267,7 @@ const parse = (input: string): Line[] => {
     }
     const line = makeLine(raw, Boolean(raw) && (bulletBefore || raw !== whole));
     if (raw) bulletBefore = false;
-    line.heading = headingOf(line.raw, line.text, line.words);
+    line.heading = headingOf(line.raw, line.text, line.words, lines.at(-1)?.text ?? "");
     if (line.heading) {
       const { sections, rest } = line.heading;
       const main = sections.find(isMain);
@@ -298,10 +303,11 @@ const hasSection = (doc: Doc, section: Section) =>
 
 /**
  * A short line that names the section in words we don't know, such as "Banking Experience". It may be the
- * section's heading, so the section can't be called missing. A sentence that runs over a line break isn't one.
+ * section's heading, so the section can't be called missing. A sentence that runs over a line break isn't one,
+ * and neither is an entry such as "Academic Coordinator, Example School, 2019".
  */
 const maybeHeading = (doc: Doc, name: RegExp) =>
-  doc.lines.some(({ raw, text, words, heading }) => !heading && words.length <= 6 && name.test(text) && !NO_EXPERIENCE.test(text) && !/^[a-z]|[.।]$/.test(raw));
+  doc.lines.some(({ raw, text, words, heading }) => !heading && words.length <= 6 && name.test(text) && !NO_EXPERIENCE.test(text) && !(YEAR.test(text) && text.includes(",")) && !SMALL_START.test(raw) && !/[.।]$/.test(raw));
 
 // ---------------------------------------------------------------------------
 // The checks
@@ -486,7 +492,8 @@ const experience = (doc: Doc): CheckResult | null => {
 
 const skills = (doc: Doc): CheckResult | null => {
   if (hasSection(doc, "skills")) return result("skills", "found");
-  if (doc.flat || maybeHeading(doc, /\bskill|দক্ষতা/)) return null;
+  // "Specialization" heads the skills in many CVs, but it is also a line under a degree
+  if (doc.flat || maybeHeading(doc, /\bskill|\bspeciali[sz]ation|দক্ষতা/)) return null;
   const known = SKILLS.filter((skill) => inCv(skill, doc.tokens));
   if (known.length >= 3) return result("skills", "noHeading", { examples: known.slice(0, 5).map((skill) => skill.label) });
   return result("skills", "missing");
@@ -579,6 +586,8 @@ const joinWrapped = (lines: Line[]): Block[] => {
   return blocks;
 };
 
+const DUTIES = new RegExp(`^(?:job |key |main |major )?(?:dut(?:y|ies)|responsibilit(?:y|ies))\\b|${list("দায়িত্ব")}`);
+
 const numbers = (doc: Doc): CheckResult | null => {
   if (doc.flat) return null;
   const lines = doc.lines.flatMap((line) => {
@@ -591,18 +600,25 @@ const numbers = (doc: Doc): CheckResult | null => {
   if (!filled.length || (filled.length <= 3 && filled.some((line) => NO_EXPERIENCE.test(line.text)))) return null;
 
   const blocks = joinWrapped(lines);
-  const bullets = blocks.filter((block) => block.bullet && !isTitle(block.text) && block.words >= 4);
+  // "1) Example Ltd." with plain lines below each: the marks count the jobs, not the points
+  const marked = blocks.filter((block) => block.bullet);
+  const jobs = marked.length > 0 && blocks.every((block, i) => !block.bullet || blocks[i + 1]?.bullet === false) && !marked.some((block) => hasResult(block.text));
+  const bullets = jobs ? [] : marked.filter((block) => !isTitle(block.text) && block.words >= 4 && !(COMPANY.test(block.text) && !hasResult(block.text)));
   const points =
-    bullets.length >= 2 ? bullets : blocks.filter((block) => block.words >= 6 && !isTitle(block.text) && !(YEAR.test(block.text) || COMPANY.test(block.text)));
+    bullets.length >= 2 ? bullets : blocks.filter((block) => block.words >= 6 && !(jobs && block.bullet) && !isTitle(block.text) && !(YEAR.test(block.text) || COMPANY.test(block.text)));
   const total = points.length;
   const n = points.filter((point) => hasResult(point.text)).length;
   // "Area of Expertise: ..." or "Skills: ..." inside a job ends the section too early, so its duties may stand below it
   const cut = doc.lines.some((line, i) => {
-    if (!line.heading?.rest || !line.heading.sections.includes("skills") || doc.lines[i - 1]?.section !== "experience") return false;
-    const next = doc.lines.slice(i + 1).find((other) => other.text);
+    if (!line.heading?.sections.includes("skills") || doc.lines[i - 1]?.section !== "experience") return false;
+    const after = doc.lines.slice(i + 1);
+    // With its list on the lines below it, only a heading for the duties shows that the job goes on
+    if (!line.heading.rest) return DUTIES.test(after.find((other) => other.heading)?.text ?? "");
+    const next = after.find((other) => other.text);
     return next && (!next.heading || next.heading.sections.includes("part"));
   });
   if (cut && n < 2) return null;
+  if (jobs && !n && total >= 2) return null;
   if (total < 2) {
     if (n) return result("numbers", "found", { n, total });
     const words = filled.reduce((sum, line) => sum + line.words.length, 0);

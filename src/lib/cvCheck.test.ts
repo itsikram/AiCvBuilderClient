@@ -357,6 +357,48 @@ describe("headings and sections", () => {
     assert.equal(outcome(report, "numbers"), "found");
   });
 
+  test("lettered headings, and headings in small letters", () => {
+    const body = (mark: (n: number) => string, small = false) => {
+      const cv = GOOD_EN.replace("WORK EXPERIENCE\n", `${mark(0)}Experience:\n`)
+        .replace("EDUCATIONAL QUALIFICATION\n", `${mark(1)}Education: Details below.\n`)
+        .replace("COMPUTER SKILLS\nMS Excel (pivot tables, VLOOKUP), Tally ERP, MS Word, email", `${mark(2)}Skills: MS Excel, Tally ERP, MS Word.`);
+      return checkCv(small ? cv.toLowerCase() : cv);
+    };
+    for (const [name, report] of [
+      ["a)", body((n) => `${"abc"[n]}) `)],
+      ["i)", body((n) => `${["i", "ii", "iii"][n]}) `)],
+      ["iv.", body((n) => `${["iv", "v", "vi"][n]}. `)],
+      ["small letters", body(() => "", true)],
+    ] as const) {
+      for (const id of ["experience", "education", "skills"] as const) assert.equal(outcome(report, id), "found", `${name} ${id}`);
+    }
+    const referee = checkCv(`${GOOD_EN.slice(0, GOOD_EN.indexOf("REFERENCES")).replace("Mobile: +880 1712-345678 | Email: rahim.uddin@gmail.com", "")}d) References: Example Ali, teacher, 01712-111222, ali@example-school.edu.`);
+    assert.equal(outcome(referee, "phone"), "onlyReference");
+    assert.equal(outcome(referee, "email"), "onlyReference");
+  });
+
+  test("a sentence that ends on a new line without a full stop makes no section", () => {
+    const noSkills = GOOD_EN.slice(0, GOOD_EN.indexOf("COMPUTER SKILLS")) + GOOD_EN.slice(GOOD_EN.indexOf("LANGUAGES"));
+    const objective = noSkills.replace("looking for a senior role in a manufacturing company.", "looking for a company that values people, learning and\nskills");
+    assert.notEqual(outcome(checkCv(objective), "skills"), "found");
+  });
+
+  test("an ordinary line with the section's word doesn't hide that the section is missing", () => {
+    const noEducation = GOOD_EN.slice(0, GOOD_EN.indexOf("EDUCATIONAL")) + GOOD_EN.slice(GOOD_EN.indexOf("COMPUTER SKILLS"));
+    const job = noEducation.replace("Accounts Assistant\nSample Traders, Dhaka\nMarch 2018 – December 2020", "Academic Coordinator, Example School, 2019 - Present").replace(/Dr\. Karim.*\n/, "Available on request\n");
+    assert.equal(outcome(checkCv(job), "education"), "missing");
+  });
+
+  test("Specialization and Computer Application as the skills heading", () => {
+    for (const heading of ["Specialization", "Fields of Specialization:"]) {
+      for (const list of ["MS Office, Tally, Accounting, VAT", "Dyeing, Finishing, Washing, Lab dip"]) {
+        const cv = GOOD_EN.replace("COMPUTER SKILLS\nMS Excel (pivot tables, VLOOKUP), Tally ERP, MS Word, email", `${heading}\n${list}`);
+        assert.ok(["found", undefined].includes(outcome(checkCv(cv), "skills")), `${heading} ${list}`);
+      }
+    }
+    for (const heading of ["Computer Applications", "Computer Operation:"]) assert.equal(outcome(checkCv(GOOD_EN.replace("COMPUTER SKILLS", heading)), "skills"), "found", heading);
+  });
+
   test("a heading on the same line as its text", () => {
     assert.equal(outcome(checkCv(GOOD_EN.replace("COMPUTER SKILLS\n", "Skills: ")), "skills"), "found");
     assert.equal(outcome(checkCv(GOOD_EN.replace("EDUCATIONAL QUALIFICATION\n", "EDUCATION ")), "education"), "found");
@@ -435,9 +477,20 @@ describe("numbers in the experience", () => {
     const to = GOOD_EN.indexOf("EDUCATIONAL");
     const area = checkCv(`${GOOD_EN.slice(0, from)}Area of Expertise: Accounts, VAT\nDuties/Responsibilities:\n${GOOD_EN.slice(from, GOOD_EN.indexOf("Accounts Assistant"))}\n${GOOD_EN.slice(to)}`);
     assert.equal(outcome(area, "numbers"), undefined);
+    // ...also with its list on the next line
+    const below = checkCv(`${GOOD_EN.slice(0, from)}Area of Expertise\nAccounts, VAT\nDuties/Responsibilities:\n${GOOD_EN.slice(from, GOOD_EN.indexOf("Accounts Assistant"))}\n${GOOD_EN.slice(to)}`);
+    assert.equal(outcome(below, "numbers"), undefined);
     // The CV's own skills section, on one line after the jobs, changes nothing
     const own = checkCv(`${GOOD_EN.slice(0, from)}• Prepared vouchers and kept the daily files in order\n• Helped the senior officers with bank letters\n\nSkills: MS Excel, Tally\n\n${GOOD_EN.slice(to).replace(/COMPUTER SKILLS\n.*\n/, "")}`);
     assert.equal(outcome(own, "numbers"), "none");
+  });
+
+  test("numbered employers are not points", () => {
+    const from = GOOD_EN.indexOf("Senior Accounts Officer\nMeghna");
+    const to = GOOD_EN.indexOf("EDUCATIONAL");
+    const report = checkCv(`${GOOD_EN.slice(0, from)}1. Example Foods Limited, Dhaka\nVisited 40 shops a day and took their orders\n2. Sample Traders Limited, Bogura\nTrained 12 new sales officers in two districts\n\n${GOOD_EN.slice(to)}`);
+    assert.equal(outcome(report, "numbers"), "found");
+    assert.equal(report.checks.find((check) => check.id === "numbers")?.total, 2);
   });
 
   test("only a job title and nothing about the work", () => {
